@@ -351,3 +351,14 @@ footer{background:var(--black);color:rgba(242,238,236,.62);padding:var(--s4) 0;b
   .top-call .num{display:none}
   .top-call svg{width:17px;height:17px}
 }
+
+/* logo as a round seal perched on the hero card, Pink Diamond style */
+.hcard .hcard-seal{
+  position:absolute;top:-36px;right:18px;width:92px;height:92px;border-radius:50%;z-index:6;
+  box-shadow:0 16px 34px -10px rgba(0,0,0,.9),0 0 0 1px rgba(204,47,48,.35);
+}
+.hcard .hcard-top{padding-right:98px}
+@media (max-width:960px){
+  .hcard .hcard-seal{width:80px;height:80px;top:-30px;right:14px}
+  .hcard .hcard-top{padding-right:86px}
+}
