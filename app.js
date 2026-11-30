@@ -32,14 +32,24 @@
     Array.prototype.forEach.call(items, function(el){ el.classList.add('in'); });
   }
 
-  /* appointment form (preview only) */
+  /* appointment form: opens the visitor's mail app addressed to Therese */
   var form = document.getElementById('book-form');
   var msg = document.getElementById('form-msg');
   if (form && msg) {
     form.addEventListener('submit', function(ev){
       ev.preventDefault();
+      var val = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var name = val('f-name'), contact = val('f-contact'), what = val('f-what');
+      var subject = 'Signing request' + (name ? ' - ' + name : '');
+      var body = 'Name: ' + name +
+                 '\nPhone or email: ' + contact +
+                 '\nWhat I am signing: ' + what;
+      var url = 'mailto:tc4106@gmail.com'
+              + '?subject=' + encodeURIComponent(subject)
+              + '&body=' + encodeURIComponent(body);
+      form.setAttribute('data-last-mailto', url);
       msg.classList.add('on');
-      msg.scrollIntoView({ block: 'nearest' });
+      window.location.href = url;
     });
   }
 })();
