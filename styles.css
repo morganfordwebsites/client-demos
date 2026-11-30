@@ -352,13 +352,13 @@ footer{background:var(--black);color:rgba(242,238,236,.62);padding:var(--s4) 0;b
   .top-call svg{width:17px;height:17px}
 }
 
-/* logo as a round seal perched on the hero card, Pink Diamond style */
-.hcard .hcard-seal{
-  position:absolute;top:-36px;right:18px;width:92px;height:92px;border-radius:50%;z-index:6;
-  box-shadow:0 16px 34px -10px rgba(0,0,0,.9),0 0 0 1px rgba(204,47,48,.35);
+
+/* header logo: round seal with a soft glow, tilts on hover (Pink Diamond treatment) */
+.brand img{
+  width:52px;height:52px;
+  box-shadow:0 6px 20px -6px rgba(204,47,48,.55),0 0 0 1px rgba(204,47,48,.28);
+  transition:transform .45s cubic-bezier(.2,.7,.3,1),box-shadow .45s ease;
 }
-.hcard .hcard-top{padding-right:98px}
-@media (max-width:960px){
-  .hcard .hcard-seal{width:80px;height:80px;top:-30px;right:14px}
-  .hcard .hcard-top{padding-right:86px}
-}
+.brand:hover img{transform:rotate(-8deg) scale(1.07);box-shadow:0 10px 26px -6px rgba(204,47,48,.7),0 0 0 1px rgba(204,47,48,.45)}
+@media (max-width:600px){.brand img{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.brand img,.brand:hover img{transition:none;transform:none}}
