@@ -1,9 +1,18 @@
-/* UROX — site behaviour. Small, dependency-free. */
+/* UROX — site behaviour. Dependency-free. */
 (function () {
   document.documentElement.classList.add('js');
 
-  /* mobile navigation */
+  /* sticky header shadow */
   var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('is-stuck', window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* mobile navigation */
   var burger = document.querySelector('.burger');
   if (header && burger) {
     burger.addEventListener('click', function () {
@@ -20,9 +29,25 @@
       if (e.key === 'Escape') {
         header.classList.remove('is-open');
         burger.setAttribute('aria-expanded', 'false');
+        document.querySelectorAll('.nav__item.is-open').forEach(function (i) { i.classList.remove('is-open'); });
       }
     });
   }
+
+  /* products dropdown: hover on pointer devices, click on touch/small screens */
+  document.querySelectorAll('[data-dropdown]').forEach(function (item) {
+    var toggle = item.querySelector('.nav__toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = item.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    item.addEventListener('mouseleave', function () {
+      item.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
 
   /* reveal on scroll — fires once */
   var revealables = document.querySelectorAll('.reveal');
@@ -34,34 +59,23 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
     revealables.forEach(function (el) { io.observe(el); });
   } else {
     revealables.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* range list → preview image (index page) */
-  var stage = document.querySelector('[data-range-stage]');
-  if (stage) {
-    var imgs = stage.querySelectorAll('img');
-    var capName = document.querySelector('[data-range-name]');
-    var capSpec = document.querySelector('[data-range-spec]');
-    var activate = function (key, name, spec) {
-      imgs.forEach(function (img) { img.classList.toggle('on', img.getAttribute('data-key') === key); });
-      if (capName) capName.textContent = name;
-      if (capSpec) capSpec.textContent = spec;
-    };
-    document.querySelectorAll('[data-range-row]').forEach(function (row) {
-      var go = function () {
-        activate(row.getAttribute('data-key'), row.getAttribute('data-name'), row.getAttribute('data-spec'));
-      };
-      row.addEventListener('mouseenter', go);
-      row.addEventListener('focus', go);
-      row.addEventListener('click', function () {
-        var href = row.getAttribute('data-href');
-        if (href) window.location.href = href;
-      });
-    });
+  /* hero video: respect reduced motion, fall back to poster */
+  var video = document.querySelector('.hero__video');
+  if (video) {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+    video.addEventListener('error', function () { video.style.display = 'none'; });
+    var play = video.play && video.play();
+    if (play && play.catch) play.catch(function () {});
   }
 
   /* product filter */
@@ -83,9 +97,14 @@
         if (countEl) countEl.textContent = shown + (shown === 1 ? ' formulation' : ' formulations');
       });
     });
+    var initial = (window.location.hash || '').replace('#', '');
+    if (initial) {
+      var pre = document.querySelector('[data-filter="' + initial + '"]');
+      if (pre) pre.click();
+    }
   }
 
-  /* spec tabs */
+  /* specification tabs */
   var tabs = document.querySelectorAll('[role="tab"][data-tab]');
   if (tabs.length) {
     var select = function (tab) {
@@ -105,7 +124,7 @@
     });
   }
 
-  /* enquiry form — composes a mailto, states clearly that nothing is sent */
+  /* enquiry form — composes a mailto; never claims to have sent anything */
   var form = document.querySelector('[data-enquiry]');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -123,9 +142,8 @@
       var status = form.querySelector('.form__status');
       if (status) {
         status.innerHTML = 'Your enquiry is ready in your email app. Nothing was sent from this page. ' +
-          '<a class="link" style="margin-top:12px" href="' + href.replace(/"/g, '&quot;') + '">Open it again <span class="arw">→</span></a>';
+          '<a class="link" style="margin-top:10px" href="' + href.replace(/"/g, '&quot;') + '">Open it again <span class="arw">→</span></a>';
         status.classList.add('on');
-        status.scrollIntoView({ block: 'nearest' });
       }
       window.location.href = href;
     });

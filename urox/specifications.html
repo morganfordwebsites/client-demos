@@ -8,11 +8,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Specifications — UROX Lubricants">
 <meta property="og:description" content="Full ASTM test data for all five UROX diesel engine oils: viscosity, viscosity index, flash point, pour point, TBN and density, with approvals.">
-<meta name="theme-color" content="#0D0F11">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -20,12 +20,14 @@
 <div class="topbar">
   <div class="wrap topbar__in">
     <div class="topbar__set">
-      <span><i class="dot"></i> Manufactured in Ukraine</span>
-      <span>API CI-4 · ACEA E7</span>
-      <span>CoA with every shipment</span>
+      <span><i class="ua-flag" aria-hidden="true"></i> Manufactured in Ukraine</span>
+      <span>Packaged in Karachi, Pakistan</span>
+      <span>Certificate of Analysis with every shipment</span>
     </div>
     <div class="topbar__set topbar__set--right">
-      <span>Export enquiries · info@uroxlube.com</span>
+      <span><a href="mailto:info@uroxlube.com">info@uroxlube.com</a></span>
+      <i class="dot" aria-hidden="true"></i>
+      <span>Export enquiries welcome</span>
     </div>
   </div>
 </div>
@@ -33,21 +35,28 @@
   <div class="wrap header-in">
     <a class="brand" href="index.html" aria-label="UROX Lubricants, home">
       <span class="brand__mark" aria-hidden="true"></span>
-      <span>
-        <span class="brand__word">UROX</span>
-        <span class="brand__sub">Lubricants</span>
-      </span>
+      <span><span class="brand__word">UROX</span><span class="brand__sub">LUBRICANTS</span></span>
     </a>
     <nav class="nav" aria-label="Primary">
-        <a href="products.html">Products</a>
-        <a href="technology.html">Technology</a>
+      <div class="nav__item" data-dropdown>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-haspopup="true">Products <span class="chev" aria-hidden="true"></span></button>
+        <div class="dropdown">
+          <a href="ultra-dynamic-9000.html"><b>Ultra Dynamic 9000</b><span>SAE 15W-40 · API CI-4 / SL</span></a>
+          <a href="turbo-max-5000.html"><b>Turbo Max 5000</b><span>SAE 20W-50 · API CF-4 / SG</span></a>
+          <a href="super-dynamic-hd-7000.html"><b>Super Dynamic HD 7000</b><span>SAE 50 · API CI-4</span></a>
+          <a href="mega-dynamic-8000.html"><b>Mega Dynamic 8000</b><span>SAE 20W-50 · API CI-4 / SL</span></a>
+          <a href="super-hd-4500.html"><b>Super HD 4500</b><span>SAE 50 · API CF-4 / SG</span></a>
+          <a class="all" href="products.html">View all formulations →</a>
+        </div>
+      </div>
+        <a href="quality.html">Quality</a>
         <a href="specifications.html" aria-current="page">Specifications</a>
         <a href="export.html">Export</a>
         <a href="contact.html">Contact</a>
     </nav>
     <div class="header-cta">
-      <a class="btn btn--ghost" href="contact.html">Request a quote <span class="arw">→</span></a>
-      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav"><span></span></button>
+      <a class="btn btn--gold" href="contact.html">Request a quote</a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
@@ -55,10 +64,14 @@
 
 <section class="phead">
   <div class="wrap phead__in">
-    <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Specifications</span></div>
-    <h1>The data.<br>Nothing but.</h1>
+    <div class="crumbs"><a href="index.html">Home</a><span class="sep" aria-hidden="true"></span><span>Specifications</span></div>
+    <h1>Technical data.</h1>
     <p class="phead__sub">Every figure below comes from ASTM-method laboratory testing of production batches. Select a grade for its full property set and approval list, or compare the whole range at once.</p>
-    <div class="phead__aside">7 test methods<br>5 grades<br>Batch-specific CoA</div>
+    <div class="phead__aside">
+      <div><b>7</b>Test methods</div>
+      <div><b>5</b>Grades</div>
+      <div><b>PDF</b>Data sheets</div>
+    </div>
   </div>
 </section>
 
@@ -72,7 +85,7 @@
         <button class="tab" role="tab" id="tab-4500" data-tab="4500" aria-selected="false" aria-controls="panel-4500" tabindex="-1">Super HD 4500</button>
     </div>
       <div class="tabpanel" role="tabpanel" id="panel-9000" data-panel="9000" aria-labelledby="tab-9000">
-        <div class="split split--wide-left">
+        <div class="grid-2" style="gap:clamp(24px,4vw,48px)">
           <div>
             <div class="pdp__quick" style="grid-template-columns:1fr 1fr;margin-bottom:0">
               <div><span>Grade</span><b>SAE 15W-40</b></div>
@@ -80,38 +93,40 @@
               <div><span>ACEA</span><b>ACEA E7 / A3 / B3</b></div>
               <div><span>Pack sizes</span><b>1 L – 208 L</b></div>
             </div>
-            <div class="approvals" style="margin-top:26px">
-        <div class="approval"><b>API CI-4</b><span>American Petroleum Institute</span></div>
-        <div class="approval"><b>ACEA E7</b><span>European diesel specification</span></div>
-        <div class="approval"><b>MAN 3275</b><span>MAN Truck & Bus</span></div>
-        <div class="approval"><b>MB 228.3</b><span>Mercedes-Benz</span></div>
-        <div class="approval"><b>Volvo VDS</b><span>Volvo Trucks</span></div>
-        <div class="approval"><b>API SL</b><span>Petrol engine rating</span></div>
+            <div class="approvals" style="margin-top:18px">
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>API CI-4</b><span>American Petroleum Institute</span></div></div>
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>ACEA E7</b><span>European diesel specification</span></div></div>
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>MAN 3275</b><span>MAN Truck & Bus</span></div></div>
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>MB 228.3</b><span>Mercedes-Benz</span></div></div>
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Volvo VDS</b><span>Volvo Trucks</span></div></div>
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>API SL</b><span>Petrol engine rating</span></div></div>
             </div>
-            <p style="margin-top:26px"><a class="link" href="ultra-dynamic-9000.html">Full product page <span class="arw">→</span></a></p>
+            <p style="margin-top:22px"><a class="link" href="ultra-dynamic-9000.html">Full product page <span class="arw">→</span></a></p>
           </div>
           <div>
+            <div class="panel">
 <div class="tbl-wrap">
       <table class="tbl">
         <caption>Physical properties · Ultra Dynamic 9000</caption>
         <thead><tr><th>Property</th><th>Method</th><th>Result</th></tr></thead>
         <tbody>
-        <tr><td>Kinematic viscosity @ 100°C</td><td class="dim">ASTM D445</td><td class="num">14.8 cSt</td></tr>
-        <tr><td>Kinematic viscosity @ 40°C</td><td class="dim">ASTM D445</td><td class="num">108.0 cSt</td></tr>
-        <tr><td>Viscosity index</td><td class="dim">ASTM D2270</td><td class="num">141</td></tr>
-        <tr><td>Flash point</td><td class="dim">ASTM D92</td><td class="num">224 °C</td></tr>
-        <tr><td>Pour point</td><td class="dim">ASTM D97</td><td class="num">-27 °C</td></tr>
-        <tr><td>Total base number</td><td class="dim">ASTM D2896</td><td class="num">10.4 mgKOH/g</td></tr>
-        <tr><td>Density @ 15°C</td><td class="dim">ASTM D4052</td><td class="num">878 kg/m³</td></tr>
-        <tr><td>HTHS @ 150°C</td><td class="dim">ASTM D4683</td><td class="num">4.2 mPa·s</td></tr>
+        <tr><td>Kinematic viscosity @ 100°C</td><td class="dim">ASTM D445</td><td>14.8 cSt</td></tr>
+        <tr><td>Kinematic viscosity @ 40°C</td><td class="dim">ASTM D445</td><td>108.0 cSt</td></tr>
+        <tr><td>Viscosity index</td><td class="dim">ASTM D2270</td><td>141</td></tr>
+        <tr><td>Flash point</td><td class="dim">ASTM D92</td><td>224 °C</td></tr>
+        <tr><td>Pour point</td><td class="dim">ASTM D97</td><td>-27 °C</td></tr>
+        <tr><td>Total base number</td><td class="dim">ASTM D2896</td><td>10.4 mgKOH/g</td></tr>
+        <tr><td>Density @ 15°C</td><td class="dim">ASTM D4052</td><td>878 kg/m³</td></tr>
+        <tr><td>HTHS @ 150°C</td><td class="dim">ASTM D4683</td><td>4.2 mPa·s</td></tr>
         </tbody>
       </table>
     </div>
+            </div>
           </div>
         </div>
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-5000" data-panel="5000" aria-labelledby="tab-5000" hidden>
-        <div class="split split--wide-left">
+        <div class="grid-2" style="gap:clamp(24px,4vw,48px)">
           <div>
             <div class="pdp__quick" style="grid-template-columns:1fr 1fr;margin-bottom:0">
               <div><span>Grade</span><b>SAE 20W-50</b></div>
@@ -119,34 +134,36 @@
               <div><span>ACEA</span><b>ACEA A3</b></div>
               <div><span>Pack sizes</span><b>1 L – 208 L</b></div>
             </div>
-            <div class="approvals" style="margin-top:26px">
-        <div class="approval"><b>API CF-4</b><span>Heavy duty diesel</span></div>
-        <div class="approval"><b>API SG</b><span>Petrol engine rating</span></div>
-        <div class="approval"><b>ACEA A3</b><span>Petrol engine specification</span></div>
+            <div class="approvals" style="margin-top:18px">
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>API CF-4</b><span>Heavy duty diesel</span></div></div>
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>API SG</b><span>Petrol engine rating</span></div></div>
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>ACEA A3</b><span>Petrol engine specification</span></div></div>
             </div>
-            <p style="margin-top:26px"><a class="link" href="turbo-max-5000.html">Full product page <span class="arw">→</span></a></p>
+            <p style="margin-top:22px"><a class="link" href="turbo-max-5000.html">Full product page <span class="arw">→</span></a></p>
           </div>
           <div>
+            <div class="panel">
 <div class="tbl-wrap">
       <table class="tbl">
         <caption>Physical properties · Turbo Max 5000</caption>
         <thead><tr><th>Property</th><th>Method</th><th>Result</th></tr></thead>
         <tbody>
-        <tr><td>Kinematic viscosity @ 100°C</td><td class="dim">ASTM D445</td><td class="num">16.5 cSt</td></tr>
-        <tr><td>Kinematic viscosity @ 40°C</td><td class="dim">ASTM D445</td><td class="num">128.0 cSt</td></tr>
-        <tr><td>Viscosity index</td><td class="dim">ASTM D2270</td><td class="num">132</td></tr>
-        <tr><td>Flash point</td><td class="dim">ASTM D92</td><td class="num">220 °C</td></tr>
-        <tr><td>Pour point</td><td class="dim">ASTM D97</td><td class="num">-24 °C</td></tr>
-        <tr><td>Total base number</td><td class="dim">ASTM D2896</td><td class="num">9.2 mgKOH/g</td></tr>
-        <tr><td>Density @ 15°C</td><td class="dim">ASTM D4052</td><td class="num">882 kg/m³</td></tr>
+        <tr><td>Kinematic viscosity @ 100°C</td><td class="dim">ASTM D445</td><td>16.5 cSt</td></tr>
+        <tr><td>Kinematic viscosity @ 40°C</td><td class="dim">ASTM D445</td><td>128.0 cSt</td></tr>
+        <tr><td>Viscosity index</td><td class="dim">ASTM D2270</td><td>132</td></tr>
+        <tr><td>Flash point</td><td class="dim">ASTM D92</td><td>220 °C</td></tr>
+        <tr><td>Pour point</td><td class="dim">ASTM D97</td><td>-24 °C</td></tr>
+        <tr><td>Total base number</td><td class="dim">ASTM D2896</td><td>9.2 mgKOH/g</td></tr>
+        <tr><td>Density @ 15°C</td><td class="dim">ASTM D4052</td><td>882 kg/m³</td></tr>
         </tbody>
       </table>
     </div>
+            </div>
           </div>
         </div>
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-7000" data-panel="7000" aria-labelledby="tab-7000" hidden>
-        <div class="split split--wide-left">
+        <div class="grid-2" style="gap:clamp(24px,4vw,48px)">
           <div>
             <div class="pdp__quick" style="grid-template-columns:1fr 1fr;margin-bottom:0">
               <div><span>Grade</span><b>SAE 50 · Monograde</b></div>
@@ -154,33 +171,35 @@
               <div><span>ACEA</span><b>ACEA E7</b></div>
               <div><span>Pack sizes</span><b>1 L – 208 L</b></div>
             </div>
-            <div class="approvals" style="margin-top:26px">
-        <div class="approval"><b>API CI-4</b><span>Heavy duty diesel</span></div>
-        <div class="approval"><b>ACEA E7</b><span>European diesel specification</span></div>
+            <div class="approvals" style="margin-top:18px">
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>API CI-4</b><span>Heavy duty diesel</span></div></div>
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>ACEA E7</b><span>European diesel specification</span></div></div>
             </div>
-            <p style="margin-top:26px"><a class="link" href="super-dynamic-hd-7000.html">Full product page <span class="arw">→</span></a></p>
+            <p style="margin-top:22px"><a class="link" href="super-dynamic-hd-7000.html">Full product page <span class="arw">→</span></a></p>
           </div>
           <div>
+            <div class="panel">
 <div class="tbl-wrap">
       <table class="tbl">
         <caption>Physical properties · Super Dynamic HD 7000</caption>
         <thead><tr><th>Property</th><th>Method</th><th>Result</th></tr></thead>
         <tbody>
-        <tr><td>Kinematic viscosity @ 100°C</td><td class="dim">ASTM D445</td><td class="num">19.2 cSt</td></tr>
-        <tr><td>Kinematic viscosity @ 40°C</td><td class="dim">ASTM D445</td><td class="num">160.0 cSt</td></tr>
-        <tr><td>Viscosity index</td><td class="dim">ASTM D2270</td><td class="num">118</td></tr>
-        <tr><td>Flash point</td><td class="dim">ASTM D92</td><td class="num">230 °C</td></tr>
-        <tr><td>Pour point</td><td class="dim">ASTM D97</td><td class="num">-18 °C</td></tr>
-        <tr><td>Total base number</td><td class="dim">ASTM D2896</td><td class="num">11.8 mgKOH/g</td></tr>
-        <tr><td>Density @ 15°C</td><td class="dim">ASTM D4052</td><td class="num">891 kg/m³</td></tr>
+        <tr><td>Kinematic viscosity @ 100°C</td><td class="dim">ASTM D445</td><td>19.2 cSt</td></tr>
+        <tr><td>Kinematic viscosity @ 40°C</td><td class="dim">ASTM D445</td><td>160.0 cSt</td></tr>
+        <tr><td>Viscosity index</td><td class="dim">ASTM D2270</td><td>118</td></tr>
+        <tr><td>Flash point</td><td class="dim">ASTM D92</td><td>230 °C</td></tr>
+        <tr><td>Pour point</td><td class="dim">ASTM D97</td><td>-18 °C</td></tr>
+        <tr><td>Total base number</td><td class="dim">ASTM D2896</td><td>11.8 mgKOH/g</td></tr>
+        <tr><td>Density @ 15°C</td><td class="dim">ASTM D4052</td><td>891 kg/m³</td></tr>
         </tbody>
       </table>
     </div>
+            </div>
           </div>
         </div>
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-8000" data-panel="8000" aria-labelledby="tab-8000" hidden>
-        <div class="split split--wide-left">
+        <div class="grid-2" style="gap:clamp(24px,4vw,48px)">
           <div>
             <div class="pdp__quick" style="grid-template-columns:1fr 1fr;margin-bottom:0">
               <div><span>Grade</span><b>SAE 20W-50</b></div>
@@ -188,33 +207,35 @@
               <div><span>ACEA</span><b>—</b></div>
               <div><span>Pack sizes</span><b>1 L – 208 L</b></div>
             </div>
-            <div class="approvals" style="margin-top:26px">
-        <div class="approval"><b>API CI-4</b><span>Heavy duty diesel</span></div>
-        <div class="approval"><b>API SL</b><span>Petrol engine rating</span></div>
+            <div class="approvals" style="margin-top:18px">
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>API CI-4</b><span>Heavy duty diesel</span></div></div>
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>API SL</b><span>Petrol engine rating</span></div></div>
             </div>
-            <p style="margin-top:26px"><a class="link" href="mega-dynamic-8000.html">Full product page <span class="arw">→</span></a></p>
+            <p style="margin-top:22px"><a class="link" href="mega-dynamic-8000.html">Full product page <span class="arw">→</span></a></p>
           </div>
           <div>
+            <div class="panel">
 <div class="tbl-wrap">
       <table class="tbl">
         <caption>Physical properties · Mega Dynamic 8000</caption>
         <thead><tr><th>Property</th><th>Method</th><th>Result</th></tr></thead>
         <tbody>
-        <tr><td>Kinematic viscosity @ 100°C</td><td class="dim">ASTM D445</td><td class="num">16.8 cSt</td></tr>
-        <tr><td>Kinematic viscosity @ 40°C</td><td class="dim">ASTM D445</td><td class="num">132.0 cSt</td></tr>
-        <tr><td>Viscosity index</td><td class="dim">ASTM D2270</td><td class="num">130</td></tr>
-        <tr><td>Flash point</td><td class="dim">ASTM D92</td><td class="num">222 °C</td></tr>
-        <tr><td>Pour point</td><td class="dim">ASTM D97</td><td class="num">-24 °C</td></tr>
-        <tr><td>Total base number</td><td class="dim">ASTM D2896</td><td class="num">10.8 mgKOH/g</td></tr>
-        <tr><td>Density @ 15°C</td><td class="dim">ASTM D4052</td><td class="num">884 kg/m³</td></tr>
+        <tr><td>Kinematic viscosity @ 100°C</td><td class="dim">ASTM D445</td><td>16.8 cSt</td></tr>
+        <tr><td>Kinematic viscosity @ 40°C</td><td class="dim">ASTM D445</td><td>132.0 cSt</td></tr>
+        <tr><td>Viscosity index</td><td class="dim">ASTM D2270</td><td>130</td></tr>
+        <tr><td>Flash point</td><td class="dim">ASTM D92</td><td>222 °C</td></tr>
+        <tr><td>Pour point</td><td class="dim">ASTM D97</td><td>-24 °C</td></tr>
+        <tr><td>Total base number</td><td class="dim">ASTM D2896</td><td>10.8 mgKOH/g</td></tr>
+        <tr><td>Density @ 15°C</td><td class="dim">ASTM D4052</td><td>884 kg/m³</td></tr>
         </tbody>
       </table>
     </div>
+            </div>
           </div>
         </div>
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-4500" data-panel="4500" aria-labelledby="tab-4500" hidden>
-        <div class="split split--wide-left">
+        <div class="grid-2" style="gap:clamp(24px,4vw,48px)">
           <div>
             <div class="pdp__quick" style="grid-template-columns:1fr 1fr;margin-bottom:0">
               <div><span>Grade</span><b>SAE 50 · Monograde</b></div>
@@ -222,35 +243,37 @@
               <div><span>ACEA</span><b>—</b></div>
               <div><span>Pack sizes</span><b>1 L – 208 L</b></div>
             </div>
-            <div class="approvals" style="margin-top:26px">
-        <div class="approval"><b>API CF-4</b><span>Heavy duty diesel</span></div>
-        <div class="approval"><b>API SG</b><span>Petrol engine rating</span></div>
+            <div class="approvals" style="margin-top:18px">
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>API CF-4</b><span>Heavy duty diesel</span></div></div>
+        <div class="approval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>API SG</b><span>Petrol engine rating</span></div></div>
             </div>
-            <p style="margin-top:26px"><a class="link" href="super-hd-4500.html">Full product page <span class="arw">→</span></a></p>
+            <p style="margin-top:22px"><a class="link" href="super-hd-4500.html">Full product page <span class="arw">→</span></a></p>
           </div>
           <div>
+            <div class="panel">
 <div class="tbl-wrap">
       <table class="tbl">
         <caption>Physical properties · Super HD 4500</caption>
         <thead><tr><th>Property</th><th>Method</th><th>Result</th></tr></thead>
         <tbody>
-        <tr><td>Kinematic viscosity @ 100°C</td><td class="dim">ASTM D445</td><td class="num">18.9 cSt</td></tr>
-        <tr><td>Kinematic viscosity @ 40°C</td><td class="dim">ASTM D445</td><td class="num">155.0 cSt</td></tr>
-        <tr><td>Viscosity index</td><td class="dim">ASTM D2270</td><td class="num">120</td></tr>
-        <tr><td>Flash point</td><td class="dim">ASTM D92</td><td class="num">226 °C</td></tr>
-        <tr><td>Pour point</td><td class="dim">ASTM D97</td><td class="num">-18 °C</td></tr>
-        <tr><td>Total base number</td><td class="dim">ASTM D2896</td><td class="num">11.0 mgKOH/g</td></tr>
-        <tr><td>Density @ 15°C</td><td class="dim">ASTM D4052</td><td class="num">888 kg/m³</td></tr>
+        <tr><td>Kinematic viscosity @ 100°C</td><td class="dim">ASTM D445</td><td>18.9 cSt</td></tr>
+        <tr><td>Kinematic viscosity @ 40°C</td><td class="dim">ASTM D445</td><td>155.0 cSt</td></tr>
+        <tr><td>Viscosity index</td><td class="dim">ASTM D2270</td><td>120</td></tr>
+        <tr><td>Flash point</td><td class="dim">ASTM D92</td><td>226 °C</td></tr>
+        <tr><td>Pour point</td><td class="dim">ASTM D97</td><td>-18 °C</td></tr>
+        <tr><td>Total base number</td><td class="dim">ASTM D2896</td><td>11.0 mgKOH/g</td></tr>
+        <tr><td>Density @ 15°C</td><td class="dim">ASTM D4052</td><td>888 kg/m³</td></tr>
         </tbody>
       </table>
     </div>
+            </div>
           </div>
         </div>
       </div>
   </div>
 </section>
 
-<section class="section section--bone">
+<section class="section section--paper">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
@@ -261,60 +284,57 @@
         <p class="lede">The whole range on one grid, for procurement teams specifying across several engine families.</p>
       </div>
     </div>
-    <div class="tbl-wrap reveal">
-      <table class="tbl tbl--light">
-        <caption>All formulations · published values</caption>
-        <thead>
-          <tr>
-            <th>Formulation</th><th>SAE</th><th>API</th><th>ACEA</th>
-            <th>KV 100°C</th><th>VI</th><th>Flash °C</th><th>Pour °C</th><th>TBN</th><th>Density</th>
-          </tr>
-        </thead>
-        <tbody>
+    <div class="panel reveal">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>All formulations · published values</caption>
+          <thead>
+            <tr>
+              <th>Formulation</th><th>SAE</th><th>API</th><th>ACEA</th>
+              <th>KV 100°C</th><th>VI</th><th>Flash °C</th><th>Pour °C</th><th>TBN</th><th>Density</th>
+            </tr>
+          </thead>
+          <tbody>
         <tr>
-          <td><a href="ultra-dynamic-9000.html" style="border-bottom:1px solid rgba(13,15,17,.25)">Ultra Dynamic 9000</a></td>
+          <td><a href="ultra-dynamic-9000.html">Ultra Dynamic 9000</a></td>
           <td>SAE 15W-40</td><td>API CI-4 / SL</td><td>ACEA E7 / A3 / B3</td>
-          <td class="num">14.8</td><td class="num">141</td><td class="num">224</td>
-          <td class="num">-27</td><td class="num">10.4</td><td class="num">878</td>
+          <td>14.8</td><td>141</td><td>224</td><td>-27</td><td>10.4</td><td>878</td>
         </tr>
         <tr>
-          <td><a href="turbo-max-5000.html" style="border-bottom:1px solid rgba(13,15,17,.25)">Turbo Max 5000</a></td>
+          <td><a href="turbo-max-5000.html">Turbo Max 5000</a></td>
           <td>SAE 20W-50</td><td>API CF-4 / SG</td><td>ACEA A3</td>
-          <td class="num">16.5</td><td class="num">132</td><td class="num">220</td>
-          <td class="num">-24</td><td class="num">9.2</td><td class="num">882</td>
+          <td>16.5</td><td>132</td><td>220</td><td>-24</td><td>9.2</td><td>882</td>
         </tr>
         <tr>
-          <td><a href="super-dynamic-hd-7000.html" style="border-bottom:1px solid rgba(13,15,17,.25)">Super Dynamic HD 7000</a></td>
+          <td><a href="super-dynamic-hd-7000.html">Super Dynamic HD 7000</a></td>
           <td>SAE 50</td><td>API CI-4</td><td>ACEA E7</td>
-          <td class="num">19.2</td><td class="num">118</td><td class="num">230</td>
-          <td class="num">-18</td><td class="num">11.8</td><td class="num">891</td>
+          <td>19.2</td><td>118</td><td>230</td><td>-18</td><td>11.8</td><td>891</td>
         </tr>
         <tr>
-          <td><a href="mega-dynamic-8000.html" style="border-bottom:1px solid rgba(13,15,17,.25)">Mega Dynamic 8000</a></td>
+          <td><a href="mega-dynamic-8000.html">Mega Dynamic 8000</a></td>
           <td>SAE 20W-50</td><td>API CI-4 / SL</td><td>—</td>
-          <td class="num">16.8</td><td class="num">130</td><td class="num">222</td>
-          <td class="num">-24</td><td class="num">10.8</td><td class="num">884</td>
+          <td>16.8</td><td>130</td><td>222</td><td>-24</td><td>10.8</td><td>884</td>
         </tr>
         <tr>
-          <td><a href="super-hd-4500.html" style="border-bottom:1px solid rgba(13,15,17,.25)">Super HD 4500</a></td>
+          <td><a href="super-hd-4500.html">Super HD 4500</a></td>
           <td>SAE 50</td><td>API CF-4 / SG</td><td>—</td>
-          <td class="num">18.9</td><td class="num">120</td><td class="num">226</td>
-          <td class="num">-18</td><td class="num">11.0</td><td class="num">888</td>
+          <td>18.9</td><td>120</td><td>226</td><td>-18</td><td>11.0</td><td>888</td>
         </tr>
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="note" style="margin-top:20px">KV at 100°C in cSt (ASTM D445) · VI (ASTM D2270) · flash point (ASTM D92) · pour point (ASTM D97) · TBN in mgKOH/g (ASTM D2896) · density in kg/m³ (ASTM D4052).</p>
+    <p class="note" style="margin-top:16px">KV at 100°C in cSt (ASTM D445) · VI (ASTM D2270) · flash point (ASTM D92) · pour point (ASTM D97) · TBN in mgKOH/g (ASTM D2896) · density in kg/m³ (ASTM D4052).</p>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap split">
+  <div class="wrap feature">
     <div class="reveal">
       <p class="eyebrow">Data sheets</p>
-      <h2 style="font-size:clamp(26px,3.2vw,44px)">Take the file<br>with you.</h2>
-      <p class="lede" style="margin-top:22px">Technical data sheets for all five grades, formatted for procurement review, fleet records and customs clearance in export markets.</p>
-      <p style="margin-top:28px"><a class="btn btn--solid" href="tds/urox-tds-pack.pdf">Download TDS pack <span class="arw">→</span></a></p>
+      <h2>Take the file with you.</h2>
+      <p class="lede" style="margin-top:16px">Technical data sheets for all five grades, formatted for procurement review, fleet records and customs clearance in export markets.</p>
+      <p style="margin-top:22px"><a class="btn btn--gold" href="tds/urox-tds-pack.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> Download TDS pack</a></p>
     </div>
     <div class="reveal">
       <div class="facts">
@@ -335,12 +355,12 @@
       <div class="footer__brand">
         <a class="brand" href="index.html" aria-label="UROX Lubricants, home">
           <span class="brand__mark" aria-hidden="true"></span>
-          <span><span class="brand__word">UROX</span><span class="brand__sub">Lubricants</span></span>
+          <span><span class="brand__word">UROX</span><span class="brand__sub">LUBRICANTS</span></span>
         </a>
-        <p>Diesel engine oils formulated in Ukraine to European lubricant standards, batch-tested to ASTM methods, and packaged for export.</p>
+        <p>Diesel engine oils formulated in Ukraine to European lubricant standards, batch-tested to ASTM methods and packaged for export.</p>
       </div>
       <div>
-        <h4>Range</h4>
+        <h4>Products</h4>
         <ul>
           <li><a href="ultra-dynamic-9000.html">Ultra Dynamic 9000</a></li>
           <li><a href="turbo-max-5000.html">Turbo Max 5000</a></li>
@@ -353,7 +373,7 @@
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="technology.html">Technology</a></li>
+          <li><a href="quality.html">Quality &amp; certification</a></li>
           <li><a href="specifications.html">Specifications</a></li>
           <li><a href="export.html">Export &amp; distribution</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -370,7 +390,7 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© 2026 UROX Lubricants</span>
+      <span>© 2026 UROX Lubricants. All rights reserved.</span>
       <span>Manufactured in Ukraine · Packaged in Pakistan</span>
     </div>
   </div>

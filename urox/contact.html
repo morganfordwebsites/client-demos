@@ -8,11 +8,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact — UROX Lubricants">
 <meta property="og:description" content="Export enquiries for UROX diesel engine oils. Send your market, grades and volume for pricing, CoA and MSDS.">
-<meta name="theme-color" content="#0D0F11">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -20,12 +20,14 @@
 <div class="topbar">
   <div class="wrap topbar__in">
     <div class="topbar__set">
-      <span><i class="dot"></i> Manufactured in Ukraine</span>
-      <span>API CI-4 · ACEA E7</span>
-      <span>CoA with every shipment</span>
+      <span><i class="ua-flag" aria-hidden="true"></i> Manufactured in Ukraine</span>
+      <span>Packaged in Karachi, Pakistan</span>
+      <span>Certificate of Analysis with every shipment</span>
     </div>
     <div class="topbar__set topbar__set--right">
-      <span>Export enquiries · info@uroxlube.com</span>
+      <span><a href="mailto:info@uroxlube.com">info@uroxlube.com</a></span>
+      <i class="dot" aria-hidden="true"></i>
+      <span>Export enquiries welcome</span>
     </div>
   </div>
 </div>
@@ -33,21 +35,28 @@
   <div class="wrap header-in">
     <a class="brand" href="index.html" aria-label="UROX Lubricants, home">
       <span class="brand__mark" aria-hidden="true"></span>
-      <span>
-        <span class="brand__word">UROX</span>
-        <span class="brand__sub">Lubricants</span>
-      </span>
+      <span><span class="brand__word">UROX</span><span class="brand__sub">LUBRICANTS</span></span>
     </a>
     <nav class="nav" aria-label="Primary">
-        <a href="products.html">Products</a>
-        <a href="technology.html">Technology</a>
+      <div class="nav__item" data-dropdown>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-haspopup="true">Products <span class="chev" aria-hidden="true"></span></button>
+        <div class="dropdown">
+          <a href="ultra-dynamic-9000.html"><b>Ultra Dynamic 9000</b><span>SAE 15W-40 · API CI-4 / SL</span></a>
+          <a href="turbo-max-5000.html"><b>Turbo Max 5000</b><span>SAE 20W-50 · API CF-4 / SG</span></a>
+          <a href="super-dynamic-hd-7000.html"><b>Super Dynamic HD 7000</b><span>SAE 50 · API CI-4</span></a>
+          <a href="mega-dynamic-8000.html"><b>Mega Dynamic 8000</b><span>SAE 20W-50 · API CI-4 / SL</span></a>
+          <a href="super-hd-4500.html"><b>Super HD 4500</b><span>SAE 50 · API CF-4 / SG</span></a>
+          <a class="all" href="products.html">View all formulations →</a>
+        </div>
+      </div>
+        <a href="quality.html">Quality</a>
         <a href="specifications.html">Specifications</a>
         <a href="export.html">Export</a>
         <a href="contact.html" aria-current="page">Contact</a>
     </nav>
     <div class="header-cta">
-      <a class="btn btn--ghost" href="contact.html">Request a quote <span class="arw">→</span></a>
-      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav"><span></span></button>
+      <a class="btn btn--gold" href="contact.html">Request a quote</a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
@@ -55,62 +64,40 @@
 
 <section class="phead">
   <div class="wrap phead__in">
-    <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Contact</span></div>
-    <h1>Let&rsquo;s talk volume.</h1>
+    <div class="crumbs"><a href="index.html">Home</a><span class="sep" aria-hidden="true"></span><span>Contact</span></div>
+    <h1>Let’s talk volume.</h1>
     <p class="phead__sub">We are building our distributor network across the Middle East, East Africa and Central Asia. Send the market, the grades and the volume, and we will reply with pricing and documentation.</p>
-    <div class="phead__aside">info@uroxlube.com<br>Marketed by Bright Lubricants<br>Karachi, Pakistan</div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap split split--wide-left">
+  <div class="wrap split">
     <div class="reveal">
       <p class="eyebrow">Enquiry</p>
       <form class="form" data-enquiry novalidate>
         <div class="form__row">
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
-          </div>
-          <div class="field">
-            <label for="company">Company</label>
-            <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company or trading name">
-          </div>
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
+          <div class="field"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" placeholder="Company or trading name"></div>
         </div>
         <div class="form__row">
-          <div class="field">
-            <label for="country">Market</label>
-            <input id="country" name="country" type="text" autocomplete="country-name" placeholder="Country of distribution">
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-          </div>
+          <div class="field"><label for="country">Market</label><input id="country" name="country" type="text" autocomplete="country-name" placeholder="Country of distribution"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
         </div>
         <div class="form__row">
-          <div class="field">
-            <label for="product">Formulation</label>
+          <div class="field"><label for="product">Formulation</label>
             <select id="product" name="product">
               <option value="">Full range</option>
-            <option value="Ultra Dynamic 9000">Ultra Dynamic 9000 · SAE 15W-40</option>
-            <option value="Turbo Max 5000">Turbo Max 5000 · SAE 20W-50</option>
-            <option value="Super Dynamic HD 7000">Super Dynamic HD 7000 · SAE 50 · Monograde</option>
-            <option value="Mega Dynamic 8000">Mega Dynamic 8000 · SAE 20W-50</option>
-            <option value="Super HD 4500">Super HD 4500 · SAE 50 · Monograde</option>
+              <option value="Ultra Dynamic 9000">Ultra Dynamic 9000 · SAE 15W-40</option>
+              <option value="Turbo Max 5000">Turbo Max 5000 · SAE 20W-50</option>
+              <option value="Super Dynamic HD 7000">Super Dynamic HD 7000 · SAE 50 · Monograde</option>
+              <option value="Mega Dynamic 8000">Mega Dynamic 8000 · SAE 20W-50</option>
+              <option value="Super HD 4500">Super HD 4500 · SAE 50 · Monograde</option>
             </select>
           </div>
-          <div class="field">
-            <label for="volume">Monthly volume</label>
-            <input id="volume" name="volume" type="text" placeholder="e.g. 4,000 litres">
-          </div>
+          <div class="field"><label for="volume">Monthly volume</label><input id="volume" name="volume" type="text" placeholder="e.g. 4,000 litres"></div>
         </div>
-        <div class="field">
-          <label for="message">What do you need?</label>
-          <textarea id="message" name="message" placeholder="Grades, pack formats, destination port, timeline."></textarea>
-        </div>
-        <div>
-          <button class="btn btn--solid" type="submit">Send enquiry <span class="arw">→</span></button>
-        </div>
+        <div class="field"><label for="message">What do you need?</label><textarea id="message" name="message" placeholder="Grades, pack formats, destination port, timeline."></textarea></div>
+        <div><button class="btn btn--gold" type="submit">Send enquiry <span class="arw">→</span></button></div>
         <div class="form__status" role="status"></div>
         <p class="form__note">Submitting opens your email app with the enquiry written out and addressed to info@uroxlube.com. Nothing is sent from this page.</p>
       </form>
@@ -126,12 +113,12 @@
           <div class="fact"><span>Manufactured</span><b>Ukraine</b></div>
         </div>
       </div>
-      <div style="margin-top:26px">
-        <p class="eyebrow" style="margin-bottom:16px">What you get back</p>
+      <div style="margin-top:24px">
+        <p class="eyebrow">What you get back</p>
         <ul class="tick-list">
-          <li>Pricing by grade and volume</li>
-          <li>Certificate of Analysis and MSDS</li>
-          <li>Pack formats and container loading plan</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pricing by grade and volume</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Certificate of Analysis and MSDS</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pack formats and container loading plan</li>
         </ul>
       </div>
     </div>
@@ -145,12 +132,12 @@
       <div class="footer__brand">
         <a class="brand" href="index.html" aria-label="UROX Lubricants, home">
           <span class="brand__mark" aria-hidden="true"></span>
-          <span><span class="brand__word">UROX</span><span class="brand__sub">Lubricants</span></span>
+          <span><span class="brand__word">UROX</span><span class="brand__sub">LUBRICANTS</span></span>
         </a>
-        <p>Diesel engine oils formulated in Ukraine to European lubricant standards, batch-tested to ASTM methods, and packaged for export.</p>
+        <p>Diesel engine oils formulated in Ukraine to European lubricant standards, batch-tested to ASTM methods and packaged for export.</p>
       </div>
       <div>
-        <h4>Range</h4>
+        <h4>Products</h4>
         <ul>
           <li><a href="ultra-dynamic-9000.html">Ultra Dynamic 9000</a></li>
           <li><a href="turbo-max-5000.html">Turbo Max 5000</a></li>
@@ -163,7 +150,7 @@
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="technology.html">Technology</a></li>
+          <li><a href="quality.html">Quality &amp; certification</a></li>
           <li><a href="specifications.html">Specifications</a></li>
           <li><a href="export.html">Export &amp; distribution</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -180,7 +167,7 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© 2026 UROX Lubricants</span>
+      <span>© 2026 UROX Lubricants. All rights reserved.</span>
       <span>Manufactured in Ukraine · Packaged in Pakistan</span>
     </div>
   </div>
