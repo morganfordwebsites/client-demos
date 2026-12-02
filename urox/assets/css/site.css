@@ -517,3 +517,8 @@ p:last-child{margin-bottom:0}
 .section--bone .panel__k{color:#8A5218}
 .range__row:hover .range__arw{color:#A05F1C}
 .section--bone .note{color:#5A6167}
+
+/* compact page header (product index) */
+.phead--compact .phead__in{padding-top:clamp(30px,3.4vw,52px);padding-bottom:clamp(26px,3vw,44px)}
+.phead--compact h1{font-size:clamp(34px,4.7vw,68px);margin-bottom:16px}
+.phead--compact .crumbs{margin-bottom:clamp(18px,2.2vw,28px)}
