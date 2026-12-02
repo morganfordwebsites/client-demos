@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- type ---------- */
 h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
-h1{font-size:clamp(44px,7vw,118px)}
+h1{font-size:clamp(48px,7vw,118px)}
 h2{font-size:clamp(31px,4.3vw,62px)}
 h3{font-size:clamp(21px,2vw,28px);line-height:1.12;letter-spacing:-.02em}
 p{margin:0 0 1.1em;max-width:62ch}
