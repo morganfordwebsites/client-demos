@@ -66,9 +66,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    SITE A — VETERAN MOBILE NOTARY SERVICE
    ═══════════════════════════════════════════════════ */
 #site-notary{
-  --bone:#f5f1e6; --paper:#fbf9f3; --olive:#2c3529; --olive2:#3b4634; --olive3:#46523d;
-  --brass:#a97e33; --brass-lt:#d8b477; --ink:#20261f; --mut:#5f6659;
-  --line:rgba(44,53,41,.16); --line2:rgba(44,53,41,.09);
+  --bone:#eef1e2; --paper:#fdfcf6; --olive:#26362c; --olive2:#e8ecda; --olive3:#3d5244;
+  --brass:#8f6b22; --brass-lt:#c9a961; --ink:#1e2620; --mut:#5a6459;
+  --line:rgba(38,54,44,.16); --line2:rgba(38,54,44,.08);
   font-family:'Public Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);
   line-height:1.62;-webkit-font-smoothing:antialiased}
 #site-notary h1,#site-notary h2,#site-notary h3,#site-notary .serif{
@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #site-notary .nwrap{max-width:1120px;margin:0 auto;padding:0 26px}
 #site-notary .kicker{font-size:11px;font-weight:600;letter-spacing:.19em;text-transform:uppercase;color:var(--brass)}
 
-#site-notary .nhead{position:sticky;top:var(--pv-h);z-index:90;background:rgba(251,249,243,.93);
+#site-notary .nhead{position:sticky;top:var(--pv-h);z-index:90;background:rgba(253,252,246,.93);
   backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 #site-notary .nhead .in{max-width:1120px;margin:0 auto;padding:13px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 #site-notary .nbrand{display:flex;align-items:center;gap:12px;min-width:0}
@@ -95,32 +95,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* hero */
 #site-notary .nhero{position:relative;overflow:hidden;
   background:
-    radial-gradient(120% 90% at 78% 8%,rgba(70,82,61,.55) 0%,rgba(44,53,41,0) 58%),
-    radial-gradient(90% 70% at 12% 96%,rgba(169,126,51,.20) 0%,rgba(44,53,41,0) 60%),
-    linear-gradient(165deg,#333d2d 0%,#2c3529 52%,#242b21 100%);
-  color:#f4f1e5}
+    radial-gradient(100% 80% at 84% 2%,rgba(201,169,97,.22) 0%,rgba(201,169,97,0) 60%),
+    radial-gradient(80% 70% at 6% 100%,rgba(150,170,132,.32) 0%,rgba(150,170,132,0) 62%),
+    linear-gradient(168deg,#fbfaf2 0%,#eef1e2 56%,#e6ebd7 100%);
+  color:var(--ink)}
 #site-notary .nhero .wm{position:absolute;right:-3%;top:2%;font-family:'Newsreader',serif;font-size:clamp(120px,21vw,330px);
-  line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(216,180,119,.16);
+  line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(38,54,44,.13);
   pointer-events:none;user-select:none}
 #site-notary .nhero .glow{position:absolute;inset:auto -10% -40% 40%;height:520px;
-  background:radial-gradient(closest-side,rgba(216,180,119,.16),transparent 72%);pointer-events:none}
+  background:radial-gradient(closest-side,rgba(201,169,97,.20),transparent 72%);pointer-events:none}
 #site-notary .nhero .in{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:74px 26px 84px;
   display:grid;grid-template-columns:1.28fr .72fr;gap:56px;align-items:center}
-#site-notary .nhero .kicker{color:var(--brass-lt)}
-#site-notary h1{font-size:clamp(42px,5.6vw,74px);margin:18px 0 0;color:#fbf8ef}
-#site-notary h1 em{font-style:italic;color:var(--brass-lt);display:block}
-#site-notary .nhero p.lede{margin-top:22px;max-width:44ch;font-size:16.5px;line-height:1.68;color:#cfd3c2;font-weight:300}
-#site-notary .nhero p.lede b{font-weight:600;color:#f0eddf}
+#site-notary .nhero .kicker{color:var(--brass)}
+#site-notary h1{font-size:clamp(42px,5.6vw,74px);margin:18px 0 0;color:#23302a}
+#site-notary h1 em{font-style:italic;color:var(--brass);display:block}
+#site-notary .nhero p.lede{margin-top:22px;max-width:44ch;font-size:16.5px;line-height:1.68;color:#4f5a4d;font-weight:300}
+#site-notary .nhero p.lede b{font-weight:600;color:#1e2620}
 #site-notary .ncta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-#site-notary .nbtn{display:inline-flex;align-items:center;gap:10px;background:var(--brass);color:#221a0c;
+#site-notary .nbtn{display:inline-flex;align-items:center;gap:10px;background:var(--olive);color:#f8f6ea;
   font-weight:600;font-size:14px;padding:14px 24px;border-radius:3px;transition:transform .18s,background .18s}
-#site-notary .nbtn:hover{background:#c2933f;transform:translateY(-2px)}
-#site-notary .nbtn.line{background:transparent;color:#eee9d8;border:1px solid rgba(238,233,216,.34)}
-#site-notary .nbtn.line:hover{border-color:var(--brass-lt);color:var(--brass-lt);background:rgba(216,180,119,.06)}
+#site-notary .nbtn:hover{background:var(--olive3);transform:translateY(-2px)}
+#site-notary .nbtn.line{background:transparent;color:#26362c;border:1px solid rgba(38,54,44,.30)}
+#site-notary .nbtn.line:hover{border-color:var(--brass);color:var(--brass);background:rgba(143,107,34,.06)}
 
 /* hero card */
-#site-notary .hcard{background:rgba(249,246,236,.97);color:var(--ink);border-radius:5px;
-  padding:26px 26px 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14);
+#site-notary .hcard{background:#fffdf7;color:var(--ink);border-radius:5px;
+  padding:26px 26px 22px;box-shadow:0 26px 50px -26px rgba(38,54,44,.42),0 0 0 1px rgba(38,54,44,.10);
   position:relative}
 #site-notary .hcard::after{content:"";position:absolute;inset:7px;border:1px solid rgba(44,53,41,.13);border-radius:2px;pointer-events:none}
 #site-notary .hcard .seal{width:62px;height:62px;margin-bottom:16px}
@@ -141,16 +141,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* credential strip */
-#site-notary .strip{background:var(--olive2);color:#e9e5d5;border-bottom:1px solid rgba(0,0,0,.2)}
+#site-notary .strip{background:var(--olive2);color:#3b473d;border-bottom:1px solid var(--line)}
 #site-notary .strip .in{max-width:1120px;margin:0 auto;padding:0 26px;display:grid;
   grid-template-columns:repeat(4,1fr)}
-#site-notary .strip .c{padding:20px 22px;border-left:1px solid rgba(233,229,213,.14)}
+#site-notary .strip .c{padding:20px 22px;border-left:1px solid rgba(38,54,44,.14)}
 #site-notary .strip .c:first-child{border-left:0;padding-left:0}
-#site-notary .strip .c b{display:block;font-size:13.5px;font-weight:600;color:#fbf8ef}
-#site-notary .strip .c span{display:block;font-size:11.5px;color:#a9b19c;margin-top:3px;letter-spacing:.01em}
+#site-notary .strip .c b{display:block;font-size:13.5px;font-weight:600;color:#23302a}
+#site-notary .strip .c span{display:block;font-size:11.5px;color:#6b7565;margin-top:3px;letter-spacing:.01em}
 @media(max-width:820px){
   #site-notary .strip .in{grid-template-columns:1fr 1fr;padding:0 22px}
-  #site-notary .strip .c{padding:15px 16px;border-left:0;border-top:1px solid rgba(233,229,213,.13)}
+  #site-notary .strip .c{padding:15px 16px;border-left:0;border-top:1px solid rgba(38,54,44,.12)}
   #site-notary .strip .c:nth-child(-n+2){border-top:0}
   #site-notary .strip .c:nth-child(2n){padding-left:16px}
   #site-notary .strip .c:nth-child(odd){padding-left:0}
@@ -214,15 +214,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* booking */
 #site-notary .book{background:
-    radial-gradient(90% 120% at 88% 0%,rgba(70,82,61,.5),rgba(44,53,41,0) 60%),
-    linear-gradient(160deg,#2f382a,#262e22);color:#f2efe2}
+    radial-gradient(90% 120% at 88% 0%,rgba(201,169,97,.20),rgba(201,169,97,0) 62%),
+    linear-gradient(160deg,#eef1e2,#e5ead6);color:var(--ink);border-top:1px solid var(--line)}
 #site-notary .book .in{max-width:1120px;margin:0 auto;padding:80px 26px;display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
-#site-notary .book h2{color:#fbf8ef}
-#site-notary .book .kicker{color:var(--brass-lt)}
-#site-notary .book p.body{margin-top:16px;font-size:14.5px;color:#c3c9b6;line-height:1.7;max-width:34ch}
-#site-notary .book .alt{margin-top:26px;font-size:13px;color:#a9b19c}
-#site-notary .book .alt a{color:#e6dfc9;border-bottom:1px solid rgba(230,223,201,.4)}
-#site-notary .panel{background:rgba(251,249,243,.97);border-radius:5px;padding:26px;color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+#site-notary .book h2{color:var(--olive)}
+#site-notary .book .kicker{color:var(--brass)}
+#site-notary .book p.body{margin-top:16px;font-size:14.5px;color:#4f5a4d;line-height:1.7;max-width:34ch}
+#site-notary .book .alt{margin-top:26px;font-size:13px;color:#6b7565}
+#site-notary .book .alt a{color:var(--olive);border-bottom:1px solid rgba(38,54,44,.35)}
+#site-notary .panel{background:#fffdf7;border:1px solid var(--line);border-radius:5px;padding:26px;color:var(--ink);box-shadow:0 26px 48px -30px rgba(38,54,44,.45)}
 #site-notary .flab{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:9px;display:block}
 #site-notary .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
 #site-notary .chip{font-size:12.5px;font-weight:500;padding:8px 12px;border:1px solid var(--line);border-radius:3px;
@@ -259,91 +259,93 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* footer */
-#site-notary .nfoot{background:var(--olive);color:#c9cfba;padding:52px 0 30px}
+#site-notary .nfoot{background:#e9edda;color:#4f5a4d;padding:52px 0 30px;border-top:1px solid var(--line)}
 #site-notary .nfoot .in{max-width:1120px;margin:0 auto;padding:0 26px;display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:36px}
-#site-notary .nfoot .nm{font-family:'Newsreader',serif;font-size:19px;color:#fbf8ef;line-height:1.3}
-#site-notary .nfoot .sm{font-size:12.5px;margin-top:8px;color:#9fa78f;max-width:30ch;line-height:1.6}
-#site-notary .nfoot h4{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:#8e967f;font-weight:600;margin-bottom:12px}
-#site-notary .nfoot a{font-size:13.5px;color:#dfe3d3;display:block;padding:3px 0;transition:color .18s}
-#site-notary .nfoot a:hover{color:var(--brass-lt)}
-#site-notary .nfoot .base{max-width:1120px;margin:34px auto 0;padding:18px 26px 0;border-top:1px solid rgba(255,255,255,.12);
-  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11.5px;color:#8b9379}
-#site-notary .xlink{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#e6dfc9;border:1px solid rgba(230,223,201,.28);
+#site-notary .nfoot .nm{font-family:'Newsreader',serif;font-size:19px;color:#23302a;line-height:1.3}
+#site-notary .nfoot .sm{font-size:12.5px;margin-top:8px;color:#6b7565;max-width:30ch;line-height:1.6}
+#site-notary .nfoot h4{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:#77816f;font-weight:600;margin-bottom:12px}
+#site-notary .nfoot a{font-size:13.5px;color:#3b473d;display:block;padding:3px 0;transition:color .18s}
+#site-notary .nfoot a:hover{color:var(--brass)}
+#site-notary .nfoot .base{max-width:1120px;margin:34px auto 0;padding:18px 26px 0;border-top:1px solid rgba(38,54,44,.14);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11.5px;color:#77816f}
+#site-notary .xlink{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#26362c;border:1px solid rgba(38,54,44,.25);
   border-radius:3px;padding:9px 14px;margin-top:14px;transition:all .18s}
-#site-notary .xlink:hover{background:rgba(216,180,119,.1);border-color:var(--brass-lt);color:var(--brass-lt)}
+#site-notary .xlink:hover{background:rgba(143,107,34,.07);border-color:var(--brass);color:var(--brass)}
 @media(max-width:820px){#site-notary .nfoot .in{grid-template-columns:1fr 1fr;gap:28px}#site-notary .nfoot .in>div:first-child{grid-column:1/-1}}
 
 /* ═══════════════════════════════════════════════════
    SITE B — TIM'S HOME MAINTENANCE, LLC
    ═══════════════════════════════════════════════════ */
 #site-handy{
-  --graph:#171a1c; --graph2:#22272a; --graph3:#2d3336; --bone:#f1efe9; --paper:#faf9f6;
-  --orange:#dd5f22; --orange-d:#b8460f; --orange-lt:#f08a4b; --ink:#1a1d1f; --mut:#5c6367;
-  --line:rgba(23,26,28,.14); --line2:rgba(23,26,28,.08);
+  --graph:#14171a; --graph2:#1e2326; --graph3:#2a3033; --bone:#f1f0ea; --paper:#fdfcf9;
+  --hi:#ffd400; --hi-soft:#fff6bd; --orange:#ffd400; --orange-d:#14171a; --orange-lt:#ffe45c;
+  --ink:#14171a; --mut:#5a6165;
+  --line:rgba(20,23,26,.16); --line2:rgba(20,23,26,.08);
   font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);
   line-height:1.6;-webkit-font-smoothing:antialiased}
 #site-handy h1,#site-handy h2,#site-handy h3,#site-handy .cond{
   font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;line-height:.95;
   letter-spacing:-.005em;text-transform:uppercase}
 #site-handy .hwrap{max-width:1160px;margin:0 auto;padding:0 24px}
-#site-handy .hhead{position:sticky;top:var(--pv-h);z-index:90;background:rgba(23,26,28,.96);
-  backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1)}
+#site-handy .hhead{position:sticky;top:var(--pv-h);z-index:90;background:rgba(253,252,249,.94);
+  backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
 #site-handy .hhead .in{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 #site-handy .hbrand{display:flex;align-items:center;gap:11px}
 #site-handy .mark{width:38px;height:38px;flex:0 0 38px;background:var(--orange);border-radius:2px;
   display:grid;place-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;color:#14171a;letter-spacing:-.02em}
-#site-handy .hbrand .t1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:#f4f2ec;text-transform:uppercase;letter-spacing:.01em;line-height:1}
-#site-handy .hbrand .t2{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8b9195;margin-top:4px}
+#site-handy .hbrand .t1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:#14171a;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+#site-handy .hbrand .t2{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b7276;margin-top:4px}
 #site-handy .hlinks{display:flex;align-items:center;gap:24px}
-#site-handy .hlinks a{font-size:13px;font-weight:500;color:#b9bdc0;transition:color .18s}
-#site-handy .hlinks a:hover{color:#fff}
-#site-handy .hcall{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#14171a;
+#site-handy .hlinks a{font-size:13px;font-weight:500;color:#4b5257;transition:color .18s}
+#site-handy .hlinks a:hover{color:#14171a}
+#site-handy .hcall{display:inline-flex;align-items:center;gap:8px;background:#14171a;color:var(--hi);
   font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:2px;transition:background .18s,transform .18s}
-#site-handy .hcall:hover{background:var(--orange-lt);transform:translateY(-2px)}
+#site-handy .hcall:hover{background:#000;transform:translateY(-2px)}
 @media(max-width:900px){#site-handy .hlinks a:not(.hcall){display:none}}
 
 /* hero */
 #site-handy .hhero{position:relative;overflow:hidden;background:
-    linear-gradient(115deg,#1b1f21 0%,#171a1c 58%,#1f2426 100%);color:#f2f0ea}
+    radial-gradient(78% 88% at 94% 2%,rgba(255,212,0,.34) 0%,rgba(255,212,0,0) 62%),
+    linear-gradient(115deg,#fbfaf5 0%,#f3f2ec 58%,#ecebe4 100%);color:var(--ink)}
 #site-handy .hhero .grain{position:absolute;inset:0;opacity:.55;pointer-events:none;
-  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 1px,transparent 1px 9px)}
+  background-image:repeating-linear-gradient(135deg,rgba(20,23,26,.035) 0 1px,transparent 1px 9px)}
 #site-handy .hhero .wm{position:absolute;left:-2%;bottom:-4%;font-family:'Barlow Condensed',sans-serif;font-weight:800;
   font-size:clamp(110px,20vw,300px);line-height:.72;letter-spacing:-.02em;color:transparent;
-  -webkit-text-stroke:1px rgba(240,138,75,.15);pointer-events:none;user-select:none;text-transform:uppercase}
+  -webkit-text-stroke:1px rgba(20,23,26,.10);pointer-events:none;user-select:none;text-transform:uppercase}
 #site-handy .hhero .stripe{position:absolute;top:0;left:0;right:0;height:5px;
   background:repeating-linear-gradient(115deg,var(--orange) 0 22px,#1b1f21 22px 44px)}
 #site-handy .hhero .in{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:72px 24px 78px;
   display:grid;grid-template-columns:1.3fr .7fr;gap:52px;align-items:center}
-#site-handy .hkick{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--orange-lt)}
-#site-handy .hkick::before{content:"";width:26px;height:2px;background:var(--orange)}
-#site-handy h1{font-size:clamp(46px,6.6vw,88px);margin:16px 0 0;color:#fbfaf7}
-#site-handy h1 .ac{color:var(--orange-lt)}
-#site-handy .hhero p.lede{margin-top:20px;max-width:46ch;font-size:16px;line-height:1.68;color:#b6bbbe;font-weight:400}
-#site-handy .hhero p.lede b{color:#f0eee8;font-weight:600}
+#site-handy .hkick{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:#14171a}
+#site-handy .hkick::before{content:"";width:26px;height:3px;background:#14171a}
+#site-handy h1{font-size:clamp(46px,6.6vw,88px);margin:16px 0 0;color:#14171a}
+#site-handy h1 .ac{background:linear-gradient(transparent 54%,var(--hi) 54%);padding:0 .06em;color:#14171a}
+#site-handy .hhero p.lede{margin-top:20px;max-width:46ch;font-size:16px;line-height:1.68;color:#4b5257;font-weight:400}
+#site-handy .hhero p.lede b{color:#14171a;font-weight:600}
 #site-handy .hcta{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
-#site-handy .hbtn{display:inline-flex;align-items:center;gap:9px;background:var(--orange);color:#14171a;
+#site-handy .hbtn{display:inline-flex;align-items:center;gap:9px;background:#14171a;color:var(--hi);
   font-weight:700;font-size:14px;padding:14px 22px;border-radius:2px;transition:background .18s,transform .18s}
-#site-handy .hbtn:hover{background:var(--orange-lt);transform:translateY(-2px)}
-#site-handy .hbtn.line{background:transparent;color:#e8e6e0;border:1px solid rgba(255,255,255,.28)}
-#site-handy .hbtn.line:hover{border-color:var(--orange-lt);color:var(--orange-lt);background:rgba(240,138,75,.07)}
+#site-handy .hbtn:hover{background:#000;transform:translateY(-2px)}
+#site-handy .hbtn.line{background:transparent;color:#14171a;border:1px solid rgba(20,23,26,.30)}
+#site-handy .hbtn.line:hover{border-color:#14171a;color:#14171a;background:rgba(20,23,26,.05)}
 
 /* work order card */
-#site-handy .wo{background:#f4f2ec;color:var(--ink);border-radius:2px;position:relative;
-  box-shadow:0 28px 54px -26px rgba(0,0,0,.7);border-top:4px solid var(--orange)}
+#site-handy .wo{background:var(--hi);color:#14171a;border-radius:2px;position:relative;
+  box-shadow:0 26px 50px -26px rgba(20,23,26,.45);border-top:4px solid #14171a}
 #site-handy .wo .hd{display:flex;justify-content:space-between;align-items:center;
-  padding:11px 18px;border-bottom:1px dashed rgba(23,26,28,.24);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#6d7478}
+  padding:11px 18px;border-bottom:1px dashed rgba(20,23,26,.38);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(20,23,26,.72)}
 #site-handy .wo .bd{padding:20px 18px 22px}
 #site-handy .wo .who{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
   font-size:23px;line-height:1.05;letter-spacing:0}
-#site-handy .wo .sub{font-size:11.5px;color:#6d7478;margin-top:5px;letter-spacing:.02em}
+#site-handy .wo .sub{font-size:11.5px;color:rgba(20,23,26,.72);margin-top:5px;letter-spacing:.02em}
 #site-handy .wo .tel{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:31px;
   letter-spacing:.01em;color:var(--graph);margin:16px 0 1px;transition:color .18s}
-#site-handy .wo .tel:hover{color:var(--orange-d)}
-#site-handy .wo .lines{margin-top:16px;border-top:1px solid rgba(23,26,28,.14);padding-top:12px;font-size:12px;color:#41474a}
+#site-handy .wo .tel:hover{color:#000}
+#site-handy .wo .lines{margin-top:16px;border-top:1px solid rgba(20,23,26,.22);padding-top:12px;font-size:12px;color:#242a2e}
 #site-handy .wo .lines div{display:flex;justify-content:space-between;padding:3px 0}
-#site-handy .wo .lines span:first-child{color:#7c8387}
-#site-handy .wo .mail{display:inline-block;margin-top:12px;font-size:12px;color:#41474a;border-bottom:1px solid rgba(23,26,28,.25);padding-bottom:1px}
+#site-handy .wo .lines span:first-child{color:rgba(20,23,26,.66)}
+#site-handy .wo .mail{display:inline-block;margin-top:12px;font-size:12px;color:#14171a;border-bottom:1px solid rgba(20,23,26,.45);padding-bottom:1px}
 @media(max-width:900px){
   #site-handy .hhero .in{grid-template-columns:1fr;gap:34px;padding:50px 20px 58px}
   #site-handy .hhero .wm{font-size:140px;bottom:auto;top:auto;opacity:.5}
@@ -351,16 +353,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* handy stats bar */
-#site-handy .hbar{background:var(--orange);color:#14171a}
+#site-handy .hbar{background:#14171a;color:var(--hi)}
 #site-handy .hbar .in{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr)}
-#site-handy .hbar .s{padding:16px 20px;border-left:1px solid rgba(20,23,26,.18)}
+#site-handy .hbar .s{padding:16px 20px;border-left:1px solid rgba(255,255,255,.16)}
 #site-handy .hbar .s:first-child{border-left:0;padding-left:0}
 #site-handy .hbar .s b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;
   text-transform:uppercase;letter-spacing:.01em;line-height:1.1}
-#site-handy .hbar .s span{display:block;font-size:11px;font-weight:500;color:rgba(20,23,26,.72);margin-top:2px}
+#site-handy .hbar .s span{display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,.6);margin-top:2px}
 @media(max-width:820px){
   #site-handy .hbar .in{grid-template-columns:1fr 1fr;padding:0 20px}
-  #site-handy .hbar .s{padding:12px 14px;border-left:0;border-top:1px solid rgba(20,23,26,.16)}
+  #site-handy .hbar .s{padding:12px 14px;border-left:0;border-top:1px solid rgba(255,255,255,.14)}
   #site-handy .hbar .s:nth-child(-n+2){border-top:0}
   #site-handy .hbar .s:nth-child(odd){padding-left:0}
 }
@@ -368,14 +370,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #site-handy .hsec{padding:82px 0}
 #site-handy .hhead2{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:40px;flex-wrap:wrap}
 #site-handy h2{font-size:clamp(32px,4.2vw,50px);color:var(--graph)}
-#site-handy h2 .ac{color:var(--orange-d)}
+#site-handy h2 .ac{color:#14171a;background:linear-gradient(transparent 56%,var(--hi) 56%);padding:0 .05em}
 #site-handy .hhead2 p{max-width:36ch;font-size:14px;color:var(--mut);line-height:1.65}
 
 /* jobs */
 #site-handy .jobs{border-top:2px solid var(--graph)}
 #site-handy .job{display:grid;grid-template-columns:64px 1.1fr 1.3fr;gap:22px;padding:24px 0;
   border-bottom:1px solid var(--line);align-items:start;transition:background .2s,padding .2s}
-#site-handy .job:hover{background:#f4f2ec;padding-left:14px;padding-right:14px}
+#site-handy .job:hover{background:#f4f3ed;padding-left:14px;padding-right:14px}
 #site-handy .job .n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:.8;
   color:rgba(23,26,28,.16);letter-spacing:-.02em;padding-top:4px}
 #site-handy .job h3{font-size:22px;color:var(--graph);line-height:1.1}
@@ -418,30 +420,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* ticket builder */
-#site-handy .ticket{background:var(--graph);color:#eceae4;position:relative;overflow:hidden}
+#site-handy .ticket{background:#f2f1eb;color:var(--ink);position:relative;overflow:hidden;border-top:2px solid #14171a}
 #site-handy .ticket .stripe{position:absolute;top:0;left:0;right:0;height:5px;
   background:repeating-linear-gradient(115deg,var(--orange) 0 22px,#1b1f21 22px 44px)}
 #site-handy .ticket .in{max-width:1160px;margin:0 auto;padding:78px 24px;display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:start}
-#site-handy .ticket h2{color:#fbfaf7}
-#site-handy .ticket p.body{margin-top:14px;font-size:14px;color:#b0b5b8;line-height:1.7;max-width:33ch}
-#site-handy .ticket .alt{margin-top:22px;font-size:12.5px;color:#8b9195}
-#site-handy .ticket .alt a{color:#e8e6e0;border-bottom:1px solid rgba(232,230,224,.4)}
-#site-handy .tpanel{background:#f4f2ec;color:var(--ink);border-radius:2px;padding:24px;border-top:4px solid var(--orange)}
+#site-handy .ticket h2{color:var(--graph)}
+#site-handy .ticket p.body{margin-top:14px;font-size:14px;color:#4b5257;line-height:1.7;max-width:33ch}
+#site-handy .ticket .alt{margin-top:22px;font-size:12.5px;color:#6b7276}
+#site-handy .ticket .alt a{color:#14171a;border-bottom:1px solid rgba(20,23,26,.4)}
+#site-handy .tpanel{background:#fff;color:var(--ink);border:1px solid var(--line);border-top:4px solid #14171a;border-radius:2px;padding:24px}
 #site-handy .tlab{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6d7478;font-weight:700;margin-bottom:9px;display:block}
 #site-handy .picks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:18px}
 #site-handy .pick{display:flex;align-items:center;gap:9px;font-size:12.5px;padding:9px 11px;border:1px solid var(--line);
   border-radius:2px;background:#fff;cursor:pointer;transition:all .15s;line-height:1.25;color:#3f464a}
 #site-handy .pick:hover{border-color:var(--graph)}
-#site-handy .pick input{accent-color:var(--orange);width:14px;height:14px;flex:0 0 14px;margin:0}
-#site-handy .pick:has(input:checked){background:#fff4ee;border-color:var(--orange);color:#14171a;font-weight:600}
+#site-handy .pick input{accent-color:#14171a;width:14px;height:14px;flex:0 0 14px;margin:0}
+#site-handy .pick:has(input:checked){background:var(--hi-soft);border-color:#14171a;color:#14171a;font-weight:600}
 #site-handy .tfields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 #site-handy .tfields .full{grid-column:1/-1}
 #site-handy .tpanel input,#site-handy .tpanel select,#site-handy .tpanel textarea{width:100%;padding:10px 11px;
   border:1px solid var(--line);border-radius:2px;font-family:inherit;font-size:13.5px;background:#fff;color:var(--ink)}
 #site-handy .tpanel textarea{resize:vertical;min-height:64px}
-#site-handy .tpanel .go{width:100%;background:var(--graph);color:#f4f2ec;font-weight:700;font-size:13.5px;
+#site-handy .tpanel .go{width:100%;background:#14171a;color:var(--hi);font-weight:700;font-size:13.5px;
   padding:13px;border-radius:2px;transition:background .18s}
-#site-handy .tpanel .go:hover{background:#2d3336}
+#site-handy .tpanel .go:hover{background:#000}
 #site-handy .tpanel .fine{font-size:11px;color:#7c8387;margin-top:11px;line-height:1.55}
 #site-handy .tpanel .warn{font-size:11.5px;color:#a03c0c;margin-top:9px;display:none}
 #site-handy .tpanel .warn.on{display:block}
@@ -483,7 +485,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:#7c8387}
 #site-handy .hxlink{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#dcdfe0;border:1px solid rgba(255,255,255,.22);
   border-radius:2px;padding:9px 13px;margin-top:13px;transition:all .18s}
-#site-handy .hxlink:hover{background:rgba(240,138,75,.1);border-color:var(--orange-lt);color:var(--orange-lt)}
+#site-handy .hxlink:hover{background:rgba(255,212,0,.12);border-color:var(--hi);color:var(--hi)}
 @media(max-width:820px){#site-handy .hfoot .in{grid-template-columns:1fr 1fr;gap:26px}#site-handy .hfoot .in>div:first-child{grid-column:1/-1}}
 </style>
 </head>
@@ -511,7 +513,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="none" stroke="#a97e33" stroke-width="1.2"/>
           <circle cx="32" cy="32" r="25" fill="none" stroke="#a97e33" stroke-width=".7" stroke-dasharray="2 3"/>
-          <circle cx="32" cy="32" r="19" fill="#2c3529"/>
+          <circle cx="32" cy="32" r="19" fill="#26362c"/>
           <path d="M32 21.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.8z" fill="#d8b477"/>
         </svg>
         <span>
@@ -550,7 +552,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="none" stroke="#a97e33" stroke-width="1.2"/>
           <circle cx="32" cy="32" r="25" fill="none" stroke="#a97e33" stroke-width=".7" stroke-dasharray="2 3"/>
-          <circle cx="32" cy="32" r="19" fill="#2c3529"/>
+          <circle cx="32" cy="32" r="19" fill="#26362c"/>
           <path d="M32 21.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.8z" fill="#d8b477"/>
         </svg>
         <div class="nm">Veteran Mobile Notary Service</div>
