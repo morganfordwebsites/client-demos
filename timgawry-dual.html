@@ -1023,7 +1023,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     handy:"Tim's Home Maintenance, LLC · Handyman & Plumbing · Cleveland Heights, OH"
   };
 
-  function show(which, push){
+  function show(which, push, scroll){
     if(!sites[which]) which = 'notary';
     bar.setAttribute('data-active', which);
     btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.site === which)); });
@@ -1034,7 +1034,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     if(push){
       try{ history.replaceState(null,'','#'+which); }catch(e){}
     }
-    window.scrollTo({top:0,behavior:'auto'});
+    if(scroll !== false) window.scrollTo({top:0,behavior:'auto'});
   }
 
   btns.forEach(function(b){
@@ -1044,12 +1044,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     a.addEventListener('click', function(ev){ ev.preventDefault(); show(a.dataset.goto, true); });
   });
   var start = (location.hash || '').replace('#','');
-  if(start === 'handy' || start === 'notary') show(start, false);
+  var guess = start.indexOf('h-') === 0 ? 'handy' : (start.indexOf('n-') === 0 ? 'notary' : start);
+  if(guess === 'handy' || guess === 'notary') show(guess, false, false);
   var firstMap = document.querySelector('.site.is-active iframe[data-src]');
   if(firstMap){ firstMap.src = firstMap.getAttribute('data-src'); firstMap.removeAttribute('data-src'); }
+  if(start && start !== 'handy' && start !== 'notary'){
+    var target = document.getElementById(start);
+    if(target) setTimeout(function(){ target.scrollIntoView({behavior:'auto',block:'start'}); }, 60);
+  }
   window.addEventListener('hashchange', function(){
     var h = (location.hash || '').replace('#','');
-    if(h === 'handy' || h === 'notary') show(h, false);
+    if(h === 'handy' || h === 'notary') show(h, false, true);
   });
 
   /* ── notary appointment builder ── */
