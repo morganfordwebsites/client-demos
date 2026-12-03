@@ -729,7 +729,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
             <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line2);max-width:280px"><span style="color:var(--mut)">Sunday</span><span>By appointment</span></div>
           </div>
           <div class="map">
-            <iframe title="Map showing the Cleveland Heights base area" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-81.5648%2C41.5248%2C-81.5388%2C41.5384&amp;layer=mapnik&amp;marker=41.5316%2C-81.5519"></iframe>
+            <iframe id="n-map" title="Map of the Cleveland Heights area" data-src="https://www.openstreetmap.org/export/embed.html?bbox=-81.5648%2C41.5248%2C-81.5388%2C41.5384&amp;layer=mapnik&amp;marker=41.5316%2C-81.5519"></iframe>
           </div>
           <p class="adr">1063 Pembrook Rd, Cleveland Heights, OH 44121 &mdash; mobile service, appointments only.</p>
         </div>
@@ -977,7 +977,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div class="col">
           <h3>Where to find me</h3>
           <div class="map">
-            <iframe title="Map showing the Cleveland Heights service area" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-81.5648%2C41.5248%2C-81.5388%2C41.5384&amp;layer=mapnik&amp;marker=41.5316%2C-81.5519"></iframe>
+            <iframe id="h-map" title="Map of the Cleveland Heights service area" data-src="https://www.openstreetmap.org/export/embed.html?bbox=-81.5648%2C41.5248%2C-81.5388%2C41.5384&amp;layer=mapnik&amp;marker=41.5316%2C-81.5519"></iframe>
           </div>
           <p class="adr">1063 Pembrook Rd, Cleveland Heights, OH 44121<br>Call or text (502) 615-9454 &middot; tjgawry@gmail.com</p>
         </div>
@@ -1028,6 +1028,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     bar.setAttribute('data-active', which);
     btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.site === which)); });
     Object.keys(sites).forEach(function(k){ sites[k].classList.toggle('is-active', k === which); });
+    var map = sites[which].querySelector('iframe[data-src]');
+    if(map){ map.src = map.getAttribute('data-src'); map.removeAttribute('data-src'); }
     document.title = titles[which];
     if(push){
       try{ history.replaceState(null,'','#'+which); }catch(e){}
@@ -1043,6 +1045,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   });
   var start = (location.hash || '').replace('#','');
   if(start === 'handy' || start === 'notary') show(start, false);
+  var firstMap = document.querySelector('.site.is-active iframe[data-src]');
+  if(firstMap){ firstMap.src = firstMap.getAttribute('data-src'); firstMap.removeAttribute('data-src'); }
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash || '').replace('#','');
+    if(h === 'handy' || h === 'notary') show(h, false);
+  });
 
   /* ── notary appointment builder ── */
   var days = [], times = ['9:00 AM','10:00 AM','11:00 AM','1:00 PM','2:00 PM','3:00 PM','4:00 PM'];
