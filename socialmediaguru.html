@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en" data-arm="social">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Guru, LLC · Social media management and Florida notary · LaBelle, FL</title>
+<meta name="description" content="Done-for-you social media management from $99 a month, plus Florida notary services by appointment in LaBelle. One operator, Antwian M. Crawford, certified, bonded and insured.">
+<meta name="theme-color" content="#14181B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314181B'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='19' fill='%23F4F1EA'%3ES%3C/text%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%230A7BA6' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F1EA;
+  --surface:#FFFFFF;
+  --ink:#14181B;
+  --muted:#5F5E58;
+  --line:rgba(20,24,27,.16);
+  --line-soft:rgba(20,24,27,.08);
+  --accent:#0A7BA6;
+  --accent-ink:#075F82;
+  --accent-soft:#E4EFF4;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Inter Tight',system-ui,-apple-system,sans-serif;
+  --s1:14px; --s2:22px; --s3:38px; --s4:64px;
+  --pad:clamp(20px,4vw,32px);
+  --sec:clamp(56px,7.4vw,104px);
+}
+html[data-arm="notary"]{
+  --accent:#8A6A2F;
+  --accent-ink:#6B4F1E;
+  --accent-soft:#F0E8D5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  transition:background .3s ease-out;
+}
+img{max-width:100%;display:block}
+a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:1px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* type */
+h1,h2,h3,h4,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
+h1{font-size:clamp(2.9rem,6.3vw,5.4rem);line-height:.96}
+h1 em,h2 em{font-style:italic}
+h2{font-size:clamp(1.95rem,3.5vw,3rem);line-height:1.03}
+h3{font-size:clamp(1.3rem,1.9vw,1.55rem);line-height:1.2}
+.kicker{
+  font-family:var(--sans);font-size:11.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:12px;margin-bottom:22px;
+}
+.kicker::before{content:"";width:26px;height:1px;background:var(--accent);flex:none}
+.lede{font-size:clamp(1.02rem,1.35vw,1.15rem);color:var(--muted);max-width:52ch}
+.tiny{font-size:13.5px;color:var(--muted);line-height:1.55}
+
+/* preview banner */
+.banner{
+  background:var(--ink);color:#E8E3D6;text-align:center;
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;padding:9px 16px;
+}
+
+/* header */
+.hdr{
+  position:sticky;top:0;z-index:60;background:var(--paper);
+  border-bottom:1px solid var(--line-soft);
+  transition:box-shadow .2s ease-out;
+}
+.hdr.scrolled{box-shadow:0 12px 30px -18px rgba(20,24,27,.35)}
+.hdr-in{
+  max-width:1180px;margin:0 auto;padding:12px var(--pad);
+  display:flex;align-items:center;gap:18px;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.mark{
+  width:40px;height:40px;flex:none;display:grid;place-items:center;
+  background:var(--ink);color:#F4F1EA;border-radius:2px;
+  font-family:var(--serif);font-size:16px;letter-spacing:.02em;position:relative;
+}
+.mark::after{content:"";position:absolute;inset:3px;border:1px solid var(--accent);opacity:.75;border-radius:1px}
+.brand-txt b{display:block;font-family:var(--serif);font-size:1.1rem;line-height:1.1;letter-spacing:0}
+.brand-txt small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{
+  font-size:12px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;padding:6px 0;
+  border-bottom:1px solid transparent;transition:color .15s,border-color .15s;
+}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.switch{
+  display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:2px;
+  background:var(--surface);flex:none;margin-right:auto;
+}
+.switch button{
+  font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);background:none;border:0;
+  padding:8px 12px;cursor:pointer;border-radius:1px;
+  transition:background .18s ease-out,color .18s ease-out;
+  display:flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#F4F1EA}
+.switch button:hover{color:var(--ink)}
+.switch button[aria-pressed="true"]:hover{color:#F4F1EA}
+.switch .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+.sw-sm{display:none}
+.switch button[aria-pressed="true"] .dot{opacity:1;background:var(--accent)}
+.tel-btn{
+  flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  font-size:13px;font-weight:600;color:var(--ink);
+  border:1px solid var(--line);padding:9px 13px;border-radius:2px;
+  transition:transform .18s ease-out,border-color .18s;
+}
+.tel-btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.01em;
+  padding:14px 22px;border-radius:2px;border:1px solid transparent;
+  text-decoration:none;cursor:pointer;
+  transition:transform .18s ease-out,background .18s,color .18s,border-color .18s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--ink);color:#F7F5F0}
+.btn-solid:hover{background:#000}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* hero */
+.hero{padding:clamp(40px,5.5vw,72px) 0 var(--sec);border-bottom:1px solid var(--line-soft)}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(28px,4.5vw,64px);align-items:center}
+.hero h1{margin-bottom:24px}
+.hero h1 .accent-line{display:block;color:var(--accent-ink)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line-soft)}
+.trust div{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.trust b{color:var(--ink);font-weight:600}
+.trust .tick{width:5px;height:5px;background:var(--accent);border-radius:50%;flex:none}
+
+/* social hero media */
+.hero-media{position:relative;min-height:380px}
+.stack{position:relative;height:100%}
+.ph{border-radius:2px;overflow:hidden;background:#e8e4da;box-shadow:0 30px 60px -34px rgba(20,24,27,.55)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph-main{width:78%;max-width:390px;margin-left:auto;aspect-ratio:3/4}
+.ph-back{
+  position:absolute;left:0;top:8%;width:44%;max-width:210px;aspect-ratio:9/16;
+  transform:rotate(-3deg);box-shadow:0 20px 40px -26px rgba(20,24,27,.5);
+}
+.chip{
+  position:absolute;left:2%;bottom:-6px;z-index:3;
+  background:var(--surface);border:1px solid var(--line);border-radius:2px;
+  padding:16px 18px;max-width:270px;
+  box-shadow:0 20px 40px -28px rgba(20,24,27,.5);
+}
+.chip .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:600}
+.chip b{display:block;font-family:var(--serif);font-size:1.22rem;margin:6px 0 4px;line-height:1.15}
+.chip a{font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:1px}
+
+/* notary certificate card */
+.cert{
+  background:var(--surface);border:1px solid var(--line);border-radius:2px;
+  padding:clamp(22px,3vw,34px);max-width:420px;margin-left:auto;position:relative;
+  box-shadow:0 30px 60px -40px rgba(20,24,27,.45);
+}
+.cert::before{content:"";position:absolute;inset:8px;border:1px solid var(--line-soft);pointer-events:none}
+.cert-top{
+  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;text-align:center;position:relative;z-index:2;
+}
+.seal{width:104px;height:104px;margin:18px auto 16px;display:block}
+.cert-name{
+  font-family:var(--serif);font-size:1.9rem;text-align:center;line-height:1.1;
+  position:relative;z-index:2;
+}
+.cert-role{
+  text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px;
+  letter-spacing:.04em;position:relative;z-index:2;
+}
+.cert-facts{list-style:none;margin-top:22px;border-top:1px solid var(--line-soft);position:relative;z-index:2}
+.cert-facts li{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px;
+}
+.cert-facts span:first-child{color:var(--muted)}
+.cert-facts span:last-child{font-weight:600}
+.cert-sign{
+  font-family:var(--serif);font-style:italic;font-size:1.4rem;text-align:center;
+  margin-top:18px;color:var(--accent-ink);position:relative;z-index:2;
+}
+
+/* bridge */
+.bridge{padding:var(--sec) 0;border-bottom:1px solid var(--line-soft)}
+.bridge-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);
+  margin-top:30px;max-width:900px;
+}
+.bridge-grid p{color:var(--muted);font-size:16px}
+.bridge-grid p b{color:var(--ink);font-weight:600}
+.bridge-note{
+  margin-top:30px;font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.6rem);
+  line-height:1.3;max-width:34ch;color:var(--ink);
+}
+.bridge-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* section shells */
+section{scroll-margin-top:100px}
+.sec{padding:var(--sec) 0}
+.sec + .sec{border-top:1px solid var(--line-soft)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(30px,4vw,50px)}
+.sec-head .lede{margin-top:14px}
+
+/* editorial rows */
+.rows{border-top:1px solid var(--line)}
+.row{
+  display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:clamp(14px,2.5vw,30px);
+  padding:26px 0;border-bottom:1px solid var(--line-soft);align-items:start;
+  transition:background .2s ease-out;
+}
+.row:hover{background:rgba(20,24,27,.018)}
+.row .num{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--muted);padding-top:7px}
+.row h3{margin-bottom:7px}
+.row p{color:var(--muted);font-size:15px;max-width:56ch}
+.row .price{font-size:14px;font-weight:600;white-space:nowrap;text-align:right;padding-top:4px}
+.row .price small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.04em;margin-top:3px}
+
+/* work strip */
+.strip{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,1fr);
+  gap:16px;overflow-x:auto;padding-bottom:14px;
+  scroll-snap-type:x mandatory;
+}
+.strip figure{scroll-snap-align:start}
+.strip .ph{aspect-ratio:9/16}
+.strip figcaption{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:9px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+.pair figure .ph{aspect-ratio:1/1}
+.pair figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;max-width:44ch}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px)}
+.plan{
+  background:var(--surface);border:1px solid var(--line);border-radius:2px;
+  padding:clamp(20px,2.4vw,28px);position:relative;display:flex;flex-direction:column;
+  transition:transform .2s ease-out,box-shadow .2s ease-out;
+}
+.plan:hover{transform:translateY(-3px);box-shadow:0 24px 44px -34px rgba(20,24,27,.5)}
+.plan.featured{border-color:var(--ink);box-shadow:0 24px 44px -34px rgba(20,24,27,.45)}
+.badge{
+  position:absolute;top:-1px;right:-1px;background:var(--ink);color:#F4F1EA;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  padding:6px 10px;
+}
+.plan .name{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.plan .amt{font-family:var(--serif);font-size:2.9rem;line-height:1;margin:14px 0 2px}
+.plan .amt span{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan .count{font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.plan ul{list-style:none;border-top:1px solid var(--line-soft);padding-top:16px;margin-top:auto}
+.plan li{font-size:13.5px;padding:5px 0 5px 18px;position:relative;color:var(--muted)}
+.plan li::before{content:"";position:absolute;left:0;top:12px;width:7px;height:1px;background:var(--accent)}
+.plan-note{margin-top:20px;font-size:13px;color:var(--muted)}
+
+/* calculator */
+.calc{
+  margin-top:clamp(34px,5vw,60px);border:1px solid var(--line);border-radius:2px;
+  background:var(--surface);display:grid;grid-template-columns:1.25fr .75fr;
+}
+.calc-form{padding:clamp(22px,3vw,36px);border-right:1px solid var(--line-soft)}
+.calc-form h3{margin-bottom:6px}
+.calc-form .tiny{margin-bottom:22px}
+.fld{margin-bottom:20px}
+.fld > label,.fld .lbl{
+  display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin-bottom:9px;
+}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;cursor:pointer}
+.opt span{
+  display:block;font-size:13px;font-weight:500;padding:8px 12px;border:1px solid var(--line);
+  border-radius:2px;color:var(--muted);transition:all .16s ease-out;cursor:pointer;
+}
+.opt input:checked + span{border-color:var(--ink);background:var(--ink);color:#F4F1EA}
+.opt input:focus-visible + span{outline:2px solid var(--accent-ink);outline-offset:2px}
+select{
+  font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);border-radius:2px;padding:11px 12px;width:100%;cursor:pointer;
+}
+.calc-total{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;background:var(--paper)}
+.calc-total .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sum{font-family:var(--serif);font-size:clamp(2.6rem,4.4vw,3.4rem);line-height:1;margin:14px 0 4px}
+.sum small{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--muted)}
+.breakdown{list-style:none;margin:18px 0 0;border-top:1px solid var(--line-soft);padding-top:14px;font-size:13px}
+.breakdown li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;color:var(--muted)}
+.breakdown li span:last-child{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.breakdown li.empty{color:var(--muted);font-style:italic}
+.calc-total .btn{margin-top:auto;width:100%}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--accent-ink)}
+.step h3{margin:12px 0 8px;font-size:1.22rem}
+.step p{font-size:14.5px;color:var(--muted)}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,28px)}
+.review{background:var(--surface);border:1px solid var(--line-soft);border-radius:2px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column}
+.review blockquote{font-family:var(--serif);font-size:1.16rem;line-height:1.42;margin-bottom:20px}
+.review .who{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:auto}
+.stars{display:flex;gap:3px;margin-bottom:14px}
+.stars svg{width:13px;height:13px;fill:var(--accent)}
+
+/* notary chooser */
+.chooser{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,52px);align-items:start}
+.doc-list{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line)}
+.doc-btn{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  font-family:var(--sans);font-size:15px;font-weight:500;text-align:left;
+  background:none;border:0;border-bottom:1px solid var(--line-soft);
+  padding:15px 4px;cursor:pointer;color:var(--muted);
+  transition:color .15s,padding .15s,background .15s;
+}
+.doc-btn:hover{color:var(--ink);background:rgba(20,24,27,.02)}
+.doc-btn[aria-pressed="true"]{color:var(--ink);font-weight:600;background:var(--accent-soft)}
+.doc-btn .arw{opacity:0;transition:opacity .15s;font-family:var(--serif)}
+.doc-btn[aria-pressed="true"] .arw{opacity:1}
+.doc-panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:2px;
+  padding:clamp(22px,3vw,34px);
+}
+.doc-panel h3{margin-bottom:10px}
+.doc-panel p{font-size:15px;color:var(--muted);margin-bottom:18px}
+.bring{list-style:none;border-top:1px solid var(--line-soft);padding-top:16px}
+.bring li{position:relative;padding:7px 0 7px 24px;font-size:14.5px}
+.bring li::before{
+  content:"";position:absolute;left:2px;top:14px;width:9px;height:9px;
+  border:1px solid var(--accent);border-radius:50%;
+}
+.doc-tag{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent-ink);border:1px solid var(--accent);padding:4px 8px;border-radius:1px;margin-bottom:14px}
+
+/* fees */
+.fee-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px)}
+.fee-card{border:1px solid var(--line);border-radius:2px;padding:clamp(22px,3vw,32px);background:var(--surface)}
+.fee-card .big{font-family:var(--serif);font-size:2.6rem;line-height:1;margin-bottom:8px}
+.fee-card .big span{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:500}
+.fee-card p{font-size:14.5px;color:var(--muted)}
+.fee-list{list-style:none;margin-top:16px}
+.fee-list li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line-soft);font-size:14px}
+.fee-list li span:last-child{color:var(--muted)}
+.disclaimer{
+  margin-top:clamp(22px,3vw,32px);border-left:2px solid var(--accent);
+  padding:4px 0 4px 18px;font-size:14px;color:var(--muted);max-width:70ch;
+}
+
+/* forms */
+.booking{display:grid;grid-template-columns:1fr .8fr;gap:clamp(24px,4vw,56px);align-items:start}
+form .fld{margin-bottom:16px}
+input[type=text],input[type=email],input[type=tel],textarea{
+  font-family:var(--sans);font-size:15px;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:2px;padding:12px 13px;width:100%;
+  transition:border-color .15s;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--accent-ink)}
+textarea{resize:vertical;min-height:96px}
+.form-note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+.side-card{border:1px solid var(--line);border-radius:2px;padding:clamp(20px,2.6vw,28px);background:var(--surface)}
+.hours{list-style:none;margin-top:6px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.hours li:last-child{border-bottom:0}
+.hours li span:first-child{color:var(--muted)}
+.hours li span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.hours li.closed span:last-child{color:var(--muted);font-weight:500}
+.map{
+  margin-top:20px;border:1px solid var(--line);border-radius:2px;position:relative;
+  aspect-ratio:16/9;background:
+    linear-gradient(var(--line-soft) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--line-soft) 1px,transparent 1px) 0 0/28px 100%,
+    var(--accent-soft);
+  display:grid;place-items:center;overflow:hidden;
+}
+.map .pin{
+  background:var(--surface);border:1px solid var(--ink);border-radius:2px;
+  padding:10px 14px;font-size:12px;font-weight:600;text-align:center;line-height:1.35;
+  box-shadow:0 14px 28px -20px rgba(20,24,27,.6);max-width:78%;
+}
+.map .pin span{display:block;font-weight:500;color:var(--muted);font-size:11px;margin-top:2px}
+.map-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px)}
+.contact-big{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.4rem);line-height:1;letter-spacing:-.02em}
+.contact-big a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent)}
+.contact-big a:hover{color:var(--accent-ink)}
+.contact-rows{margin-top:28px;border-top:1px solid var(--line)}
+.contact-rows a,.contact-rows div{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:13px 0;border-bottom:1px solid var(--line-soft);
+  font-size:14.5px;text-decoration:none;color:var(--ink);
+}
+.contact-rows .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials a{
+  width:38px;height:38px;border:1px solid var(--line);border-radius:2px;
+  display:grid;place-items:center;color:var(--ink);transition:transform .18s,border-color .18s;
+}
+.socials a:hover{transform:translateY(-2px);border-color:var(--ink)}
+.socials svg{width:16px;height:16px;fill:currentColor}
+
+/* footer */
+footer{padding:clamp(30px,4vw,48px) 0 90px;border-top:1px solid var(--line-soft)}
+.foot-in{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+.foot-in p{font-size:12.5px;color:var(--muted)}
+.foot-in .lic{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+
+/* mobile bar */
+.mbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
+  gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(244,241,234,.96);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);
+}
+.mbar .btn{flex:1;padding:12px 10px;font-size:13.5px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease-out,transform .5s ease-out}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .btn,.plan,.tel-btn,.ph{transition:none}
+}
+
+/* responsive */
+@media (max-width:1000px){
+  .hero-grid,.chooser,.booking,.contact-grid,.fee-grid{grid-template-columns:1fr}
+  .hero-media{min-height:0;margin-top:8px}
+  .ph-main{width:100%;max-width:420px;margin:0 auto;aspect-ratio:4/5}
+  .ph-back{display:none}
+  .chip{position:static;max-width:none;margin-top:16px}
+  .cert{margin:0 auto}
+  .plans{grid-template-columns:1fr}
+  .reviews,.steps{grid-template-columns:1fr}
+  .bridge-grid{grid-template-columns:1fr;gap:18px}
+  .calc{grid-template-columns:1fr}
+  .calc-form{border-right:0;border-bottom:1px solid var(--line-soft)}
+  .pair{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+}
+@media (max-width:820px){
+  .hdr-in{gap:10px;flex-wrap:nowrap}
+  .brand-txt small{display:none}
+  .tel-btn{display:none}
+  .switch{margin-left:auto;margin-right:0}
+  .sw-lg{display:none}
+  .sw-sm{display:inline}
+  .mark{width:34px;height:34px;font-size:14px}
+  .brand-txt b{font-size:1rem}
+  .switch button{padding:7px 10px;font-size:10.5px;letter-spacing:.08em}
+  .mbar{display:flex}
+  .row{grid-template-columns:1fr auto;gap:10px}
+  .row .num{display:none}
+  .row .price{grid-row:2;grid-column:1/-1;text-align:left;padding-top:2px;color:var(--accent-ink)}
+  .strip{grid-auto-columns:44vw}
+}
+@media (max-width:420px){
+  body{font-size:16px}
+  .switch button{padding:7px 9px;font-size:10px;letter-spacing:.06em}
+}
+</style>
+</head>
+<body>
+
+<div class="banner">Website concept preview · a redesign proposal, not the live site</div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">S</span>
+      <span class="brand-txt">
+        <b>Social Media Guru, LLC</b>
+        <small>LaBelle, Florida</small>
+      </span>
+    </a>
+
+    <div class="switch" role="group" aria-label="Choose a service">
+      <button type="button" id="tab-social" aria-pressed="true" data-set-arm="social">
+        <span class="dot" aria-hidden="true"></span><span class="sw-lg">Social media</span><span class="sw-sm">Social</span>
+      </button>
+      <button type="button" id="tab-notary" aria-pressed="false" data-set-arm="notary">
+        <span class="dot" aria-hidden="true"></span><span class="sw-lg">Notary</span><span class="sw-sm">Notary</span>
+      </button>
+    </div>
+
+    <nav class="nav" aria-label="Social media sections" data-nav="social">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#plans">Plans</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <nav class="nav" aria-label="Notary sections" data-nav="notary" hidden>
+      <a href="#notarize">What I notarize</a>
+      <a href="#bring">What to bring</a>
+      <a href="#fees">Fees</a>
+      <a href="#book">Book</a>
+    </nav>
+
+
+    <a class="tel-btn" href="tel:+19542549676">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      (954) 254-9676
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ SOCIAL ARM ============ -->
+  <div class="arm" id="arm-social">
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Done-for-you social media · Clients nationwide</p>
+          <h1>Your feed, run like a <em class="accent-line">studio.</em></h1>
+          <p class="lede">Research, design, captions, scheduling and posting, handled. Ten to thirty posts a month, built for your industry by the person whose name is on the invoice. You keep admin control of every page.</p>
+          <div class="cta-row">
+            <a class="btn btn-solid" href="#plans">Build a plan</a>
+            <a class="btn btn-ghost" href="tel:+19542549676">Call or text (954) 254-9676</a>
+          </div>
+          <div class="trust">
+            <div><span class="tick" aria-hidden="true"></span>Plans from <b>$99/mo</b></div>
+            <div><span class="tick" aria-hidden="true"></span>No contracts</div>
+            <div><span class="tick" aria-hidden="true"></span><b>16,000+</b> following on Facebook</div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="stack">
+            <div class="ph ph-back">
+              <img src="ssg-assets/reel-01.jpg" alt="Example short video cover designed for a client" width="404" height="720">
+            </div>
+            <div class="ph ph-main">
+              <img src="ssg-assets/story-02.jpg" alt="Example story post designed for a retail sale campaign" width="520" height="924">
+            </div>
+            <div class="chip">
+              <span class="k">Basic plan</span>
+              <b>10 posts a month, $99</b>
+              <a href="#plans">See what's included</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- work -->
+    <section class="sec" id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Selected work</p>
+            <h2>Posts, stories and reels</h2>
+            <p class="lede">A sample of the work, from clients large and small. Every set starts with research into the industry, so the posts are specific to the business instead of generic templates.</p>
+          </div>
+        </div>
+
+        <div class="strip">
+          <figure>
+            <div class="ph"><img src="ssg-assets/story-01.jpg" alt="Story post example" width="520" height="924" loading="lazy"></div>
+            <figcaption>Story</figcaption>
+          </figure>
+          <figure>
+            <div class="ph"><img src="ssg-assets/reel-02.jpg" alt="Short video cover example" width="404" height="720" loading="lazy"></div>
+            <figcaption>Reel cover</figcaption>
+          </figure>
+          <figure>
+            <div class="ph"><img src="ssg-assets/story-03.jpg" alt="Story post example" width="520" height="924" loading="lazy"></div>
+            <figcaption>Story</figcaption>
+          </figure>
+          <figure>
+            <div class="ph"><img src="ssg-assets/post-03.jpg" alt="Feed post example for a construction client" width="900" height="892" loading="lazy"></div>
+            <figcaption>Feed post</figcaption>
+          </figure>
+          <figure>
+            <div class="ph"><img src="ssg-assets/reel-03.jpg" alt="Short video cover example" width="404" height="720" loading="lazy"></div>
+            <figcaption>Reel cover</figcaption>
+          </figure>
+          <figure>
+            <div class="ph"><img src="ssg-assets/reel-01.jpg" alt="Short video cover example" width="404" height="720" loading="lazy"></div>
+            <figcaption>Reel cover</figcaption>
+          </figure>
+        </div>
+
+        <div class="pair">
+          <figure>
+            <div class="ph"><img src="ssg-assets/post-01.jpg" alt="Comparison post titled the hidden costs of traditional agencies" width="900" height="832" loading="lazy"></div>
+            <figcaption>The cost comparison used in sales conversations: what a traditional agency bills against what a set plan costs.</figcaption>
+          </figure>
+          <figure>
+            <div class="ph"><img src="ssg-assets/post-02.jpg" alt="Comparison post titled affordable social media management" width="900" height="816" loading="lazy"></div>
+            <figcaption>The other half of the same pair. Transparent pricing, no contracts, one channel included with every plan.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- services -->
+    <section class="sec" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">What's handled</p>
+            <h2>Everything that keeps a page moving</h2>
+            <p class="lede">Take the whole set, or add one piece to a plan you already run. Prices below are the published starting rates.</p>
+          </div>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <span class="num">01</span>
+            <div>
+              <h3>Story and feed posts</h3>
+              <p>Custom graphics sized for every platform, with captions and hashtags written for your industry. Ten, twenty or thirty a month.</p>
+            </div>
+            <div class="price">$75 to $295<small>per month</small></div>
+          </div>
+          <div class="row">
+            <span class="num">02</span>
+            <div>
+              <h3>Short video and reels</h3>
+              <p>Fifteen to forty-five second vertical edits for Reels, TikTok, Shorts or any other channel, four to twelve a month.</p>
+            </div>
+            <div class="price">$99 to $265<small>per month</small></div>
+          </div>
+          <div class="row">
+            <span class="num">03</span>
+            <div>
+              <h3>Follower growth ads</h3>
+              <p>Done-for-you campaigns on Facebook, Instagram, LinkedIn or TikTok, run against a small ad budget. No bots, no purchased followers.</p>
+            </div>
+            <div class="price">from $99<small>per month</small></div>
+          </div>
+          <div class="row">
+            <span class="num">04</span>
+            <div>
+              <h3>Lead ads</h3>
+              <p>The same four platforms pointed at inquiries instead of followers: form campaigns built to fill a calendar or a call sheet.</p>
+            </div>
+            <div class="price">from $195<small>per month</small></div>
+          </div>
+          <div class="row">
+            <span class="num">05</span>
+            <div>
+              <h3>SEO blog writing</h3>
+              <p>Premium grade content from a writer who works in your industry, at 500, 1,000 or 1,500 words.</p>
+            </div>
+            <div class="price">$50 to $150<small>per post</small></div>
+          </div>
+          <div class="row">
+            <span class="num">06</span>
+            <div>
+              <h3>Consulting and brand management</h3>
+              <p>Audits, strategy and account management for owners who want to run the pages themselves. Includes the print and ad design work.</p>
+            </div>
+            <div class="price">Ask for a quote<small>scoped to the work</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- plans + calculator -->
+    <section class="sec" id="plans">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Plans</p>
+            <h2>Published rates, no contracts</h2>
+            <p class="lede">Every plan includes the graphics, captions, hashtags, scheduling and posting, one social channel, and support whenever you need it. Extra channels are $10 a month each. Change or cancel any time.</p>
+          </div>
+        </div>
+
+        <div class="plans">
+          <div class="plan">
+            <span class="name">Basic</span>
+            <div class="amt">$99<span> /mo</span></div>
+            <p class="count">10 posts a month</p>
+            <ul>
+              <li>High quality graphics</li>
+              <li>Captions and hashtags</li>
+              <li>Scheduling and posting</li>
+              <li>1 social channel</li>
+              <li>Unlimited support</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <span class="badge">Lowest per post</span>
+            <span class="name">Great value</span>
+            <div class="amt">$195<span> /mo</span></div>
+            <p class="count">20 posts a month</p>
+            <ul>
+              <li>Everything in Basic</li>
+              <li>Twice the posting rhythm</li>
+              <li>Scheduling and posting</li>
+              <li>1 social channel</li>
+              <li>Unlimited support</li>
+            </ul>
+          </div>
+          <div class="plan">
+            <span class="name">Premium</span>
+            <div class="amt">$295<span> /mo</span></div>
+            <p class="count">30 posts a month</p>
+            <ul>
+              <li>Everything in Basic</li>
+              <li>Daily posting rhythm</li>
+              <li>Scheduling and posting</li>
+              <li>1 social channel</li>
+              <li>Unlimited support</li>
+            </ul>
+          </div>
+        </div>
+        <p class="plan-note">All plans carry the money-back guarantee and renew automatically. Changes can be made at any time.</p>
+
+        <div class="calc">
+          <div class="calc-form">
+            <h3>Build your monthly plan</h3>
+            <p class="tiny">Pick a posting plan, then add only what you need. The total updates as you go.</p>
+
+            <div class="fld">
+              <span class="lbl">Posting plan</span>
+              <div class="opts" role="radiogroup" aria-label="Posting plan">
+                <label class="opt"><input type="radio" name="plan" value="99" data-label="Basic, 10 posts" checked><span>Basic · 10 posts · $99</span></label>
+                <label class="opt"><input type="radio" name="plan" value="195" data-label="Great value, 20 posts"><span>Great value · 20 · $195</span></label>
+                <label class="opt"><input type="radio" name="plan" value="295" data-label="Premium, 30 posts"><span>Premium · 30 · $295</span></label>
+              </div>
+            </div>
+
+            <div class="fld">
+              <span class="lbl">Channels (first one included)</span>
+              <div class="opts" id="channels">
+                <label class="opt"><input type="checkbox" value="Facebook" checked><span>Facebook</span></label>
+                <label class="opt"><input type="checkbox" value="Instagram"><span>Instagram</span></label>
+                <label class="opt"><input type="checkbox" value="TikTok"><span>TikTok</span></label>
+                <label class="opt"><input type="checkbox" value="LinkedIn"><span>LinkedIn</span></label>
+                <label class="opt"><input type="checkbox" value="YouTube"><span>YouTube</span></label>
+                <label class="opt"><input type="checkbox" value="Google Business Profile"><span>Google Business</span></label>
+              </div>
+            </div>
+
+            <div class="fld">
+              <span class="lbl">Story posts</span>
+              <select id="stories">
+                <option value="0" data-label="">None</option>
+                <option value="75" data-label="10 stories">10 stories · $75</option>
+                <option value="145" data-label="20 stories">20 stories · $145</option>
+                <option value="195" data-label="30 stories">30 stories · $195</option>
+              </select>
+            </div>
+
+            <div class="fld">
+              <span class="lbl">Short videos</span>
+              <select id="videos">
+                <option value="0" data-label="">None</option>
+                <option value="99" data-label="4 videos">4 videos · $99</option>
+                <option value="195" data-label="8 videos">8 videos · $195</option>
+                <option value="265" data-label="12 videos">12 videos · $265</option>
+              </select>
+            </div>
+
+            <div class="fld">
+              <span class="lbl">Paid growth</span>
+              <select id="growth">
+                <option value="0" data-label="">None</option>
+                <option value="99" data-label="Follower growth ads">Follower growth ads · $99</option>
+                <option value="195" data-label="Lead ads">Lead ads · $195</option>
+              </select>
+            </div>
+
+            <div class="fld">
+              <span class="lbl">Engagement booster</span>
+              <select id="booster">
+                <option value="0" data-label="">None</option>
+                <option value="99" data-label="Ad spend under $500">Ad spend under $500 · $99</option>
+                <option value="199" data-label="Ad spend over $500">Ad spend over $500 · $199</option>
+              </select>
+            </div>
+
+            <div class="fld">
+              <span class="lbl">SEO blog writing</span>
+              <select id="blog">
+                <option value="0" data-label="">None</option>
+                <option value="50" data-label="500 words">500 words · $50</option>
+                <option value="100" data-label="1,000 words">1,000 words · $100</option>
+                <option value="150" data-label="1,500 words">1,500 words · $150</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-total">
+            <span class="lbl">Estimated monthly</span>
+            <div class="sum"><span id="total">99</span><small> /mo</small></div>
+            <p class="tiny">Ad spend is billed separately and is not included.</p>
+            <ul class="breakdown" id="breakdown"></ul>
+            <button type="button" class="btn btn-accent" id="send-plan" style="margin-top:24px">Send this plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- how it works -->
+    <section class="sec" id="how">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">How it works</p>
+            <h2>Three steps, then it runs</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="n">01</span>
+            <h3>Tell us who you are</h3>
+            <p>A short intake form covers what you sell, the products or services to push, and any hashtags you want included. Fifteen minutes of your time.</p>
+          </div>
+          <div class="step">
+            <span class="n">02</span>
+            <h3>First batch in a week</h3>
+            <p>Research and design come back as a batch of finished posts within one week. You approve what you like and we adjust the rest.</p>
+          </div>
+          <div class="step">
+            <span class="n">03</span>
+            <h3>Posted, on schedule</h3>
+            <p>Scheduling and posting run from your accounts. Add us as an admin and you stay in control of every page and every password.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- reviews -->
+    <section class="sec" id="reviews">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Client reviews</p>
+            <h2>In their words</h2>
+          </div>
+          <a class="btn btn-ghost" href="https://g.page/r/CbZRbnTwJr82EBI/review" target="_blank" rel="noopener">Leave a review</a>
+        </div>
+        <div class="reviews">
+          <div class="review">
+            <div class="stars" aria-label="Five stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+            </div>
+            <blockquote>"We have a small start-up in a very competitive marketplace. Thanks to Social Media Guru, LLC, we were able to understand the strategy we needed to get instant visibility and have the basic skills to be autonomous. The best part is we know we have a great partner who can teach us or step in and do the work for us."</blockquote>
+            <span class="who">Ludovica</span>
+          </div>
+          <div class="review">
+            <div class="stars" aria-label="Five stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+            </div>
+            <blockquote>"I have been working with Social Media Guru, LLC for over 3 months. I decided to work with Antwian and his company rather than a larger firm after interviewing a few. I am absolutely glad I chose Social Media Guru, LLC. A very personalized touch providing expertise with my social media presence."</blockquote>
+            <span class="who">Jeff</span>
+          </div>
+          <div class="review">
+            <div class="stars" aria-label="Five stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5 4.8 1.3 7L12 18l-6.3 3.3L7 14.3 2 9.5l7-.9z"/></svg>
+            </div>
+            <blockquote>"A professional, reliable agency that's good at what they do at an affordable price. Social Media Guru is very knowledgeable and can help your business reach its goals. I certainly recommend them!"</blockquote>
+            <span class="who">Dupree</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /arm-social -->
+
+  <!-- ============ NOTARY ARM ============ -->
+  <div class="arm" id="arm-notary" hidden>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Antwian M. Crawford · Florida Notary Public</p>
+          <h1>A signature that <em class="accent-line">holds up.</em></h1>
+          <p class="lede">Acknowledgments, jurats, oaths and attested copies, notarized in person under a Florida commission. Certified, bonded and insured, by appointment in LaBelle, with evening and Saturday slots available.</p>
+          <div class="cta-row">
+            <a class="btn btn-solid" href="#book">Request an appointment</a>
+            <a class="btn btn-ghost" href="tel:+19542549676">Call or text (954) 254-9676</a>
+          </div>
+          <div class="trust">
+            <div><span class="tick" aria-hidden="true"></span>Certified, bonded and insured</div>
+            <div><span class="tick" aria-hidden="true"></span>Notarial act capped at <b>$10</b></div>
+            <div><span class="tick" aria-hidden="true"></span>Evening and Saturday hours</div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="cert">
+            <p class="cert-top">State of Florida · Notary Public</p>
+            <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Notary seal">
+              <defs>
+                <path id="sealArc" d="M60,60 m-44,0 a44,44 0 1,1 88,0" fill="none"/>
+                <path id="sealArcLow" d="M60,60 m-44,0 a44,44 0 1,0 88,0" fill="none"/>
+              </defs>
+              <circle cx="60" cy="60" r="57" fill="none" stroke="#8A6A2F" stroke-width="1"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#8A6A2F" stroke-width=".7" stroke-dasharray="1.5 3"/>
+              <circle cx="60" cy="60" r="37" fill="none" stroke="#8A6A2F" stroke-width=".9"/>
+              <text font-family="Inter Tight, sans-serif" font-size="8.2" letter-spacing="2.1" fill="#8A6A2F">
+                <textPath href="#sealArc" startOffset="50%" text-anchor="middle">NOTARY PUBLIC</textPath>
+              </text>
+              <text font-family="Inter Tight, sans-serif" font-size="7" letter-spacing="1.7" fill="#8A6A2F">
+                <textPath href="#sealArcLow" startOffset="50%" text-anchor="middle">STATE OF FLORIDA</textPath>
+              </text>
+              <text x="60" y="57" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="24" fill="#14181B">AMC</text>
+              <text x="60" y="74" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="6.4" letter-spacing="1.4" fill="#5F5E58">BONDED</text>
+            </svg>
+            <p class="cert-name">Antwian M. Crawford</p>
+            <p class="cert-role">Commissioned notary public · Certified, bonded and insured</p>
+            <ul class="cert-facts">
+              <li><span>Appointments</span><span>LaBelle, FL 33935</span></li>
+              <li><span>Mon &amp; Thu</span><span>9:00 to 7:00</span></li>
+              <li><span>Tue, Wed, Fri</span><span>9:00 to 5:00</span></li>
+              <li><span>Saturday</span><span>9:00 to 2:00</span></li>
+              <li><span>Sunday</span><span>Closed</span></li>
+            </ul>
+            <p class="cert-sign">Antwian M. Crawford</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- what I notarize -->
+    <section class="sec" id="notarize">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Notarial acts</p>
+            <h2>What I can notarize</h2>
+            <p class="lede">Florida notaries handle a defined list of acts. If your document needs something outside it, I'll say so before you drive over.</p>
+          </div>
+        </div>
+        <div class="rows">
+          <div class="row">
+            <span class="num">01</span>
+            <div>
+              <h3>Acknowledgments</h3>
+              <p>Deeds, powers of attorney, mortgages and most recorded documents. You appear, present a valid photo ID, and confirm the signature is yours.</p>
+            </div>
+            <div class="price">up to $10<small>per act</small></div>
+          </div>
+          <div class="row">
+            <span class="num">02</span>
+            <div>
+              <h3>Jurats</h3>
+              <p>Affidavits and sworn statements. You sign in front of me and swear or affirm that the contents are true, and the certificate records it.</p>
+            </div>
+            <div class="price">up to $10<small>per act</small></div>
+          </div>
+          <div class="row">
+            <span class="num">03</span>
+            <div>
+              <h3>Oaths and affirmations</h3>
+              <p>Verification statements, witness oaths, and the affirmations some employers, agencies and courts require in writing.</p>
+            </div>
+            <div class="price">up to $10<small>per act</small></div>
+          </div>
+          <div class="row">
+            <span class="num">04</span>
+            <div>
+              <h3>Signature witnessing</h3>
+              <p>Documents that only need a signature seen and recorded, with no oath attached. Common on internal agreements and consents.</p>
+            </div>
+            <div class="price">up to $10<small>per act</small></div>
+          </div>
+          <div class="row">
+            <span class="num">05</span>
+            <div>
+              <h3>Attested copies</h3>
+              <p>Certified copies of an original tangible record. Bring the original document itself, not a photocopy or a phone photo of it.</p>
+            </div>
+            <div class="price">up to $10<small>per act</small></div>
+          </div>
+          <div class="row">
+            <span class="num">06</span>
+            <div>
+              <h3>Something else</h3>
+              <p>Send a photo of the first page and the certificate page and I'll tell you whether it can be notarized, and what to bring.</p>
+            </div>
+            <div class="price">Ask first<small>no charge to check</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- chooser -->
+    <section class="sec" id="bring">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Before you come</p>
+            <h2>Pick your document</h2>
+            <p class="lede">Most signings take ten minutes when everything is in order. Choose the document you have and the list updates.</p>
+          </div>
+        </div>
+
+        <div class="chooser">
+          <div class="doc-list" role="group" aria-label="Choose your document type">
+            <button type="button" class="doc-btn" data-doc="deed" aria-pressed="true">Deed or mortgage <span class="arw" aria-hidden="true">→</span></button>
+            <button type="button" class="doc-btn" data-doc="poa" aria-pressed="false">Power of attorney <span class="arw" aria-hidden="true">→</span></button>
+            <button type="button" class="doc-btn" data-doc="affidavit" aria-pressed="false">Affidavit or sworn statement <span class="arw" aria-hidden="true">→</span></button>
+            <button type="button" class="doc-btn" data-doc="will" aria-pressed="false">Will or codicil <span class="arw" aria-hidden="true">→</span></button>
+            <button type="button" class="doc-btn" data-doc="copy" aria-pressed="false">Certified copy of a record <span class="arw" aria-hidden="true">→</span></button>
+            <button type="button" class="doc-btn" data-doc="other" aria-pressed="false">Something else <span class="arw" aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="doc-panel" aria-live="polite">
+            <span class="doc-tag" id="doc-tag">Acknowledgment</span>
+            <h3 id="doc-title">Deed or mortgage</h3>
+            <p id="doc-body">The notary certifies that the signer appeared in person, proved who they are, and acknowledged the signature as their own. Bring the full document, unsigned.</p>
+            <ul class="bring" id="doc-list-items">
+              <li>Government photo ID, current and undamaged</li>
+              <li>Every signer named on the document, present</li>
+              <li>The document unsigned, and every page with it</li>
+              <li>Any witnesses your lender or title company requires</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- fees -->
+    <section class="sec" id="fees">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Fees</p>
+            <h2>What it costs, up front</h2>
+          </div>
+        </div>
+        <div class="fee-grid">
+          <div class="fee-card">
+            <div class="big">$10 <span>cap per notarial act</span></div>
+            <p>Florida law caps what a notary may charge for a single notarial act at $10, under section 117.05 of the Florida Statutes. The cap applies per act, per signer, and the exact fee is confirmed when you book.</p>
+            <ul class="fee-list">
+              <li><span>Notarial act</span><span>up to $10</span></li>
+              <li><span>Travel, after hours, multiple signers</span><span>Quoted before booking</span></li>
+              <li><span>Attested copies, per document</span><span>up to $10</span></li>
+            </ul>
+          </div>
+          <div class="fee-card">
+            <div class="big">Before <span>you book</span></div>
+            <p>Tell me the document, the number of signers, and where you are. You get a total before the appointment, not after.</p>
+            <ul class="fee-list">
+              <li><span>When to pay</span><span>At the appointment</span></li>
+              <li><span>Same day appointments</span><span>Call to check</span></li>
+              <li><span>Cancellations</span><span>No charge with notice</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="disclaimer">A notary cannot give legal advice, explain what a document means, or choose which document you need. For that, speak with an attorney. What a notary can do is confirm identity, witness the signature, and complete the certificate correctly.</p>
+      </div>
+    </section>
+
+    <!-- book -->
+    <section class="sec" id="book">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Appointments</p>
+            <h2>Request a time</h2>
+            <p class="lede">Same day requests are best made by phone. For everything else, leave the details and you'll get a call back to confirm a time.</p>
+          </div>
+        </div>
+
+        <div class="booking">
+          <form id="notary-form">
+            <div class="fld">
+              <label for="n-name">Your name</label>
+              <input type="text" id="n-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="fld">
+              <label for="n-phone">Phone</label>
+              <input type="tel" id="n-phone" name="phone" autocomplete="tel" required>
+            </div>
+            <div class="fld">
+              <label for="n-doc">Document type</label>
+              <select id="n-doc" name="document">
+                <option>Acknowledgment (deed, mortgage, power of attorney)</option>
+                <option>Jurat (affidavit or sworn statement)</option>
+                <option>Oath or affirmation</option>
+                <option>Signature witnessing</option>
+                <option>Attested copy of a record</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="n-when">Preferred day and time</label>
+              <input type="text" id="n-when" name="when" placeholder="e.g. Thursday after 5, or Saturday morning">
+            </div>
+            <button class="btn btn-solid" type="submit">Request appointment</button>
+            <p class="form-note" id="notary-note">This is a concept preview, so the form does not send yet. Call or text (954) 254-9676 and you'll have a time the same day.</p>
+          </form>
+
+          <aside class="side-card">
+            <h3>Hours</h3>
+            <ul class="hours">
+              <li><span>Monday</span><span>9:00 am – 7:00 pm</span></li>
+              <li><span>Tuesday</span><span>9:00 am – 5:00 pm</span></li>
+              <li><span>Wednesday</span><span>9:00 am – 5:00 pm</span></li>
+              <li><span>Thursday</span><span>9:00 am – 7:00 pm</span></li>
+              <li><span>Friday</span><span>9:00 am – 5:00 pm</span></li>
+              <li><span>Saturday</span><span>9:00 am – 2:00 pm</span></li>
+              <li class="closed"><span>Sunday</span><span>Closed</span></li>
+            </ul>
+            <div class="map" role="img" aria-label="Map area for 1016 N Capri Cir, LaBelle, Florida">
+              <div class="pin">1016 N Capri Cir<span>LaBelle, FL 33935</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=1016+N+Capri+Cir+LaBelle+FL+33935" target="_blank" rel="noopener">Open in Google Maps</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /arm-notary -->
+
+  <!-- ============ SHARED: the bridge ============ -->
+  <section class="bridge">
+    <div class="wrap">
+      <p class="kicker">One desk, two practices</p>
+      <h2>The same job, written twice</h2>
+      <div class="bridge-grid">
+        <p><b>Social Media Guru, LLC</b> is the studio. Research, design, scheduling and posting for small businesses and larger companies, from LaBelle to clients across the country.</p>
+        <p><b>The notary desk</b> is the other half of the same work. Signatures witnessed in person, certificates completed correctly, records kept, under a Florida commission.</p>
+      </div>
+      <p class="bridge-note">One is about what people see. The other is about what stands up in a file. Both come down to the same thing: the details, right the first time.</p>
+      <div class="bridge-links">
+        <a class="btn btn-ghost" href="#top" data-set-arm="social">See the social studio</a>
+        <a class="btn btn-ghost" href="#notarize" data-set-arm="notary">See the notary desk</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHARED: contact ============ -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <p class="kicker">Get in touch</p>
+          <h2 style="margin-bottom:26px">One number, both desks</h2>
+          <p class="contact-big"><a href="tel:+19542549676">(954) 254-9676</a></p>
+          <p class="tiny" style="margin-top:14px">Call or text. Weekdays 9 to 5, Mondays and Thursdays until 7, Saturdays 9 to 2.</p>
+
+          <div class="contact-rows">
+            <a href="mailto:info@socialmediaguru2u.com"><span class="k">Email</span><span>info@socialmediaguru2u.com</span></a>
+            <div><span class="k">Point of contact</span><span>Antwian M. Crawford</span></div>
+            <div><span class="k">Office</span><span>1016 N Capri Cir, LaBelle, FL 33935</span></div>
+            <div data-arm-only="social"><span class="k">Social clients</span><span>Serving clients nationwide</span></div>
+            <div data-arm-only="notary"><span class="k">Notary</span><span>LaBelle and the surrounding area</span></div>
+          </div>
+
+          <div class="socials">
+            <a href="https://www.facebook.com/socialmediaguru2u" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.7V3.6c-.3-.04-1.3-.13-2.45-.13-2.42 0-4.08 1.48-4.08 4.2v2.24H7.5V13h2.67v8h3.33z"/></svg>
+            </a>
+            <a href="https://instagram.com/socialmediaguru2u" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.96.24 2.65.51.72.28 1.33.66 1.94 1.27.61.61.99 1.22 1.27 1.94.27.69.46 1.48.51 2.65.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.96-.51 2.65-.28.72-.66 1.33-1.27 1.94-.61.61-1.22.99-1.94 1.27-.69.27-1.48.46-2.65.51-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.96-.24-2.65-.51a5.4 5.4 0 01-1.94-1.27 5.4 5.4 0 01-1.27-1.94c-.27-.69-.46-1.48-.51-2.65C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.96.51-2.65.28-.72.66-1.33 1.27-1.94A5.4 5.4 0 015.99 1.29c.69-.27 1.48-.46 2.65-.51C9.91 2.21 10.29 2.2 12 2.2zm0 3.4a6.4 6.4 0 100 12.8 6.4 6.4 0 000-12.8zm0 10.56a4.16 4.16 0 110-8.32 4.16 4.16 0 010 8.32zm8.15-10.8a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/socialmediaguru" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 5a1.94 1.94 0 11-3.88 0 1.94 1.94 0 013.88 0zM3.3 8.5h3.3V21H3.3V8.5zm5.4 0h3.16v1.7h.05c.44-.83 1.5-1.7 3.1-1.7 3.3 0 3.9 2.17 3.9 5v7.5h-3.3v-6.65c0-1.58-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.5V21H8.7V8.5z"/></svg>
+            </a>
+            <a href="https://www.twitter.com/socialmediagur8" target="_blank" rel="noopener" aria-label="X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 3h3.3l-7.2 8.2L22 21h-6.5l-4.5-5.9L5.8 21H2.5l7.7-8.8L2 3h6.6l4.1 5.4L17.5 3zm-1.2 16h1.8L7.8 4.9H5.9L16.3 19z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3 id="contact-form-title">Send a message</h3>
+          <p class="tiny" style="margin:6px 0 18px">Tell me the business, or the document. Either desk reaches the same inbox.</p>
+          <form id="contact-form">
+            <div class="fld">
+              <label for="c-name">Name</label>
+              <input type="text" id="c-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="fld">
+              <label for="c-email">Email or phone</label>
+              <input type="text" id="c-email" name="contact" required>
+            </div>
+            <div class="fld">
+              <label for="c-msg">What do you need?</label>
+              <textarea id="c-msg" name="message"></textarea>
+            </div>
+            <button class="btn btn-accent" type="submit">Send</button>
+            <p class="form-note" id="contact-note">This is a concept preview, so the form does not send yet. The live site would deliver straight to info@socialmediaguru2u.com.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <p>© 2026 Social Media Guru, LLC · All rights reserved.</p>
+    <p class="lic">License # L24000279020</p>
+    <p>Concept preview · designed as a redesign proposal</p>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-solid" href="tel:+19542549676">Call (954) 254-9676</a>
+  <a class="btn btn-ghost" href="#contact">Message</a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var tabs=[].slice.call(document.querySelectorAll('[data-set-arm]'));
+  var navs=[].slice.call(document.querySelectorAll('.nav[data-nav]'));
+  var armSocial=document.getElementById('arm-social');
+  var armNotary=document.getElementById('arm-notary');
+
+  function setArm(arm,scrollTo){
+    root.setAttribute('data-arm',arm);
+    armSocial.hidden = arm!=='social';
+    armNotary.hidden = arm!=='notary';
+    navs.forEach(function(n){ n.hidden = n.getAttribute('data-nav')!==arm; });
+    document.querySelectorAll('.switch button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-arm')===arm ? 'true':'false');
+    });
+    document.querySelectorAll('[data-arm-only]').forEach(function(el){
+      el.hidden = el.getAttribute('data-arm-only')!==arm;
+    });
+    try{ history.replaceState(null,'','#'+arm); }catch(e){}
+    if(scrollTo===true){ window.scrollTo({top:0,behavior:'smooth'}); }
+    else if(typeof scrollTo==='string'){
+      var t=document.querySelector(scrollTo);
+      if(t){ setTimeout(function(){ t.scrollIntoView({behavior:'smooth',block:'start'}); },40); }
+    }
+  }
+
+  tabs.forEach(function(el){
+    el.addEventListener('click',function(e){
+      var arm=el.getAttribute('data-set-arm');
+      var href=el.getAttribute('href')||'';
+      var target=(href.charAt(0)==='#')?href:true;
+      e.preventDefault();
+      setArm(arm,target);
+    });
+  });
+
+  // initial state
+  setArm(location.hash.indexOf('notary')>-1 ? 'notary' : 'social', false);
+
+  // header shadow
+  var hdr=document.getElementById('hdr');
+  window.addEventListener('scroll',function(){
+    hdr.classList.toggle('scrolled', window.scrollY>8);
+  },{passive:true});
+
+  // reveals
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.05});
+    document.querySelectorAll('.sec-head, .row, .plan, .step, .review, .calc, .hero .lede, .cert, .chip, .doc-panel, .fee-card').forEach(function(el){
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
+
+  // ---------- plan calculator ----------
+  var totalEl=document.getElementById('total');
+  var breakdown=document.getElementById('breakdown');
+  var channels=document.getElementById('channels');
+  var stories=document.getElementById('stories');
+  var videos=document.getElementById('videos');
+  var growth=document.getElementById('growth');
+  var booster=document.getElementById('booster');
+  var blog=document.getElementById('blog');
+
+  function money(n){ return '$'+n.toLocaleString('en-US'); }
+
+  function calc(){
+    var lines=[];
+    var plan=document.querySelector('input[name="plan"]:checked');
+    var total=parseInt(plan.value,10);
+    lines.push([plan.getAttribute('data-label'),total]);
+
+    var picked=[].slice.call(channels.querySelectorAll('input:checked')).map(function(i){return i.value;});
+    var extra=Math.max(0,picked.length-1);
+    if(extra>0){ var c=extra*10; total+=c; lines.push([extra+' extra channel'+(extra>1?'s':''),c]); }
+
+    [['stories','Story posts'],['videos','Short videos'],['growth','Paid growth'],['booster','Engagement booster'],['blog','SEO writing']].forEach(function(pair){
+      var sel=document.getElementById(pair[0]);
+      var v=parseInt(sel.value,10);
+      if(v>0){ total+=v; lines.push([sel.options[sel.selectedIndex].getAttribute('data-label'),v]); }
+    });
+
+    totalEl.textContent=total.toLocaleString('en-US');
+    breakdown.innerHTML=lines.map(function(l){
+      return '<li><span>'+l[0]+'</span><span>'+money(l[1])+'</span></li>';
+    }).join('');
+
+    return {total:total, lines:lines, channels:picked, plan:plan.getAttribute('data-label')};
+  }
+
+  document.querySelectorAll('.calc input, .calc select').forEach(function(el){
+    el.addEventListener('change',calc);
+  });
+  if(totalEl) calc();
+
+  var sendBtn=document.getElementById('send-plan');
+  if(sendBtn){
+    sendBtn.addEventListener('click',function(){
+      var r=calc();
+      var msg='Plan from the site: '+r.plan+' on '+r.channels.join(', ')+'. Monthly total '+money(r.total)+'.';
+      var area=document.getElementById('c-msg');
+      var title=document.getElementById('contact-form-title');
+      if(area){ area.value=msg; }
+      if(title){ title.textContent='Your plan'; }
+      setArm('social',false);
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    });
+  }
+
+  // ---------- notary document chooser ----------
+  var DOCS={
+    deed:{tag:'Acknowledgment',title:'Deed or mortgage',body:'The notary certifies that the signer appeared in person, proved who they are, and acknowledged the signature as their own. Bring the full document, unsigned.',items:['Government photo ID, current and undamaged','Every signer named on the document, present','The document unsigned, and every page with it','Any witnesses your lender or title company requires']},
+    poa:{tag:'Acknowledgment',title:'Power of attorney',body:'A power of attorney is notarized by acknowledgment, which means the principal appears in person and acknowledges the signature. A document signed before you arrive cannot be notarized.',items:['Government photo ID for the principal','The principal, present and signing in front of me','The complete document, unsigned','Any co-agents or successors your attorney listed']},
+    affidavit:{tag:'Jurat',title:'Affidavit or sworn statement',body:'A jurat means you sign in front of the notary and swear or affirm that the contents are true. The certificate records that the oath was given.',items:['Government photo ID','The document unsigned, with the jurat page attached','Any exhibits or attachments the statement refers to','A translator, if you need one, arranged in advance']},
+    will:{tag:'Self-proving affidavit',title:'Will or codicil',body:'A Florida will can be made self-proving with an affidavit signed by the testator and two witnesses in front of a notary. All three must be present at the same time.',items:['Government photo ID for the testator and both witnesses','The testator and two witnesses, all present together','The will, unsigned and complete','A notary who is not a witness or a beneficiary']},
+    copy:{tag:'Attested copy',title:'Certified copy of a record',body:'A notary can make an attested copy of an original tangible record. Some agencies still require a certified copy from the office that holds the record, so check before you come.',items:['The original document, not a photocopy','Government photo ID','Every page, including the back if it is printed','A check on who will accept a notary attested copy']},
+    other:{tag:'Ask first',title:'Something else',body:'Not every document can be notarized, and some need a specific certificate form. Send a photo of the first page and the signature page and you will get a straight answer, with no charge to check.',items:['A photo of the first page and the signature page','The number of signers','The date you need it by','Whether witnesses are required']}
+  };
+
+  var docBtns=[].slice.call(document.querySelectorAll('.doc-btn'));
+  var tagEl=document.getElementById('doc-tag');
+  var titleEl=document.getElementById('doc-title');
+  var bodyEl=document.getElementById('doc-body');
+  var itemsEl=document.getElementById('doc-list-items');
+
+  docBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var d=DOCS[btn.getAttribute('data-doc')];
+      if(!d) return;
+      docBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      tagEl.textContent=d.tag;
+      titleEl.textContent=d.title;
+      bodyEl.textContent=d.body;
+      itemsEl.innerHTML=d.items.map(function(i){ return '<li>'+i+'</li>'; }).join('');
+    });
+  });
+
+  // ---------- forms (preview only) ----------
+  function preview(formId,noteId,message){
+    var form=document.getElementById(formId);
+    if(!form) return;
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var note=document.getElementById(noteId);
+      if(note){ note.textContent=message; note.style.color='var(--accent-ink)'; note.style.fontWeight='600'; }
+    });
+  }
+  preview('notary-form','notary-note','Nothing sent: this is a concept preview. Call or text (954) 254-9676 to lock in the time.');
+  preview('contact-form','contact-note','Nothing sent: this is a concept preview. Email info@socialmediaguru2u.com or call (954) 254-9676.');
+})();
+</script>
+</body>
+</html>
