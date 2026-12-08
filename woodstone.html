@@ -272,6 +272,11 @@ h2{font-size:clamp(32px,5.4vw,60px);line-height:1.02;letter-spacing:-.035em;font
 .mapbox{border:1px solid var(--line-dark);border-radius:var(--r);background:#E9E4D8;padding:18px}
 .mapbox svg{width:100%;height:auto;display:block}
 .map-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 2px;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(14,18,14,.45)}
+@media(max-width:700px){
+  .mapbox svg text.lb{display:none}
+  .mapbox svg text.anchor{font-size:10px;letter-spacing:0}
+  .mapbox svg circle.dt{r:4.2}
+}
 .towns{display:grid;grid-template-columns:1fr 1fr;gap:0}
 @media(max-width:520px){.towns{grid-template-columns:1fr}}
 .town{padding:13px 0;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
@@ -593,7 +598,7 @@ footer p{font-size:13.5px;line-height:1.6;color:rgba(239,235,225,.5);max-width:3
           <rect x="1" y="1" width="418" height="238" fill="none" stroke="rgba(14,18,14,.28)" stroke-width="1.5"/>
           <!-- front range -->
           <line x1="248" y1="34" x2="248" y2="210" stroke="rgba(122,90,18,.42)" stroke-width="1" stroke-dasharray="3 5"/>
-          <text x="243" y="30" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1.6" fill="rgba(122,90,18,.6)">FRONT RANGE</text>
+          <text class="lb" x="243" y="30" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1.6" fill="rgba(122,90,18,.6)">FRONT RANGE</text>
           <!-- mountain hatching -->
           <g stroke="rgba(14,18,14,.1)" stroke-width="1">
             <path d="M60 120 L82 96 L104 120"/><path d="M100 140 L120 118 L140 140"/>
@@ -601,17 +606,17 @@ footer p{font-size:13.5px;line-height:1.6;color:rgba(239,235,225,.5);max-width:3
           </g>
           <!-- cities -->
           <g font-family="IBM Plex Mono, monospace" font-size="7" fill="rgba(14,18,14,.72)" letter-spacing=".4">
-            <circle cx="251.6" cy="97.7" r="2.6" fill="#0E120E"/><text x="257" y="100.5">Castle Rock</text>
-            <circle cx="285.2" cy="117.9" r="2.6" fill="#0E120E"/><text x="291" y="120.5">Calhan</text>
-            <circle cx="260.9" cy="119.2" r="2.6" fill="#0E120E"/><text x="266" y="122">Black Forest</text>
-            <circle cx="250.6" cy="114.5" r="2.6" fill="#0E120E"/><text x="245" y="111" text-anchor="end">Monument</text>
-            <circle cx="239.6" cy="120.4" r="2.6" fill="#0E120E"/><text x="234" y="132" text-anchor="end">Woodland Park</text>
-            <circle cx="233.4" cy="123.5" r="2.6" fill="#0E120E"/><text x="228" y="126" text-anchor="end">Divide</text>
-            <circle cx="225.6" cy="123.3" r="2.6" fill="#0E120E"/><text x="220" y="116" text-anchor="end">Florissant</text>
+            <circle cx="251.6" cy="97.7" class="dt" r="2.6" fill="#0E120E"/><text class="lb" x="257" y="100.5">Castle Rock</text>
+            <circle cx="285.2" cy="117.9" class="dt" r="2.6" fill="#0E120E"/><text class="lb" x="291" y="120.5">Calhan</text>
+            <circle cx="260.9" cy="119.2" class="dt" r="2.6" fill="#0E120E"/><text class="lb" x="266" y="122">Black Forest</text>
+            <circle cx="250.6" cy="114.5" class="dt" r="2.6" fill="#0E120E"/><text class="lb" x="245" y="111" text-anchor="end">Monument</text>
+            <circle cx="239.6" cy="120.4" class="dt" r="2.6" fill="#0E120E"/><text class="lb" x="234" y="132" text-anchor="end">Woodland Park</text>
+            <circle cx="233.4" cy="123.5" class="dt" r="2.6" fill="#0E120E"/><text class="lb" x="228" y="126" text-anchor="end">Divide</text>
+            <circle cx="225.6" cy="123.3" class="dt" r="2.6" fill="#0E120E"/><text class="lb" x="220" y="116" text-anchor="end">Florissant</text>
             <circle cx="253.7" cy="130" r="5.2" fill="#D9A520" stroke="#0E120E" stroke-width="1.6"/>
-            <text x="262" y="133" font-size="8.5" font-weight="600" fill="#0E120E">Colorado Springs</text>
-            <circle cx="260.9" cy="139.1" r="2.6" fill="#0E120E"/><text x="266" y="142">Fountain</text>
-            <circle cx="266.5" cy="164.7" r="2.6" fill="#0E120E"/><text x="272" y="167.5">Pueblo</text>
+            <text class="anchor" x="262" y="133" font-size="8.5" font-weight="600" fill="#0E120E">Colorado Springs</text>
+            <circle cx="260.9" cy="139.1" class="dt" r="2.6" fill="#0E120E"/><text class="lb" x="266" y="142">Fountain</text>
+            <circle cx="266.5" cy="164.7" class="dt" r="2.6" fill="#0E120E"/><text class="lb" x="272" y="167.5">Pueblo</text>
           </g>
         </svg>
         <div class="map-foot"><span>El Paso · Teller · Pueblo · Douglas</span><span>38.83° N, 104.82° W</span></div>
