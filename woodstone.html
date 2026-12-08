@@ -272,10 +272,13 @@ h2{font-size:clamp(32px,5.4vw,60px);line-height:1.02;letter-spacing:-.035em;font
 .mapbox{border:1px solid var(--line-dark);border-radius:var(--r);background:#E9E4D8;padding:18px}
 .mapbox svg{width:100%;height:auto;display:block}
 .map-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 2px;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(14,18,14,.45)}
+.map-leg{display:none;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(14,18,14,.55);padding:12px 2px 0}
+.map-leg i{width:8px;height:8px;border-radius:50%;background:var(--ochre);border:1.5px solid var(--ink);display:block;flex:none}
 @media(max-width:700px){
-  .mapbox svg text.lb{display:none}
-  .mapbox svg text.anchor{font-size:10px;letter-spacing:0}
-  .mapbox svg circle.dt{r:4.2}
+  .mapbox svg text{display:none}
+  .mapbox svg circle.dt{r:4.4}
+  .mapbox svg circle.anchor{r:7.5}
+  .map-leg{display:flex}
 }
 .towns{display:grid;grid-template-columns:1fr 1fr;gap:0}
 @media(max-width:520px){.towns{grid-template-columns:1fr}}
@@ -619,6 +622,7 @@ footer p{font-size:13.5px;line-height:1.6;color:rgba(239,235,225,.5);max-width:3
             <circle cx="266.5" cy="164.7" class="dt" r="2.6" fill="#0E120E"/><text class="lb" x="272" y="167.5">Pueblo</text>
           </g>
         </svg>
+        <div class="map-leg"><i aria-hidden="true"></i>Colorado Springs · nine surrounding towns</div>
         <div class="map-foot"><span>El Paso · Teller · Pueblo · Douglas</span><span>38.83° N, 104.82° W</span></div>
       </div>
 
