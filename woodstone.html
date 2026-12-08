@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woodstone Property Inspection | Home, Sewer, Radon &amp; Mold Inspections in Colorado Springs</title>
+<meta name="description" content="InterNACHI-certified home inspections in Colorado Springs and the Pikes Peak region. Full home inspections, sewer scope, radon testing, mold, septic, well and thermal imaging. Call (719) 299-2680.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E120E'/%3E%3Cg stroke='%23D9A520' stroke-width='2.2' fill='none' stroke-linecap='round'%3E%3Cpath d='M7 11c5-3 13-3 18 0'/%3E%3Cpath d='M7 16c5-3 13-3 18 0'/%3E%3Cpath d='M7 21c5-3 13-3 18 0'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E120E;
+  --ink-2:#161B15;
+  --ink-3:#1E241D;
+  --paper:#EFEBE1;
+  --paper-2:#E4DED0;
+  --ochre:#D9A520;
+  --ochre-deep:#7A5A12;
+  --sage:#8B9784;
+  --line:rgba(239,235,225,.13);
+  --line-dark:rgba(14,18,14,.14);
+  --r:3px;
+  --gut:24px;
+  --max:1240px;
+  --sp:96px;
+}
+@media(min-width:900px){:root{--sp:152px;--gut:40px}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--paper);
+  font-family:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.6;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+@media(max-width:640px){body{font-size:16px}}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit}
+::selection{background:var(--ochre);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+@media(min-width:900px){.mono{font-size:11.5px}}
+
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:99;background:var(--ochre);color:var(--ink);padding:10px 16px;border-radius:var(--r);font-size:13px}
+
+/* ---------- preview bar ---------- */
+.preview{
+  background:var(--ochre);color:var(--ink);
+  text-align:center;padding:7px 16px;
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+}
+
+/* ---------- header ---------- */
+.hdr{
+  position:sticky;top:0;z-index:50;
+  background:rgba(14,18,14,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:22px;height:22px;color:var(--ochre);flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1.05}
+.brand-txt b{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.brand-txt span{font-family:"IBM Plex Mono",monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin-top:3px}
+.nav{display:none;gap:28px;align-items:center}
+@media(min-width:940px){.nav{display:flex}}
+.nav a{
+  text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;color:rgba(239,235,225,.72);
+  padding:6px 0;border-bottom:1px solid transparent;transition:color .18s ease,border-color .18s ease;
+}
+.nav a:hover{color:var(--paper);border-bottom-color:var(--ochre)}
+.hdr-tel{display:flex;align-items:center;gap:14px}
+.hdr-tel a.tel{
+  text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap;
+}
+.hdr-tel a.tel:hover{color:var(--ochre)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  background:var(--ochre);color:var(--ink);font-weight:700;font-size:14px;
+  padding:11px 20px;border-radius:var(--r);border:1px solid var(--ochre);
+  transition:transform .18s ease,background .18s ease;
+}
+.btn:hover{transform:translateY(-2px);background:#E5B23A}
+.btn.ghost{background:transparent;color:var(--paper);border-color:rgba(239,235,225,.28);font-weight:500}
+.btn.ghost:hover{background:rgba(239,235,225,.06);border-color:rgba(239,235,225,.5)}
+.btn .arw{transition:transform .18s ease}
+.btn:hover .arw{transform:translateX(3px)}
+.hdr .btn{display:none}
+@media(min-width:760px){.hdr .btn{display:inline-flex}}
+@media(max-width:759px){.hdr-tel a.tel{font-size:13.5px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--ink);isolation:isolate}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(217,165,32,.20), transparent 62%),
+    radial-gradient(700px 600px at 6% 108%, rgba(139,151,132,.12), transparent 66%),
+    linear-gradient(180deg,#0A0D0A 0%,var(--ink) 46%,#0B0E0B 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(to right, rgba(239,235,225,.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239,235,225,.055) 1px, transparent 1px);
+  background-size:84px 84px;
+  mask-image:radial-gradient(120% 90% at 50% 30%,#000 25%,transparent 78%);
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 30%,#000 25%,transparent 78%);
+}
+.mark{
+  position:absolute;z-index:0;top:-2%;left:50%;transform:translateX(-50%);
+  font-size:clamp(110px,23vw,330px);font-weight:700;line-height:.8;
+  letter-spacing:-.05em;white-space:nowrap;pointer-events:none;user-select:none;
+  color:transparent;-webkit-text-stroke:1px rgba(239,235,225,.085);
+}
+.hero-in{position:relative;z-index:2;display:grid;gap:56px;padding-top:64px;padding-bottom:56px}
+@media(min-width:1000px){
+  .hero-in{grid-template-columns:1.42fr .78fr;gap:56px;align-items:end;padding-top:104px;padding-bottom:76px}
+}
+.kick{display:flex;align-items:center;gap:10px;color:var(--ochre);margin-bottom:26px}
+.kick .dot{width:6px;height:6px;background:var(--ochre);border-radius:50%;flex:none}
+.hero h1{
+  font-size:clamp(46px,8.2vw,108px);line-height:.9;letter-spacing:-.04em;font-weight:700;
+}
+.hero h1 .two{color:var(--ochre);display:block}
+.hero-sub{margin-top:26px;max-width:44ch;color:rgba(239,235,225,.74);font-size:17px;line-height:1.62}
+@media(min-width:900px){.hero-sub{font-size:18px}}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-note{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 20px;color:rgba(239,235,225,.5);font-size:11.5px;letter-spacing:.06em;font-family:"IBM Plex Mono",monospace;text-transform:uppercase}
+
+/* job card */
+.card{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(170deg,rgba(30,36,29,.92),rgba(16,20,16,.92));
+  padding:26px 26px 22px;position:relative;
+  box-shadow:0 30px 60px -34px rgba(0,0,0,.9);
+}
+.card-top{display:flex;align-items:center;gap:11px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.card-top svg{width:26px;height:26px;color:var(--ochre);flex:none}
+.card-name{font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:1.15}
+.card-tag{font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--sage);margin-top:4px}
+.card-tel{display:block;text-decoration:none;font-size:clamp(26px,4.6vw,32px);font-weight:700;letter-spacing:-.03em;padding:20px 0 4px;line-height:1}
+.card-tel:hover{color:var(--ochre)}
+.card-tel-lab{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
+.card-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:13px}
+.card-row:first-of-type{margin-top:18px}
+.card-row span:first-child{color:rgba(239,235,225,.52);font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding-top:2px}
+.card-row span:last-child{text-align:right;font-weight:500}
+.status{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--sage);display:block}
+.status.on i{background:#5FBF6A;box-shadow:0 0 0 3px rgba(95,191,106,.16)}
+.status.on{color:#8FD69A}
+
+/* ---------- data band ---------- */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0A0D0A}
+.band-in{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+@media(min-width:820px){.band-in{grid-template-columns:repeat(4,1fr)}}
+.band-cell{background:#0A0D0A;padding:22px 4px 22px 18px}
+@media(min-width:820px){.band-cell{padding:26px 24px}}
+.band-cell b{display:block;font-size:clamp(20px,2.6vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1}
+.band-cell span{display:block;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);line-height:1.5}
+.band-cell .stars{color:var(--ochre);letter-spacing:.08em;font-size:15px}
+
+/* ---------- generic section ---------- */
+section{position:relative}
+.sec{padding-top:var(--sp);padding-bottom:var(--sp)}
+.on-paper{background:var(--paper);color:var(--ink)}
+.on-paper-2{background:var(--paper-2);color:var(--ink)}
+.on-ink{background:var(--ink);color:var(--paper)}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--ochre-deep);margin-bottom:22px}
+.on-ink .eyebrow{color:var(--ochre)}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
+h2{font-size:clamp(32px,5.4vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:700;max-width:18ch}
+.on-ink h2{color:var(--paper)}
+.lede{margin-top:22px;max-width:52ch;font-size:17px;line-height:1.66;color:rgba(14,18,14,.68)}
+.on-ink .lede{color:rgba(239,235,225,.66)}
+.sec-head{display:grid;gap:0}
+@media(min-width:940px){.sec-head{grid-template-columns:1fr 1fr;gap:56px;align-items:end}}
+
+/* ---------- services ---------- */
+.svc{margin-top:64px;display:grid;gap:0}
+@media(min-width:880px){.svc{grid-template-columns:1fr 1fr;column-gap:64px}}
+.svc-row{
+  display:grid;grid-template-columns:34px 1fr;gap:16px;
+  padding:22px 0;border-top:1px solid var(--line-dark);align-items:start;
+}
+.on-ink .svc-row{border-top-color:var(--line)}
+.svc-n{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--ochre-deep);padding-top:5px}
+.on-ink .svc-n{color:var(--ochre)}
+.svc h3{font-size:17.5px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.svc p{margin-top:7px;font-size:14.5px;line-height:1.55;color:rgba(14,18,14,.62)}
+.on-ink .svc p{color:rgba(239,235,225,.6)}
+.svc .lic{display:inline-block;margin-left:7px;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre-deep);border:1px solid rgba(122,90,18,.32);border-radius:2px;padding:2px 5px;vertical-align:2px;font-weight:500}
+.on-ink .svc .lic{color:var(--ochre);border-color:rgba(217,165,32,.34)}
+
+/* ---------- report split ---------- */
+.split{display:grid;gap:0}
+@media(min-width:980px){.split{grid-template-columns:1fr 1fr;align-items:stretch}}
+.shot{position:relative;min-height:340px;overflow:hidden;background:var(--ink-3)}
+@media(min-width:980px){.shot{min-height:100%}}
+.shot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(.88) contrast(1.04)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,14,.1),rgba(14,18,14,.62))}
+.shot-cap{position:absolute;left:22px;bottom:20px;z-index:2;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:rgba(239,235,225,.72)}
+.split-body{padding:var(--sp) 0}
+@media(min-width:980px){.split-body{padding:96px 0 96px 72px}}
+
+.pts{margin-top:40px;display:grid;gap:0}
+.pt{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:6px}
+.pt b{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.pt span{font-size:14.5px;color:rgba(239,235,225,.6);line-height:1.55}
+
+.doc{
+  margin-top:38px;border:1px solid var(--line);border-radius:var(--r);
+  background:#0A0D0A;padding:20px 22px;
+}
+.doc-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.doc-head .mono{color:var(--sage)}
+.doc-tag{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--ochre);border:1px solid rgba(217,165,32,.3);border-radius:2px;padding:2px 6px}
+.doc-row{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.doc-row:last-child{border-bottom:0;padding-bottom:2px}
+.doc-row .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);padding-top:3px}
+.doc-row .v{font-size:14px;line-height:1.5;color:rgba(239,235,225,.82)}
+.doc-row .v em{font-style:normal;color:var(--ochre);font-weight:500}
+
+/* ---------- builder ---------- */
+.builder{margin-top:56px;display:grid;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:var(--r);overflow:hidden}
+@media(min-width:920px){.builder{grid-template-columns:1.05fr .95fr}}
+.b-col{background:var(--paper);padding:30px 26px}
+@media(min-width:920px){.b-col{padding:38px 36px}}
+.b-col.out{background:#E9E4D8}
+.b-lab{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:rgba(14,18,14,.5);margin-bottom:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  background:transparent;border:1px solid rgba(14,18,14,.22);border-radius:var(--r);
+  padding:9px 14px;font-size:13.5px;cursor:pointer;transition:all .16s ease;font-weight:500;
+}
+.pill:hover{border-color:rgba(14,18,14,.45)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.checks{margin-top:26px;display:grid;gap:0}
+.chk{
+  display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:start;
+  padding:13px 0;border-top:1px solid rgba(14,18,14,.12);cursor:pointer;
+}
+.chk:last-child{border-bottom:1px solid rgba(14,18,14,.12)}
+.chk input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1px solid rgba(14,18,14,.4);border-radius:2px;margin:3px 0 0;cursor:pointer;position:relative;flex:none}
+.chk input:checked{background:var(--ink);border-color:var(--ink)}
+.chk input:checked::after{content:"";position:absolute;left:4.5px;top:1.5px;width:5px;height:9px;border:2px solid var(--ochre);border-top:0;border-left:0;transform:rotate(42deg)}
+.chk b{font-size:14.5px;font-weight:500;display:block;line-height:1.35}
+.chk small{display:block;font-size:12.5px;color:rgba(14,18,14,.52);margin-top:2px;line-height:1.4}
+.out-title{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:rgba(14,18,14,.5);margin-bottom:16px}
+.out-main{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.3;min-height:2.6em}
+.out-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.out-list li{font-size:13.5px;line-height:1.5;color:rgba(14,18,14,.7);padding-left:16px;position:relative}
+.out-list li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--ochre-deep)}
+.out-foot{margin-top:26px;padding-top:18px;border-top:1px solid rgba(14,18,14,.14);font-size:12px;color:rgba(14,18,14,.5);line-height:1.5}
+.out-btn{margin-top:18px;width:100%;justify-content:center}
+
+/* ---------- area ---------- */
+.area{margin-top:56px;display:grid;gap:40px}
+@media(min-width:960px){.area{grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}}
+.mapbox{border:1px solid var(--line-dark);border-radius:var(--r);background:#E9E4D8;padding:18px}
+.mapbox svg{width:100%;height:auto;display:block}
+.map-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 2px;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(14,18,14,.45)}
+.towns{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:520px){.towns{grid-template-columns:1fr}}
+.town{padding:13px 0;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.town b{font-size:14.5px;font-weight:500}
+.town span{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(14,18,14,.42)}
+.area-note{margin-top:24px;font-size:13.5px;color:rgba(14,18,14,.6);line-height:1.55;max-width:44ch}
+
+/* ---------- reviews ---------- */
+.revs{margin-top:56px;display:grid;gap:0}
+@media(min-width:900px){.revs{grid-template-columns:1fr 1fr;column-gap:64px}}
+.rev{padding:26px 0;border-top:1px solid var(--line)}
+.rev-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:14px}
+.rev-top b{font-size:13.5px;font-weight:700;letter-spacing:.01em}
+.rev-top span{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--sage)}
+.rev .stars{color:var(--ochre);font-size:12px;letter-spacing:.14em;margin-bottom:10px;display:block}
+.rev p{font-size:15.5px;line-height:1.6;color:rgba(239,235,225,.78)}
+.rev-score{margin-top:52px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-top:26px;border-top:1px solid var(--line)}
+.rev-score .big{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.rev-score .stars{font-size:16px;letter-spacing:.16em;color:var(--ochre)}
+.rev-score p{font-size:13px;color:var(--sage);max-width:34ch;line-height:1.5}
+
+/* ---------- about ---------- */
+.about{display:grid;gap:44px}
+@media(min-width:960px){.about{grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}}
+.about-shot{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.2;background:var(--ink-3)}
+.about-shot img{width:100%;height:100%;object-fit:cover;filter:saturate(.86) contrast(1.03)}
+.about-body p+p{margin-top:18px}
+.about-body p{font-size:16px;line-height:1.68;color:rgba(14,18,14,.72)}
+.pull{
+  margin:34px 0;padding:24px 0 24px 26px;border-left:2px solid var(--ochre);
+  font-size:19px;line-height:1.45;font-weight:500;letter-spacing:-.015em;color:var(--ink);
+}
+.pull cite{display:block;margin-top:12px;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(14,18,14,.45)}
+.creds{margin-top:34px;display:grid;gap:0}
+.cred{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line-dark)}
+.cred .n{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ochre-deep);padding-top:3px}
+.cred b{font-size:14.5px;font-weight:700;display:block}
+.cred span{font-size:13.5px;color:rgba(14,18,14,.6);line-height:1.5;display:block;margin-top:3px}
+
+/* ---------- contact ---------- */
+.contact{position:relative;overflow:hidden;isolation:isolate}
+.contact .bg{position:absolute;inset:0;z-index:-1}
+.contact .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.7)}
+.contact .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,14,.93),rgba(14,18,14,.97))}
+.c-grid{display:grid;gap:52px}
+@media(min-width:940px){.c-grid{grid-template-columns:1fr 1fr;gap:80px}}
+.c-list{margin-top:38px;display:grid;gap:0}
+.c-item{padding:17px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:baseline}
+.c-item .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--sage)}
+.c-item a,.c-item p{font-size:15.5px;font-weight:500;text-decoration:none;line-height:1.45}
+.c-item a:hover{color:var(--ochre)}
+form{display:grid;gap:16px;margin-top:8px}
+.field{display:grid;gap:7px}
+.field label{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--sage)}
+.field input,.field textarea{
+  width:100%;background:rgba(239,235,225,.05);border:1px solid var(--line);
+  border-radius:var(--r);padding:13px 14px;color:var(--paper);font:inherit;font-size:15px;
+  transition:border-color .18s ease,background .18s ease;
+}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--ochre);background:rgba(239,235,225,.08)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(239,235,225,.32)}
+.form-note{font-size:12px;line-height:1.55;color:rgba(239,235,225,.44);margin-top:2px}
+.form-ok{font-size:13px;color:var(--ochre);min-height:1.2em}
+
+/* ---------- footer ---------- */
+footer{background:#0A0D0A;border-top:1px solid var(--line);padding:56px 0 34px}
+.f-grid{display:grid;gap:36px}
+@media(min-width:820px){.f-grid{grid-template-columns:1.4fr 1fr 1fr;gap:48px}}
+.f-brand{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.f-brand svg{width:24px;height:24px;color:var(--ochre)}
+.f-brand b{font-size:14.5px;font-weight:700;letter-spacing:-.01em;display:block;line-height:1.1}
+.f-brand span{font-family:"IBM Plex Mono",monospace;font-size:8px;letter-spacing:.17em;text-transform:uppercase;color:var(--sage);display:block;margin-top:3px}
+footer p{font-size:13.5px;line-height:1.6;color:rgba(239,235,225,.5);max-width:36ch}
+.f-h{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:14px}
+.f-links{display:grid;gap:9px}
+.f-links a{font-size:13.5px;text-decoration:none;color:rgba(239,235,225,.68)}
+.f-links a:hover{color:var(--ochre)}
+.f-bot{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:rgba(239,235,225,.38)}
+
+/* ---------- mobile bar ---------- */
+.mbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(14,18,14,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+}
+.mbar .btn{flex:1;justify-content:center;padding:13px 16px}
+@media(min-width:760px){.mbar{display:none}}
+@media(max-width:759px){body{padding-bottom:70px}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview">Website concept preview</div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M3.5 7c4.5-2.6 12.5-2.6 17 0"/><path d="M3.5 12c4.5-2.6 12.5-2.6 17 0"/><path d="M3.5 17c4.5-2.6 12.5-2.6 17 0"/></g></svg>
+      <span class="brand-txt"><b>Woodstone</b><span>Property Inspection</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#report">The report</a>
+      <a href="#build">Build yours</a>
+      <a href="#area">Service area</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="hdr-tel">
+      <a class="tel" href="tel:+17192992680">(719) 299-2680</a>
+      <a class="btn" href="#contact">Book an inspection <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="mark" aria-hidden="true">INSPECT</div>
+  <div class="wrap hero-in">
+    <div>
+      <p class="kick mono"><span class="dot" aria-hidden="true"></span>InterNACHI Certified · Colorado Springs</p>
+      <h1>Slow inspections.<span class="two">Fast reports.</span></h1>
+      <p class="hero-sub">Andrew Woods walks homes, sewers, radon and mold across Colorado Springs and the Pikes Peak region. We cap how many inspections we take in a day, so yours gets the hours it actually needs, and the finished report reaches your inbox within hours.</p>
+      <div class="hero-cta">
+        <a class="btn" href="tel:+17192992680">Call (719) 299-2680 <span class="arw" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#build">Build your inspection</a>
+      </div>
+      <p class="hero-note"><span>Open 7 days</span><span>7 AM – 8 PM</span><span>7626 Dante Way</span></p>
+    </div>
+
+    <aside class="card" aria-label="Contact card">
+      <div class="card-top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M3.5 7c4.5-2.6 12.5-2.6 17 0"/><path d="M3.5 12c4.5-2.6 12.5-2.6 17 0"/><path d="M3.5 17c4.5-2.6 12.5-2.6 17 0"/></g></svg>
+        <div>
+          <div class="card-name">Woodstone Property Inspection</div>
+          <div class="card-tag">InterNACHI Certified</div>
+        </div>
+      </div>
+      <span class="card-tel-lab">Call or text</span>
+      <a class="card-tel" href="tel:+17192992680">(719) 299-2680</a>
+      <div class="card-row">
+        <span>Hours</span>
+        <span class="status" id="status"><i aria-hidden="true"></i><span id="statusTxt">7 AM – 8 PM daily</span></span>
+      </div>
+      <div class="card-row">
+        <span>Office</span>
+        <span><a href="tel:+17196511620" style="text-decoration:none">(719) 651-1620</a></span>
+      </div>
+      <div class="card-row">
+        <span>Base</span>
+        <span>Colorado Springs, CO 80919</span>
+      </div>
+      <div class="card-row">
+        <span>Radon</span>
+        <span>CO DORA RME-629</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- DATA BAND -->
+<div class="band">
+  <div class="wrap" style="padding-left:0;padding-right:0">
+    <div class="band-in">
+      <div class="band-cell"><b>5.0 <span class="stars" aria-hidden="true">★★★★★</span></b><span>Google rating, 10 reviews</span></div>
+      <div class="band-cell"><b>NACHI17072644</b><span>InterNACHI certified inspector</span></div>
+      <div class="band-cell"><b>$25,000</b><span>InterNACHI honor guarantee</span></div>
+      <div class="band-cell"><b>RME-629</b><span>Colorado radon licence</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec on-paper" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <p class="eyebrow mono">What we check</p>
+        <h2>Twelve ways a house tells on itself.</h2>
+      </div>
+      <div class="rv">
+        <p class="lede">A standard walk-through covers the shell, the systems and the site. The rest are add-ons, and we run them after the main inspection so everything lands in a single report instead of three.</p>
+      </div>
+    </div>
+
+    <div class="svc">
+      <div class="rv">
+        <div class="svc-row"><span class="svc-n">01</span><div><h3>Full home inspection</h3><p>Roof and attic, structure, electrical, plumbing, HVAC, exterior and site. We schedule hours for it, not minutes, then walk you through the findings on site.</p></div></div>
+        <div class="svc-row"><span class="svc-n">02</span><div><h3>Sewer scope</h3><p>Camera down the main line to the city tap, looking for root intrusion, bellies, cracks and old clay tile. One of the most expensive things a buyer can miss.</p></div></div>
+        <div class="svc-row"><span class="svc-n">03</span><div><h3>Radon testing <span class="lic">RME-629</span></h3><p>Continuous monitors in the lowest livable level over a 48-hour minimum, results reported against the EPA 4.0 pCi/L action level. El Paso County sits in a high radon zone.</p></div></div>
+        <div class="svc-row"><span class="svc-n">04</span><div><h3>Mold sampling</h3><p>Air and surface samples when there is a smell, a stain, or a remediation you want independently verified before you sign off.</p></div></div>
+        <div class="svc-row"><span class="svc-n">05</span><div><h3>Septic</h3><p>For homes outside city sewer: tank, baffles and drain field, plus a look at water use and the condition of the line out to the field.</p></div></div>
+        <div class="svc-row"><span class="svc-n">06</span><div><h3>Well &amp; water quality</h3><p>Flow and pressure at the tap, then lab testing for bacteria, nitrates and hardness. Common on the Black Forest and Woodland Park edges of the county.</p></div></div>
+      </div>
+      <div class="rv">
+        <div class="svc-row"><span class="svc-n">07</span><div><h3>Stucco &amp; EIFS</h3><p>Invasive moisture probing at penetrations, window heads and low points, which is where EIFS failures start and where a visual pass tells you nothing.</p></div></div>
+        <div class="svc-row"><span class="svc-n">08</span><div><h3>Thermal imaging</h3><p>An infrared pass over walls, ceilings and the electrical panel to find what the eye misses: missing insulation, active leaks, overheating conductors.</p></div></div>
+        <div class="svc-row"><span class="svc-n">09</span><div><h3>Chimney</h3><p>Firebox, flue, damper and cap, inspected from the roof and from below. Worth doing before a first fire in a house you just bought.</p></div></div>
+        <div class="svc-row"><span class="svc-n">10</span><div><h3>Pools &amp; spas</h3><p>Equipment, surface condition, safety barriers and bonding, with the electrical side checked properly rather than glanced at.</p></div></div>
+        <div class="svc-row"><span class="svc-n">11</span><div><h3>WDO / wood-destroying insects</h3><p>Conducive conditions and visible activity, documented in the form lenders and VA loans expect to see.</p></div></div>
+        <div class="svc-row"><span class="svc-n">12</span><div><h3>New construction &amp; pre-listing</h3><p>Phase inspections while the house is being built, or a pre-listing walk before yours hits the market so surprises stay on your side of the table.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section class="on-ink" id="report">
+  <div class="wrap" style="padding-left:0;padding-right:0;max-width:none">
+    <div class="split">
+      <div class="shot">
+        <img src="https://media.base44.com/images/public/6acd745400c9c4cdb14003f9/7e8f97a0990af601556ba450ddc2d1aa_generated_image.png" alt="Attic interior with exposed rafters and insulation" loading="lazy" width="1200" height="900">
+        <span class="shot-cap">Attic · roof decking · truss bays</span>
+      </div>
+      <div class="wrap" style="padding-left:var(--gut);padding-right:var(--gut)">
+        <div class="split-body">
+          <p class="eyebrow mono rv">The report</p>
+          <h2 class="rv">A document you can actually use at the table.</h2>
+          <div class="pts rv">
+            <div class="pt"><b>Pictures and a description for every area.</b><span>Not a checkbox list. Every finding carries a photo and plain-language note, so you can see what the inspector saw.</span></div>
+            <div class="pt"><b>Delivered within hours, not days.</b><span>Buyers routinely get the finished report in their inbox the same day as the walk-through.</span></div>
+            <div class="pt"><b>Reviewed with you before we leave.</b><span>We go through the findings on site and answer every question while we are still standing in front of the thing.</span></div>
+          </div>
+
+          <div class="doc rv" aria-label="Sample report entry">
+            <div class="doc-head"><span class="mono">Sample finding</span><span class="doc-tag">Attic</span></div>
+            <div class="doc-row"><span class="k">Area</span><span class="v">Roof structure, north truss bay</span></div>
+            <div class="doc-row"><span class="k">Observation</span><span class="v">Staining across two bays with elevated moisture at the decking. <em>Active moisture present.</em></span></div>
+            <div class="doc-row"><span class="k">Action</span><span class="v">Locate the source above before closing. Recommend a roofing contractor evaluate the flashing at the chimney.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section class="sec on-paper-2" id="build">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <p class="eyebrow mono">Build yours</p>
+        <h2>Tell us what you're buying.</h2>
+      </div>
+      <div class="rv">
+        <p class="lede">Pick the property type and whatever else you want looked at. This is a guide to what to ask for, not a quote. Call and we will confirm scope and timing on the phone.</p>
+      </div>
+    </div>
+
+    <div class="builder rv">
+      <div class="b-col">
+        <p class="b-lab">Property</p>
+        <div class="pills" id="propPills" role="group" aria-label="Property type">
+          <button class="pill" data-prop="single" aria-pressed="true">Single-family</button>
+          <button class="pill" data-prop="condo" aria-pressed="false">Townhome / condo</button>
+          <button class="pill" data-prop="new" aria-pressed="false">New construction</button>
+          <button class="pill" data-prop="listing" aria-pressed="false">Pre-listing</button>
+        </div>
+
+        <p class="b-lab" style="margin-top:30px">Add-ons</p>
+        <div class="checks" id="addons">
+          <label class="chk"><input type="checkbox" value="radon"><span><b>Radon test</b><small>48-hour minimum, EPA action level, DORA licensed</small></span></label>
+          <label class="chk"><input type="checkbox" value="sewer"><span><b>Sewer scope</b><small>Camera to the city tap, root and belly check</small></span></label>
+          <label class="chk"><input type="checkbox" value="mold"><span><b>Mold sampling</b><small>Air and surface samples where there is a reason</small></span></label>
+          <label class="chk"><input type="checkbox" value="septic"><span><b>Septic</b><small>Tank, baffles and drain field</small></span></label>
+          <label class="chk"><input type="checkbox" value="well"><span><b>Well &amp; water quality</b><small>Flow, pressure and lab panel</small></span></label>
+          <label class="chk"><input type="checkbox" value="thermal"><span><b>Thermal imaging</b><small>Infrared pass on walls, ceilings and the panel</small></span></label>
+        </div>
+      </div>
+
+      <div class="b-col out">
+        <p class="out-title">Your walk-through</p>
+        <p class="out-main" id="outMain">A full home inspection.</p>
+        <ul class="out-list" id="outList"></ul>
+        <div class="out-foot">Scope confirmed by phone. No online booking, no deposit, and no price invented on a website.</div>
+        <a class="btn out-btn" href="#contact" id="outBtn">Request this walk-through <span class="arw" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREA -->
+<section class="sec on-paper" id="area">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <p class="eyebrow mono">Service area</p>
+        <h2>Colorado Springs and out past the foothills.</h2>
+      </div>
+      <div class="rv">
+        <p class="lede">Based in the north end of the Springs, working El Paso, Teller and Pueblo counties and up into Douglas. If you are on the edge of this map, call and ask.</p>
+      </div>
+    </div>
+
+    <div class="area">
+      <div class="mapbox rv">
+        <svg viewBox="0 0 420 240" role="img" aria-label="Map of Colorado showing cities served around Colorado Springs">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="rgba(14,18,14,.07)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="420" height="240" fill="url(#grid)"/>
+          <rect x="1" y="1" width="418" height="238" fill="none" stroke="rgba(14,18,14,.28)" stroke-width="1.5"/>
+          <!-- front range -->
+          <line x1="248" y1="34" x2="248" y2="210" stroke="rgba(122,90,18,.42)" stroke-width="1" stroke-dasharray="3 5"/>
+          <text x="243" y="30" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1.6" fill="rgba(122,90,18,.6)">FRONT RANGE</text>
+          <!-- mountain hatching -->
+          <g stroke="rgba(14,18,14,.1)" stroke-width="1">
+            <path d="M60 120 L82 96 L104 120"/><path d="M100 140 L120 118 L140 140"/>
+            <path d="M140 108 L160 86 L180 108"/><path d="M180 150 L200 128 L220 150"/>
+          </g>
+          <!-- cities -->
+          <g font-family="IBM Plex Mono, monospace" font-size="7" fill="rgba(14,18,14,.72)" letter-spacing=".4">
+            <circle cx="251.6" cy="97.7" r="2.6" fill="#0E120E"/><text x="257" y="100.5">Castle Rock</text>
+            <circle cx="285.2" cy="117.9" r="2.6" fill="#0E120E"/><text x="291" y="120.5">Calhan</text>
+            <circle cx="260.9" cy="119.2" r="2.6" fill="#0E120E"/><text x="266" y="122">Black Forest</text>
+            <circle cx="250.6" cy="114.5" r="2.6" fill="#0E120E"/><text x="245" y="111" text-anchor="end">Monument</text>
+            <circle cx="239.6" cy="120.4" r="2.6" fill="#0E120E"/><text x="234" y="132" text-anchor="end">Woodland Park</text>
+            <circle cx="233.4" cy="123.5" r="2.6" fill="#0E120E"/><text x="228" y="126" text-anchor="end">Divide</text>
+            <circle cx="225.6" cy="123.3" r="2.6" fill="#0E120E"/><text x="220" y="116" text-anchor="end">Florissant</text>
+            <circle cx="253.7" cy="130" r="5.2" fill="#D9A520" stroke="#0E120E" stroke-width="1.6"/>
+            <text x="262" y="133" font-size="8.5" font-weight="600" fill="#0E120E">Colorado Springs</text>
+            <circle cx="260.9" cy="139.1" r="2.6" fill="#0E120E"/><text x="266" y="142">Fountain</text>
+            <circle cx="266.5" cy="164.7" r="2.6" fill="#0E120E"/><text x="272" y="167.5">Pueblo</text>
+          </g>
+        </svg>
+        <div class="map-foot"><span>El Paso · Teller · Pueblo · Douglas</span><span>38.83° N, 104.82° W</span></div>
+      </div>
+
+      <div class="rv">
+        <div class="towns">
+          <div class="town"><b>Colorado Springs</b><span>Base</span></div>
+          <div class="town"><b>Monument</b><span>El Paso</span></div>
+          <div class="town"><b>Black Forest</b><span>El Paso</span></div>
+          <div class="town"><b>Fountain</b><span>El Paso</span></div>
+          <div class="town"><b>Calhan</b><span>El Paso</span></div>
+          <div class="town"><b>Woodland Park</b><span>Teller</span></div>
+          <div class="town"><b>Divide</b><span>Teller</span></div>
+          <div class="town"><b>Florissant</b><span>Teller</span></div>
+          <div class="town"><b>Pueblo</b><span>Pueblo</span></div>
+          <div class="town"><b>Castle Rock</b><span>Douglas</span></div>
+        </div>
+        <p class="area-note">Teachers, first responders and military members get a discount on inspections. Ask when you call. A good share of the work here is on PCS timelines, and we know how to hit one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec on-ink" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <p class="eyebrow mono">Reviews</p>
+        <h2>Ten reviews. Five stars on every one.</h2>
+      </div>
+      <div class="rv">
+        <p class="lede">Pulled from Google, where the reviews are not filtered. The recurring words are thorough, punctual, and explained it properly.</p>
+      </div>
+    </div>
+
+    <div class="revs">
+      <div class="rv">
+        <div class="rev"><div class="rev-top"><b>Hally Brooke</b><span>Google · Jun 2026</span></div><span class="stars" aria-label="5 out of 5">★★★★★</span><p>“Andrew was absolutely wonderful! Thorough! Caught a lot of things in our house when we were doing remediation for mold. So thankful for him. Would definitely use him for our next home purchase. One of the best inspectors I've met!”</p></div>
+        <div class="rev"><div class="rev-top"><b>Stefan Byrne</b><span>Google · May 2025</span></div><span class="stars" aria-label="5 out of 5">★★★★★</span><p>“Andrew conducted a sewer scope and radon inspection in our home. He was extremely professional and a pleasure to work with. He communicated well and consistently, and we had the report in our inbox within a couple hours of completion.”</p></div>
+        <div class="rev"><div class="rev-top"><b>Coleman Housefield</b><span>Google · May 2025</span></div><span class="stars" aria-label="5 out of 5">★★★★★</span><p>“Very professional and knowledgeable when he set up his equipment to perform a radon test in our basement. He was very thorough in explaining how it would work and when I would receive the results. He shared information on radon that I had not come across in my own research.”</p></div>
+      </div>
+      <div class="rv">
+        <div class="rev"><div class="rev-top"><b>Laura Longhenry</b><span>Google · Apr 2025</span></div><span class="stars" aria-label="5 out of 5">★★★★★</span><p>“Very thorough and meticulous in his work. I was impressed with the time he spent with us to explain each part of the process and what he found. I was particularly blown away with the document we received, which included pictures and descriptions for every area of the property.”</p></div>
+        <div class="rev"><div class="rev-top"><b>Scott Snody</b><span>Google · Jul 2025</span></div><span class="stars" aria-label="5 out of 5">★★★★★</span><p>“Andrew did a great job with my home inspection. We got the mold test done as well just because you never know what might be leaking inside the walls, and that really gave us peace of mind. Highly recommend!”</p></div>
+        <div class="rev-score">
+          <div><span class="big">5.0</span> <span class="stars" aria-hidden="true">★★★★★</span></div>
+          <p>Ten Google reviews, all five stars. No paid placements, no filtered feed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec on-paper">
+  <div class="wrap">
+    <div class="about">
+      <div class="about-shot rv">
+        <img src="https://media.base44.com/images/public/6acd745400c9c4cdb14003f9/82f365fc2b16d3a944836d351240942b_generated_image.png" alt="Moisture meter held against an interior wall" loading="lazy" width="1200" height="900">
+      </div>
+      <div class="about-body rv">
+        <p class="eyebrow mono">Who inspects</p>
+        <h2>Andrew Woods. One inspector, start to finish.</h2>
+        <p style="margin-top:22px">Woodstone is Andrew, and Andrew is the one who shows up. There is no rotating crew and no call centre. He is an InterNACHI Certified Professional Inspector, carries the association's $25,000 honor guarantee, and is licensed by the Colorado Department of Regulatory Agencies for radon measurement.</p>
+        <p>He limits the number of inspections he takes in a day. That is the whole reason the reports come back the same day and the walk-throughs run long: he is not trying to fit six houses into an afternoon.</p>
+        <blockquote class="pull">“He is very thorough, calls himself a perfectionist in his job, and had great knowledge about construction issues pertaining to his field.”<cite>Trude H. · Yelp, Apr 2023</cite></blockquote>
+        <div class="creds">
+          <div class="cred"><span class="n">01</span><div><b>InterNACHI Certified Professional Inspector</b><span>Member ID NACHI17072644, verifiable at any time through InterNACHI.</span></div></div>
+          <div class="cred"><span class="n">02</span><div><b>$25,000 Honor Guarantee</b><span>Backed by InterNACHI. Ask about the Buy-Back guarantee on qualifying inspections.</span></div></div>
+          <div class="cred"><span class="n">03</span><div><b>Colorado radon measurement, RME-629</b><span>Listed on the DORA Office of Radon Professionals roster, testing only.</span></div></div>
+          <div class="cred"><span class="n">04</span><div><b>IAC2 indoor air &amp; MoveInCertified</b><span>Certified for indoor air quality work, and for the MoveInCertified pre-listing programme.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec on-ink contact" id="contact">
+  <div class="bg" aria-hidden="true">
+    <img src="https://media.base44.com/images/public/6acd745400c9c4cdb14003f9/93a6ee76cf104ab9fa440a332ffd2db5_generated_image.png" alt="" loading="lazy" width="1600" height="900">
+  </div>
+  <div class="wrap">
+    <div class="c-grid">
+      <div class="rv">
+        <p class="eyebrow mono">Book</p>
+        <h2>Call. He answers.</h2>
+        <p class="lede">Open seven days, 7 AM to 8 PM. Text the same number if a call is awkward. Tell us the address and the closing date and we will tell you what fits.</p>
+        <div class="c-list">
+          <div class="c-item"><span class="k">Phone</span><a href="tel:+17192992680">(719) 299-2680</a></div>
+          <div class="c-item"><span class="k">Office</span><a href="tel:+17196511620">(719) 651-1620</a></div>
+          <div class="c-item"><span class="k">Hours</span><p>7 AM – 8 PM, seven days a week</p></div>
+          <div class="c-item"><span class="k">Base</span><p>7626 Dante Way<br>Colorado Springs, CO 80919</p></div>
+          <div class="c-item"><span class="k">Web</span><p>InspectingCO.com</p></div>
+        </div>
+      </div>
+
+      <div class="rv">
+        <form id="form" novalidate>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name"></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" placeholder="(719) 000-0000" autocomplete="tel"></div>
+          <div class="field"><label for="f-addr">Property address</label><input id="f-addr" name="addr" type="text" placeholder="Street, city" autocomplete="street-address"></div>
+          <button class="btn" type="submit" style="justify-content:center;margin-top:4px">Send request <span class="arw" aria-hidden="true">→</span></button>
+          <p class="form-ok" id="formOk" role="status"></p>
+          <p class="form-note">This is a design preview, so the form does not deliver anywhere yet. In the live site it would email Andrew directly and text him a copy. To actually book, call (719) 299-2680.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M3.5 7c4.5-2.6 12.5-2.6 17 0"/><path d="M3.5 12c4.5-2.6 12.5-2.6 17 0"/><path d="M3.5 17c4.5-2.6 12.5-2.6 17 0"/></g></svg>
+          <div><b>Woodstone Property Inspection</b><span>InterNACHI Certified</span></div>
+        </div>
+        <p>Independent, locally owned residential and commercial inspection in Colorado Springs. Home, sewer, radon, mold, septic, well and thermal imaging.</p>
+      </div>
+      <div>
+        <p class="f-h">Inspect</p>
+        <div class="f-links">
+          <a href="#services">Services</a>
+          <a href="#report">The report</a>
+          <a href="#build">Build your inspection</a>
+          <a href="#area">Service area</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+      </div>
+      <div>
+        <p class="f-h">Contact</p>
+        <div class="f-links">
+          <a href="tel:+17192992680">(719) 299-2680</a>
+          <a href="tel:+17196511620">(719) 651-1620</a>
+          <a href="https://www.nachi.org/certified-inspectors/andrew-woods-182085" target="_blank" rel="noopener">InterNACHI profile</a>
+          <a href="https://www.yelp.com/biz/woodstone-property-inspection-colorado-springs-3" target="_blank" rel="noopener">Yelp listing</a>
+        </div>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Woodstone Property Inspection · Colorado Springs, CO</span>
+      <span>Website concept preview</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn ghost" href="#contact">Request</a>
+  <a class="btn" href="tel:+17192992680">Call (719) 299-2680</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* reveal */
+  var rvs = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    rvs.forEach(function(el){ io.observe(el); });
+  } else {
+    rvs.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* open / closed in Mountain Time */
+  (function(){
+    var el = document.getElementById('status');
+    var txt = document.getElementById('statusTxt');
+    if (!el || !txt) return;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Denver', hour: 'numeric', minute: 'numeric', hour12: false
+      }).formatToParts(new Date());
+      var h = 0, m = 0;
+      parts.forEach(function(p){ if (p.type === 'hour') h = parseInt(p.value,10) % 24; if (p.type === 'minute') m = parseInt(p.value,10); });
+      var mins = h * 60 + m;
+      var open = mins >= 420 && mins < 1200; /* 7:00 - 20:00 */
+      if (open) { el.classList.add('on'); txt.textContent = 'Open now · until 8 PM'; }
+      else { txt.textContent = 'Closed · opens 7 AM'; }
+    } catch (err) { /* keep static text */ }
+  })();
+
+  /* inspection builder */
+  var props = {
+    single:  { label: 'a full home inspection', note: 'Roof and attic, structure, electrical, plumbing, HVAC, exterior and site. You are walked through the findings on site before we leave.' },
+    condo:   { label: 'a full interior inspection', note: 'Everything inside the unit plus the systems that serve it. Shared roofs, envelopes and common areas are noted so you know what sits with the HOA.' },
+    new:     { label: 'a new construction phase inspection', note: 'Timed to the build stage you are at, so problems are caught while the walls are still open rather than after the punch list.' },
+    listing: { label: 'a pre-listing walk-through', note: 'Run before your house goes on the market, so you decide what to fix and what to disclose instead of the buyer deciding for you.' }
+  };
+  var addons = {
+    radon:   { t: 'Radon test', d: 'Continuous monitors over a 48-hour minimum, reported against the EPA 4.0 pCi/L action level.' },
+    sewer:   { t: 'Sewer scope', d: 'Camera down the main line to the city tap, looking for roots, bellies and cracked clay.' },
+    mold:    { t: 'Mold sampling', d: 'Air and surface samples, with lab results, where there is a stain or a smell worth testing.' },
+    septic:  { t: 'Septic evaluation', d: 'Tank, baffles and drain field, plus a look at how the house is actually using the system.' },
+    well:    { t: 'Well and water quality', d: 'Flow and pressure at the tap, then a lab panel for bacteria, nitrates and hardness.' },
+    thermal: { t: 'Thermal imaging', d: 'Infrared pass on walls, ceilings and the panel for missing insulation, leaks and hot conductors.' }
+  };
+
+  var cur = 'single';
+  var outMain = document.getElementById('outMain');
+  var outList = document.getElementById('outList');
+  var pills = document.querySelectorAll('#propPills .pill');
+  var boxes = document.querySelectorAll('#addons input');
+
+  function render(){
+    var p = props[cur];
+    var picked = [];
+    boxes.forEach(function(b){ if (b.checked) picked.push(b.value); });
+
+    outMain.textContent = 'You would book ' + p.label + (picked.length ? ', plus ' + picked.length + (picked.length === 1 ? ' add-on.' : ' add-ons.') : '.');
+
+    var items = [p.note];
+    picked.forEach(function(k){ items.push(addons[k].t + ': ' + addons[k].d); });
+    items.push('Add-ons run after the main walk-through, and everything lands in one report with photos.');
+
+    outList.innerHTML = '';
+    items.forEach(function(t){
+      var li = document.createElement('li');
+      li.textContent = t;
+      outList.appendChild(li);
+    });
+  }
+
+  pills.forEach(function(b){
+    b.addEventListener('click', function(){
+      cur = b.getAttribute('data-prop');
+      pills.forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      render();
+    });
+  });
+  boxes.forEach(function(b){ b.addEventListener('change', render); });
+  render();
+
+  /* form (preview only) */
+  var form = document.getElementById('form');
+  var ok = document.getElementById('formOk');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('f-name').value.trim();
+      var phone = document.getElementById('f-phone').value.trim();
+      if (!name || !phone) { ok.textContent = 'Add a name and a phone number and it would go through.'; return; }
+      ok.textContent = 'Looks right. This preview does not send, so call (719) 299-2680 to book it for real.';
+    });
+  }
+})();
+</script>
+</body>
+</html>
