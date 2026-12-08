@@ -124,14 +124,14 @@ button{font:inherit;color:inherit}
   letter-spacing:-.05em;white-space:nowrap;pointer-events:none;user-select:none;
   color:transparent;-webkit-text-stroke:1px rgba(239,235,225,.085);
 }
-.hero-in{position:relative;z-index:2;display:grid;gap:56px;padding-top:64px;padding-bottom:56px}
-@media(min-width:1000px){
-  .hero-in{grid-template-columns:1.42fr .78fr;gap:56px;align-items:end;padding-top:104px;padding-bottom:76px}
-}
+.hero-in{position:relative;z-index:2;display:grid;gap:40px;padding-top:52px;padding-bottom:52px}
+@media(min-width:1000px){.hero-in{gap:54px;padding-top:88px;padding-bottom:70px}}
+.hero-low{display:grid;gap:44px}
+@media(min-width:1000px){.hero-low{grid-template-columns:1fr .66fr;gap:64px;align-items:end}}
 .kick{display:flex;align-items:center;gap:10px;color:var(--ochre);margin-bottom:26px}
 .kick .dot{width:6px;height:6px;background:var(--ochre);border-radius:50%;flex:none}
 .hero h1{
-  font-size:clamp(46px,8.2vw,108px);line-height:.9;letter-spacing:-.04em;font-weight:700;
+  font-size:clamp(34px,8.4vw,88px);line-height:.92;letter-spacing:-.042em;font-weight:700;
 }
 .hero h1 .two{color:var(--ochre);display:block}
 .hero-sub{margin-top:26px;max-width:44ch;color:rgba(239,235,225,.74);font-size:17px;line-height:1.62}
@@ -402,9 +402,12 @@ footer p{font-size:13.5px;line-height:1.6;color:rgba(239,235,225,.5);max-width:3
 <section class="hero">
   <div class="mark" aria-hidden="true">INSPECT</div>
   <div class="wrap hero-in">
-    <div>
+    <div class="hero-top">
       <p class="kick mono"><span class="dot" aria-hidden="true"></span>InterNACHI Certified · Colorado Springs</p>
       <h1>Slow inspections.<span class="two">Fast reports.</span></h1>
+    </div>
+    <div class="hero-low">
+    <div>
       <p class="hero-sub">Andrew Woods walks homes, sewers, radon and mold across Colorado Springs and the Pikes Peak region. We cap how many inspections we take in a day, so yours gets the hours it actually needs, and the finished report reaches your inbox within hours.</p>
       <div class="hero-cta">
         <a class="btn" href="tel:+17192992680">Call (719) 299-2680 <span class="arw" aria-hidden="true">→</span></a>
@@ -440,6 +443,7 @@ footer p{font-size:13.5px;line-height:1.6;color:rgba(239,235,225,.5);max-width:3
         <span>CO DORA RME-629</span>
       </div>
     </aside>
+    </div>
   </div>
 </section>
 
