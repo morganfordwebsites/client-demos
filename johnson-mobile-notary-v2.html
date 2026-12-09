@@ -360,6 +360,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .panel{background:#fffdf9;border:1px solid var(--line-2);border-radius:var(--r);padding:clamp(22px,3.2vw,34px)}
 .field-label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+@media (min-width:760px){.chips{flex-wrap:wrap;overflow:visible;padding-bottom:0}}
 .chip{
   flex:none;font-family:var(--sans);font-size:13.5px;line-height:1.2;text-align:left;
   border:1px solid var(--line-2);background:var(--paper);border-radius:var(--r);
