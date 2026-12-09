@@ -241,7 +241,9 @@ footer{background:#100F0D;color:rgba(243,238,228,.62);padding:64px 0 26px;font-s
 footer .nm{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:700;font-size:17px;letter-spacing:-.01em;margin-bottom:12px}
 footer p{max-width:30ch;font-size:13.5px;line-height:1.6;color:rgba(243,238,228,.55)}
 footer h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,238,228,.45);font-weight:600;margin-bottom:14px;font-family:'Public Sans',sans-serif}
-footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+footer ul li{padding:4px 0}
+footer ul a{display:inline-block;padding:3px 0}
 footer ul a{transition:color .16s}
 footer ul a:hover{color:var(--paper)}
 footer .fbottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:22px;font-size:12px;letter-spacing:.04em;color:rgba(243,238,228,.38)}
@@ -277,12 +279,12 @@ footer .telbig{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:7
   .fgrid{grid-template-columns:1fr 1fr;gap:32px}
 }
 @media (max-width:760px){
-  body{font-size:16px;padding-bottom:68px}
+  body{font-size:16px;padding-bottom:88px}
   .wrap{padding:0 20px}
   .top-in{padding:11px 20px}
   .brand .nm{font-size:14.5px}
   .brand .sub{font-size:9px}
-  .callbtn{padding:10px 14px;font-size:13.5px}
+  .callbtn{padding:12px 15px;font-size:13.5px}
   .callbtn span{display:none}
   .hero{padding-top:52px}
   .hero h1{font-size:clamp(34px,9.4vw,52px)}
@@ -305,7 +307,7 @@ footer .telbig{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:7
   .cred .cv small{text-align:left}
   .mapwrap iframe{height:320px}
   .townlist{columns:2;font-size:13.5px}
-  .mbar{display:flex}
+  .mbar{display:flex;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
   .fgrid{grid-template-columns:1fr;gap:26px}
   footer{padding-bottom:20px}
 }
@@ -380,7 +382,7 @@ footer .telbig{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:7
         <div class="biz">Johnson Mobile<br>Notary Service</div>
         <div class="role">Notary public · Tulsa, OK 74133</div>
         <a class="tel" href="tel:+19182619999">(918) 261-9999</a>
-        <div class="tnote"><span class="dot-live"></span>Open 24 hours · call or text</div>
+        <div class="tnote"><span class="dot-live"></span>Open 24 hours, every day</div>
         <dl class="hrows">
           <div><dt>Travel</dt><dd>Up to 120 miles</dd></div>
           <div><dt>E&amp;O cover</dt><dd>$50,000</dd></div>
@@ -459,7 +461,7 @@ footer .telbig{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:7
       <div class="srow rv">
         <h3>Hospitals, care homes &amp; after hours</h3>
         <div>
-          <p>Bedside signings, hospice and nursing-home visits, and the 11 p.m. "we need this tonight" call. Open 24 hours, so an after-hours signing is a normal appointment rather than a favour.</p>
+          <p>Bedside signings, hospice and nursing-home visits, and the 11 p.m. "we need this tonight" call. Open 24 hours, so an after-hours signing is a normal appointment rather than a favor.</p>
           <div class="tags"><span class="tag">Bedside</span><span class="tag">24 hours</span><span class="tag">Weekends</span></div>
         </div>
       </div>
@@ -475,7 +477,7 @@ footer .telbig{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:7
       <div class="srow rv">
         <h3>Military &amp; PCS paperwork</h3>
         <div>
-          <p>DD forms, powers of attorney and dependent documents for families moving in or out of Fort Sill, Tinker and the Tulsa reserve units, including the ones that surface the night before a report date.</p>
+          <p>DD forms, powers of attorney and dependent documents for military families, including the ones that surface the night before a report date.</p>
           <div class="tags"><span class="tag">DD forms</span><span class="tag">PCS</span><span class="tag">Same day</span></div>
         </div>
       </div>
@@ -488,7 +490,7 @@ footer .telbig{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:7
     <div class="big rv">$5<span>per notarial act<br>Oklahoma's legal cap</span></div>
     <div class="rv">
       <h3>The stamp costs what the state says it costs.</h3>
-      <p>Oklahoma caps a notarial act at $5 per signature (49 O.S. § 5). That is the fee, not a starting point. Travel and after-hours time are quoted before the appointment is confirmed, so the number on the phone is the number you pay.</p>
+      <p>Oklahoma caps a notarial act at $5 per signature (49 O.S. § 5). That is the fee, not a starting point. Travel and after-hours time are separate and quoted before the appointment is confirmed, so the number on the phone is the number you pay.</p>
       <p>Bring your own document or call first and ask which notarial act it needs. If it is the wrong one, the certificate is worthless. That is the part worth getting right.</p>
     </div>
   </div>
@@ -550,7 +552,7 @@ footer .telbig{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:7
 
       <aside class="summary rv" aria-label="Request summary">
         <p class="meta">Your request</p>
-        <h3 id="sumHead">Nothing selected yet</h3>
+        <h3 id="sumHead" aria-live="polite">Nothing selected yet</h3>
         <div class="sline"><span class="k">Signing</span><span class="v" id="sSvc">Acknowledgment or jurat</span></div>
         <div class="sline"><span class="k">When</span><span class="v" id="sWhen">Choose a time</span></div>
         <div class="sline"><span class="k">Where</span><span class="v" id="sWhere">Add an address</span></div>
@@ -630,7 +632,7 @@ footer .telbig{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:7
           </div>
         </div>
         <div class="quote rv">
-          <blockquote>“Life saver! Mr. Johnson was extremely professional and friendly… I was able to meet him way after hours, to get everything situated in a timely manner.”</blockquote>
+          <blockquote>“Life saver! Mr. Johnson was extremely professional and friendly… I was able to meet him at way after hours, to get everything situated in a timely manner.”</blockquote>
           <div class="who"><b>Joana Thomas</b><span class="g">Google · 4 years ago</span></div>
         </div>
         <div class="quote rv">
@@ -658,7 +660,7 @@ footer .telbig{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:7
       </div>
       <div class="cov-info rv">
         <p class="addr">9705 S 102nd E Ave<br>Tulsa, OK 74133</p>
-        <p class="sub">South Tulsa, near the Creek Turnpike · not a walk-in office</p>
+        <p class="sub">South Tulsa, near the Creek Turnpike · mobile service, by appointment</p>
         <div class="sline" style="border-color:var(--line)"><span class="k">Hours</span><span class="v">Open 24 hours, every day</span></div>
         <div class="sline" style="border-color:var(--line)"><span class="k">Phone</span><span class="v"><a href="tel:+19182619999" style="border-bottom:1px solid rgba(168,58,34,.4)">(918) 261-9999</a></span></div>
         <div class="sline" style="border-color:var(--line)"><span class="k">Radius</span><span class="v">Up to 120 miles</span></div>
@@ -678,7 +680,7 @@ footer .telbig{font-family:'Archivo',sans-serif;color:var(--paper);font-weight:7
       <p>If the document is in hand and the deadline is real, the call is the whole process. Tell the notary what it is, where you are, and when.</p>
     </div>
     <div class="rv">
-      <a class="bigtel" href="tel:+19182619999"><small>Call or text, 24 hours</small>(918) 261-9999</a>
+      <a class="bigtel" href="tel:+19182619999"><small>Call, 24 hours</small>(918) 261-9999</a>
     </div>
   </div>
 </section>
