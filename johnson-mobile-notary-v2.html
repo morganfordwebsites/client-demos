@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johnson Mobile Notary Service — Mobile Notary Public, Tulsa OK</title>
+<meta name="description" content="Richard Johnson has been a commissioned Oklahoma notary for 27 years. Johnson Mobile Notary Service comes to you anywhere in Tulsa and 120 miles around it, 24 hours a day. Call (918) 261-9999.">
+<meta name="theme-color" content="#14181a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314181a'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%238c2f2a' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23faf8f3' stroke-width='1'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='16' fill='%23faf8f3' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..600;1,400&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<style>
+/* ============ tokens ============ */
+:root{
+  --ink:#14181a;
+  --ink-soft:#1e2426;
+  --paper:#faf8f3;
+  --stone:#e8e3d9;
+  --seal:#8c2f2a;
+  --muted:#5a5f5e;
+  --line:rgba(20,24,26,.13);
+  --line-2:rgba(20,24,26,.26);
+  --paper-line:rgba(250,248,243,.16);
+  --paper-line-2:rgba(250,248,243,.34);
+  --r:2px;
+  --wrap:1180px;
+  --pad:clamp(20px,4.6vw,56px);
+  --fs-display:clamp(40px,7.6vw,92px);
+  --fs-h2:clamp(28px,4vw,50px);
+  --fs-h3:21px;
+  --fs-body:17px;
+  --fs-sm:14.5px;
+  --fs-eyebrow:11.5px;
+  --sec:clamp(56px,8vw,112px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --sans:'Instrument Sans',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:'Space Grotesk','Instrument Sans',ui-sans-serif,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:var(--fs-body);line-height:1.62;
+  font-weight:400;letter-spacing:.002em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg,iframe{max-width:100%}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;margin:0;letter-spacing:-.022em;line-height:1.06}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:var(--seal);color:var(--paper)}
+:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 18px;z-index:200}
+.skip:focus{left:12px;top:12px}
+
+/* ============ shared bits ============ */
+.eyebrow{
+  font-family:var(--sans);font-size:var(--fs-eyebrow);font-weight:500;
+  text-transform:uppercase;letter-spacing:.19em;color:var(--muted);
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--seal);flex:none}
+.sec{padding-block:var(--sec)}
+.h2{font-size:var(--fs-h2);letter-spacing:-.03em;margin-top:18px;max-width:19ch}
+.lede{max-width:52ch;color:var(--muted);margin-top:20px;font-size:17.5px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+@media (max-width:700px){
+  .sec-head{grid-template-columns:minmax(0,1fr);gap:14px}
+  .sec-meta{text-align:left;padding-bottom:0}
+}
+.sec-meta{
+  font-size:var(--fs-eyebrow);text-transform:uppercase;letter-spacing:.16em;
+  color:var(--muted);text-align:right;padding-bottom:6px;
+}
+.btn{
+  --bg:var(--ink);--fg:var(--paper);
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--bg);color:var(--fg);
+  font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.01em;
+  padding:15px 24px;border-radius:var(--r);border:1px solid var(--bg);
+  cursor:pointer;transition:transform .18s var(--ease),background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease);
+  text-align:center;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn--ghost{--bg:transparent;--fg:var(--ink);border-color:var(--line-2)}
+.btn--ghost:hover{--bg:var(--ink);--fg:var(--paper);border-color:var(--ink)}
+.btn--seal{--bg:var(--seal);--fg:var(--paper);border-color:var(--seal)}
+.btn--seal:hover{--bg:#75241f}
+.tel-link{font-family:var(--display);font-weight:500;letter-spacing:-.01em}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ============ preview banner ============ */
+.preview{
+  background:var(--ink);color:var(--paper);
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;
+}
+.preview .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:9px;align-items:center}
+.preview b{font-weight:600;display:inline-flex;align-items:center;gap:9px}
+.preview b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--seal);box-shadow:0 0 0 3px rgba(140,47,42,.28);flex:none}
+.preview span{color:rgba(250,248,243,.62)}
+@media (max-width:760px){.preview span{display:none}}
+
+/* ============ header ============ */
+.site-head{
+  position:sticky;top:0;z-index:80;background:rgba(250,248,243,.96);
+  border-bottom:1px solid var(--line);
+}
+.site-head .wrap{display:flex;align-items:center;gap:24px;height:74px}
+.brand{display:flex;align-items:center;gap:12px;flex:none;min-width:0}
+.brand .mark{width:34px;height:34px;flex:none;color:var(--seal)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand-txt b{font-family:var(--display);font-size:15.5px;font-weight:600;letter-spacing:.01em;text-transform:uppercase}
+.brand-txt i{font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.nav{display:flex;gap:26px;margin-left:auto;align-items:center}
+.nav a{font-size:13.5px;letter-spacing:.02em;color:var(--ink);padding:6px 0;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--seal);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.head-cta{display:flex;align-items:center;gap:14px;flex:none}
+.head-cta .btn{padding:11px 18px;font-size:14px}
+.head-status{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--seal);flex:none;animation:pulse 3.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.nav-toggle{display:none}
+@media (max-width:1080px){
+  .head-status{display:none}
+  .nav{gap:18px}
+}
+@media (max-width:920px){
+  .nav,.head-cta .btn{display:none}
+  .nav-toggle{
+    display:inline-flex;margin-left:auto;background:none;border:1px solid var(--line-2);
+    border-radius:var(--r);padding:9px 12px;font-family:var(--sans);font-size:12px;
+    letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--ink);align-items:center;gap:8px;
+  }
+  .nav-toggle i{display:block;width:16px;height:1px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;font-style:normal}
+  .site-head .wrap{height:66px;gap:12px}
+  .mobile-nav{display:none;border-top:1px solid var(--line);background:var(--paper)}
+  .mobile-nav.open{display:block}
+  .mobile-nav ul{padding:8px var(--pad) 22px}
+  .mobile-nav a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .mobile-nav a span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;align-self:center}
+}
+@media (min-width:921px){.mobile-nav{display:none!important}}
+
+/* ============ hero ============ */
+.hero{position:relative;overflow:hidden;padding-top:clamp(48px,7vw,86px);padding-bottom:clamp(44px,6vw,76px)}
+.hero .deco{position:absolute;left:-14%;bottom:-42%;width:min(880px,90vw);height:auto;color:var(--ink);opacity:.05;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:clamp(34px,5vw,68px);align-items:end}
+.hero-kicker{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:var(--fs-eyebrow);text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.hero-kicker .sep{width:4px;height:4px;border-radius:50%;background:var(--line-2)}
+.hero-h1{font-size:var(--fs-display);line-height:.94;letter-spacing:-.038em;margin-top:26px;font-weight:500}
+.hero-h1 em{
+  font-style:normal;color:var(--seal);
+  text-decoration:underline;
+  text-decoration-color:rgba(140,47,42,.32);
+  text-decoration-thickness:.042em;
+  text-underline-offset:.11em;
+  text-decoration-skip-ink:none;
+}
+.hero-body{max-width:46ch;margin-top:28px;color:#3b4241;font-size:17.5px;line-height:1.66}
+.hero-body strong{font-weight:600;color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
+.hero-note{font-size:13px;color:var(--muted);margin-top:18px;display:flex;align-items:center;gap:8px}
+.hero-note svg{flex:none;color:var(--seal)}
+
+/* hcard */
+.hcard{
+  position:relative;background:var(--ink);color:var(--paper);
+  border-radius:var(--r);padding:clamp(24px,3vw,32px);
+  box-shadow:0 30px 70px -38px rgba(20,24,26,.72);
+}
+.hcard::after{content:"";position:absolute;inset:6px;border:1px solid var(--paper-line);border-radius:1px;pointer-events:none}
+.hcard-top{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
+.hcard-top .mark{width:62px;height:62px;flex:none;color:rgba(250,248,243,.9)}
+.hc-name{font-family:var(--display);font-size:19px;font-weight:600;line-height:1.14;letter-spacing:-.01em}
+.hc-tag{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,248,243,.6);margin-top:7px}
+.hc-tel{
+  display:block;font-family:var(--display);font-size:clamp(26px,3.1vw,34px);font-weight:500;
+  letter-spacing:-.02em;margin-top:26px;padding-bottom:22px;border-bottom:1px solid var(--paper-line);
+  position:relative;z-index:1;transition:color .18s var(--ease);
+}
+.hc-tel:hover{color:#e6b3a8}
+.hc-rows{position:relative;z-index:1;margin-top:20px;display:grid;gap:13px}
+.hc-rows > div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:baseline}
+.hc-rows dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,248,243,.48)}
+.hc-rows dd{margin:0;font-size:14.5px;color:rgba(250,248,243,.94);line-height:1.45}
+.star{color:#d9a24a;font-size:13px}
+.hc-foot{
+  position:relative;z-index:1;margin-top:22px;padding-top:16px;border-top:1px solid var(--paper-line);
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,248,243,.55);
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
+  .hero .deco{opacity:.04;bottom:-30%}
+  .hcard{order:2}
+}
+
+/* ============ trust strip ============ */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#f4f1ea}
+.trust ul{display:flex;flex-wrap:wrap;gap:10px 0;padding-block:18px;justify-content:space-between}
+.trust li{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;color:#454b4a;padding-right:22px}
+.trust li::before{content:"";width:5px;height:5px;background:var(--seal);flex:none;transform:rotate(45deg)}
+@media (max-width:900px){
+  .trust ul{justify-content:flex-start;gap:12px 0}
+  .trust li{width:50%;font-size:11px;padding-right:12px}
+}
+
+/* ============ services rows ============ */
+.rows{margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+.row{
+  display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,44px);
+  padding-block:clamp(24px,3vw,34px);border-bottom:1px solid var(--line);align-items:start;
+}
+.row-num{font-family:var(--display);font-size:13px;font-weight:500;letter-spacing:.1em;color:var(--seal);padding-top:5px}
+.row h3{font-size:var(--fs-h3);letter-spacing:-.018em;line-height:1.24;max-width:22ch}
+.row p{color:var(--muted);font-size:15.5px;line-height:1.66;max-width:48ch}
+.row p b{color:var(--ink);font-weight:600}
+@media (max-width:820px){
+  .row{grid-template-columns:44px minmax(0,1fr);gap:8px 16px}
+  .row p{grid-column:2;font-size:15px}
+}
+.disclaimer{
+  margin-top:26px;display:flex;gap:14px;align-items:flex-start;
+  border-left:2px solid var(--seal);padding:4px 0 4px 18px;
+  font-size:14px;color:var(--muted);max-width:74ch;
+}
+.disclaimer b{color:var(--ink);font-weight:600}
+
+/* ============ dark band: signing types ============ */
+.band{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.band .deco{position:absolute;right:-8%;top:-30%;width:min(620px,70vw);color:var(--paper);opacity:.055;pointer-events:none}
+.band .eyebrow{color:rgba(250,248,243,.55)}
+.band .eyebrow::before{background:rgba(250,248,243,.5)}
+.band .h2{color:var(--paper)}
+.band .lede{color:rgba(250,248,243,.66)}
+.sign-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:clamp(34px,5vw,54px)}
+.sign-grid li{
+  display:flex;gap:12px;align-items:baseline;padding-block:13px;border-bottom:1px solid var(--paper-line);
+  font-size:15px;color:rgba(250,248,243,.9);line-height:1.4;
+}
+.sign-grid li::before{content:"";width:5px;height:5px;background:var(--seal);flex:none;transform:rotate(45deg) translateY(-2px)}
+.sign-foot{
+  position:relative;margin-top:34px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;
+  font-size:13px;color:rgba(250,248,243,.6);
+}
+.sign-foot .btn{--bg:var(--paper);--fg:var(--ink);border-color:var(--paper)}
+.sign-foot .btn:hover{--bg:transparent;--fg:var(--paper);border-color:var(--paper-line-2)}
+@media (max-width:900px){.sign-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sign-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ coverage ============ */
+.cov-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,64px);align-items:start;margin-top:clamp(34px,5vw,52px)}
+.checker{border:1px solid var(--line-2);border-radius:var(--r);padding:clamp(22px,3vw,30px);background:#fffdf9}
+.checker label{display:block;font-size:var(--fs-eyebrow);text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-bottom:14px}
+.checker-row{display:flex;gap:10px}
+.checker input{
+  flex:1;min-width:0;font-family:var(--sans);font-size:16px;color:var(--ink);
+  padding:13px 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--paper);
+}
+.checker input::placeholder{color:#9aa09f}
+.checker input:focus{outline:none;border-color:var(--seal);box-shadow:0 0 0 3px rgba(140,47,42,.12)}
+.checker button{flex:none}
+.check-out{margin-top:16px;font-size:14.5px;line-height:1.55;min-height:22px;color:var(--muted)}
+.check-out.ok{color:#2c5f45}
+.check-out.warn{color:var(--seal)}
+.check-out b{color:var(--ink)}
+.cities{margin-top:24px;display:flex;flex-wrap:wrap;gap:7px 8px}
+.cities span{font-size:12.5px;letter-spacing:.03em;color:#434a49;border:1px solid var(--line);border-radius:var(--r);padding:5px 9px;background:rgba(255,255,255,.5)}
+.map-wrap{border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;background:var(--stone)}
+.map-wrap iframe{display:block;width:100%;height:clamp(260px,32vw,340px);border:0;filter:grayscale(.34) contrast(1.03)}
+.map-foot{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;padding:14px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);background:#fffdf9}
+.map-foot a{border-bottom:1px solid var(--line-2);padding-bottom:1px}
+.map-foot a:hover{color:var(--seal);border-color:var(--seal)}
+.base-note{display:flex;gap:12px;margin-top:22px;font-size:14px;color:var(--muted);line-height:1.6}
+.base-note svg{flex:none;color:var(--seal);margin-top:3px}
+@media (max-width:880px){.cov-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ how it works ============ */
+.steps{margin-top:clamp(34px,5vw,52px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:s}
+.step{position:relative;padding-top:30px;border-top:1px solid var(--line-2)}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  position:absolute;top:-14px;left:0;background:var(--paper);padding-right:12px;
+  font-family:var(--display);font-size:12px;letter-spacing:.16em;color:var(--seal);
+}
+.step h3{font-size:19px;letter-spacing:-.015em;line-height:1.28}
+.step p{margin-top:12px;color:var(--muted);font-size:15px;line-height:1.65}
+@media (max-width:820px){.steps{grid-template-columns:minmax(0,1fr);gap:34px}}
+
+/* ============ credentials ============ */
+.cred-wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(30px,5vw,68px);align-items:start}
+.cred-list{border-top:1px solid var(--line)}
+.cred{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding-block:22px;border-bottom:1px solid var(--line)}
+.cred b{font-family:var(--display);font-size:12px;letter-spacing:.1em;color:var(--seal);font-weight:500;padding-top:5px}
+.cred h3{font-size:17px;letter-spacing:-.012em;font-family:var(--sans);font-weight:600;line-height:1.35}
+.cred p{margin-top:6px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.seal-block{border:1px solid var(--line-2);border-radius:var(--r);padding:clamp(24px,3.4vw,38px);background:#fffdf9;text-align:center}
+.seal-block .mark{width:132px;height:132px;color:var(--seal);margin:0 auto}
+.seal-block h3{margin-top:22px;font-size:18px;letter-spacing:-.01em}
+.seal-block p{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.6}
+.seal-block .sig{font-family:var(--display);font-size:15px;letter-spacing:.02em;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink)}
+@media (max-width:880px){.cred-wrap{grid-template-columns:minmax(0,1fr)}.seal-block{order:-1}}
+
+/* ============ reviews ============ */
+.rev-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,64px);margin-top:clamp(32px,4.6vw,50px);align-items:start}
+.rev-score{display:flex;align-items:flex-end;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.rev-score b{font-family:var(--display);font-size:clamp(52px,7vw,78px);line-height:.86;font-weight:500;letter-spacing:-.04em}
+.rev-score .meta{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);padding-bottom:6px;line-height:1.5}
+.rev-score .stars{color:#c08a2c;letter-spacing:.16em;font-size:13px;display:block;margin-bottom:6px}
+.quote-feature{margin-top:26px}
+.quote-feature blockquote{margin:0;font-family:var(--display);font-size:clamp(21px,2.5vw,28px);line-height:1.32;letter-spacing:-.02em;font-weight:400;text-wrap:pretty}
+.quote-feature blockquote::before{content:"\201C";color:var(--seal);margin-right:2px}
+.quote-feature blockquote::after{content:"\201D";color:var(--seal)}
+.byline{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:600;font-size:14px;letter-spacing:.01em}
+.byline .sep{width:4px;height:4px;border-radius:50%;background:var(--line-2)}
+.rev-side{border-top:1px solid var(--line)}
+.rev-side article{padding-block:24px;border-bottom:1px solid var(--line)}
+.rev-side blockquote{margin:0;font-size:15px;line-height:1.62;color:#3b4241}
+.rev-side .byline{margin-top:12px}
+.rev-all{margin-top:22px;display:inline-flex;align-items:center;gap:9px;font-size:13.5px;border-bottom:1px solid var(--line-2);padding-bottom:2px}
+.rev-all:hover{color:var(--seal);border-color:var(--seal)}
+@media (max-width:880px){.rev-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ fees + faq ============ */
+.fee-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,64px);align-items:start}
+.fee-card{border:1px solid var(--line-2);border-radius:var(--r);padding:clamp(22px,3vw,32px);background:#fffdf9}
+.fee-line{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding-block:14px;border-bottom:1px solid var(--line)}
+.fee-line:first-of-type{padding-top:0}
+.fee-line:last-of-type{border-bottom:0;padding-bottom:0}
+.fee-line span{font-size:14.5px;color:#3b4241}
+.fee-line b{font-family:var(--display);font-size:19px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.fee-note{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;
+  padding-block:18px;font-size:16.5px;font-weight:500;letter-spacing:-.008em;list-style:none;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:11px;height:11px;flex:none;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:transform .2s var(--ease)}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.faq p{padding-bottom:20px;font-size:15px;color:var(--muted);line-height:1.66;max-width:64ch;margin-top:-4px}
+.faq summary:hover{color:var(--seal)}
+@media (max-width:880px){.fee-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ request form ============ */
+.req{background:#f4f1ea;border-top:1px solid var(--line)}
+.req-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,68px);align-items:start}
+.req-copy p{color:var(--muted);margin-top:20px;font-size:15.5px;line-height:1.66;max-width:44ch}
+.req-call{margin-top:28px;padding-top:24px;border-top:1px solid var(--line-2)}
+.req-call span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block}
+.req-call a{font-family:var(--display);font-size:clamp(24px,3vw,30px);font-weight:500;letter-spacing:-.02em;display:inline-block;margin-top:8px}
+.req-call a:hover{color:var(--seal)}
+.panel{background:#fffdf9;border:1px solid var(--line-2);border-radius:var(--r);padding:clamp(22px,3.2vw,34px)}
+.field-label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chip{
+  flex:none;font-family:var(--sans);font-size:13.5px;line-height:1.2;text-align:left;
+  border:1px solid var(--line-2);background:var(--paper);border-radius:var(--r);
+  padding:9px 13px;cursor:pointer;color:var(--ink);transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease);
+}
+.chip small{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip[aria-pressed="true"] small{color:rgba(250,248,243,.6)}
+.chips--time .chip{min-width:82px;text-align:center}
+.chips--time .chip small{display:none}
+.fieldset{margin-top:22px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields .full{grid-column:1/-1}
+.fields input,.fields select{
+  width:100%;font-family:var(--sans);font-size:15.5px;color:var(--ink);
+  padding:13px 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--paper);
+  appearance:none;-webkit-appearance:none;
+}
+.fields select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235a5f5e' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.fields input:focus,.fields select:focus{outline:none;border-color:var(--seal);box-shadow:0 0 0 3px rgba(140,47,42,.12)}
+.fields input::placeholder{color:#9aa09f}
+.req-submit{margin-top:20px;width:100%}
+.err{font-size:12.5px;color:var(--seal);margin-top:10px;min-height:17px}
+.result{margin-top:20px;border:1px solid var(--line-2);border-left:2px solid var(--seal);border-radius:var(--r);padding:16px 18px;font-size:14px;line-height:1.6;background:var(--paper);display:none}
+.result.show{display:block}
+.result b{font-family:var(--display);font-size:15px;letter-spacing:-.01em;display:block;margin-bottom:6px}
+.result a{border-bottom:1px solid var(--line-2)}
+.result a:hover{color:var(--seal)}
+.preview-note{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.6;display:flex;gap:8px}
+.preview-note svg{flex:none;margin-top:2px;color:var(--seal)}
+@media (max-width:880px){.req-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ footer ============ */
+.site-foot{background:var(--ink);color:var(--paper);padding-top:clamp(48px,6vw,80px)}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,.85fr));gap:clamp(28px,4vw,56px)}
+.foot-brand .mark{width:44px;height:44px;color:rgba(250,248,243,.9)}
+.foot-brand h3{font-size:20px;margin-top:16px;letter-spacing:-.01em;font-weight:600;font-family:var(--display)}
+.foot-brand p{margin-top:14px;font-size:14.5px;line-height:1.7;color:rgba(250,248,243,.62);max-width:34ch}
+.foot-brand .tel{display:inline-block;margin-top:18px;font-family:var(--display);font-size:21px;font-weight:500;letter-spacing:-.015em}
+.foot-brand .tel:hover{color:#e6b3a8}
+.foot-col h4{font-family:var(--sans);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:rgba(250,248,243,.45);font-weight:500}
+.foot-col ul{margin-top:16px;display:grid;gap:10px}
+.foot-col a,.foot-col li{font-size:14px;color:rgba(250,248,243,.78);line-height:1.5}
+.foot-col a:hover{color:var(--paper);border-bottom:1px solid var(--paper-line-2)}
+.foot-bottom{
+  margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--paper-line);padding-block:22px;
+  display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,248,243,.6);
+}
+.foot-bottom b{color:rgba(250,248,243,.7);font-weight:500}
+@media (max-width:820px){.foot-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-brand{grid-column:1/-1}}
+
+/* ============ mobile sticky cta ============ */
+.sticky-cta{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;
+  background:var(--ink);border-top:1px solid rgba(250,248,243,.14);
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  gap:10px;
+}
+.sticky-cta .btn{flex:1;padding:13px 12px;font-size:14px}
+.sticky-cta .btn--ghost{--fg:var(--paper);border-color:rgba(250,248,243,.3)}
+@media (max-width:920px){
+  .sticky-cta{display:flex}
+  body{padding-bottom:66px}
+}
+
+/* ============ motion ============ */
+.js .reveal{opacity:0;transform:translateY(16px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .62s var(--ease),transform .62s var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1!important;transform:none!important}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="preview">
+  <div class="wrap">
+    <b>Website concept preview</b>
+    <span>Prepared for Johnson Mobile Notary Service · not yet live</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Johnson Mobile Notary Service, home">
+      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="60" cy="60" r="50.5" fill="none" stroke="currentColor" stroke-width=".6"/>
+        <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1.4 3"/>
+        <path id="at1" d="M22,60 A38,38 0 0 1 98,60" fill="none"/>
+        <path id="ab1" d="M27,60 A33,33 0 0 0 93,60" fill="none"/>
+        <text font-family="'Space Grotesk',sans-serif" font-size="8.2" letter-spacing="1.4" fill="currentColor"><textPath href="#at1" startOffset="50%" text-anchor="middle">JOHNSON MOBILE NOTARY</textPath></text>
+        <text font-family="'Space Grotesk',sans-serif" font-size="7" letter-spacing="1.2" fill="currentColor"><textPath href="#ab1" startOffset="50%" text-anchor="middle">TULSA · OKLAHOMA · EST 2000</textPath></text>
+        <text x="60" y="66" font-family="'Space Grotesk',sans-serif" font-size="17" font-weight="500" letter-spacing="1" fill="currentColor" text-anchor="middle">RJ</text>
+      </svg>
+      <span class="brand-txt"><b>Johnson</b><i>Mobile Notary Service</i></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#signings">Signing types</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="head-cta">
+      <span class="head-status"><span class="dot-live"></span>Open 24 hours</span>
+      <a class="btn btn--seal" href="tel:+19182619999">(918) 261-9999</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav">Menu <i></i></button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#services">Services <span>01</span></a></li>
+      <li><a href="#signings">Signing types <span>02</span></a></li>
+      <li><a href="#coverage">Coverage <span>03</span></a></li>
+      <li><a href="#credentials">Credentials <span>04</span></a></li>
+      <li><a href="#reviews">Reviews <span>05</span></a></li>
+      <li><a href="#fees">Fees &amp; questions <span>06</span></a></li>
+      <li><a href="#request">Request a signing <span>07</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<a id="top"></a>
+
+<!-- ============ hero ============ -->
+<section class="hero">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M0,120 A480,480 0 0 1 480,600"/><path d="M0,180 A420,420 0 0 1 420,600"/>
+      <path d="M0,240 A360,360 0 0 1 360,600"/><path d="M0,300 A300,300 0 0 1 300,600"/>
+      <path d="M0,360 A240,240 0 0 1 240,600"/><path d="M0,420 A180,180 0 0 1 180,600"/>
+      <path d="M0,480 A120,120 0 0 1 120,600"/><path d="M0,540 A60,60 0 0 1 60,600"/>
+    </g>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker">
+        <span>Tulsa, Oklahoma</span><span class="sep"></span>
+        <span>Commissioned notary public</span><span class="sep"></span>
+        <span>Available 24 hours</span>
+      </div>
+      <h1 class="hero-h1">A notary who<br><em>answers the phone.</em></h1>
+      <p class="hero-body">Richard Johnson has been a commissioned Oklahoma notary for <strong>27 years</strong> and has run Johnson Mobile Notary Service out of south Tulsa since 2000. He brings the seal, the printer and the scanner to your table, at whatever hour the paperwork lands.</p>
+      <div class="hero-cta">
+        <a class="btn btn--seal" href="tel:+19182619999">Call (918) 261-9999</a>
+        <a class="btn btn--ghost" href="#coverage">Check your zip code</a>
+      </div>
+      <p class="hero-note">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M4.6 8.2l2.2 2.2 4.5-4.6" stroke="currentColor" stroke-width="1.4"/></svg>
+        Seven days a week, including evenings. No call center, no appointment line.
+      </p>
+    </div>
+
+    <aside class="hcard" aria-label="Contact details">
+      <div class="hcard-top">
+        <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="60" cy="60" r="50.5" fill="none" stroke="currentColor" stroke-width=".6"/>
+          <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1.4 3"/>
+          <path id="at2" d="M22,60 A38,38 0 0 1 98,60" fill="none"/>
+          <path id="ab2" d="M27,60 A33,33 0 0 0 93,60" fill="none"/>
+          <text font-family="'Space Grotesk',sans-serif" font-size="8.2" letter-spacing="1.4" fill="currentColor"><textPath href="#at2" startOffset="50%" text-anchor="middle">JOHNSON MOBILE NOTARY</textPath></text>
+          <text font-family="'Space Grotesk',sans-serif" font-size="7" letter-spacing="1.2" fill="currentColor"><textPath href="#ab2" startOffset="50%" text-anchor="middle">TULSA · OKLAHOMA · EST 2000</textPath></text>
+          <text x="60" y="66" font-family="'Space Grotesk',sans-serif" font-size="17" font-weight="500" letter-spacing="1" fill="currentColor" text-anchor="middle">RJ</text>
+        </svg>
+        <div>
+          <p class="hc-name">Johnson Mobile<br>Notary Service</p>
+          <p class="hc-tag">Richard Johnson · Notary Public</p>
+        </div>
+      </div>
+      <a class="hc-tel tel-link" href="tel:+19182619999">(918) 261-9999</a>
+      <dl class="hc-rows">
+        <div><dt>Hours</dt><dd>Open 24 hours, seven days</dd></div>
+        <div><dt>Base</dt><dd>9705 S 102nd E Ave, Tulsa</dd></div>
+        <div><dt>Reach</dt><dd>Up to 120 miles from Tulsa</dd></div>
+        <div><dt>Rating</dt><dd>5.0 <span class="star">★</span> · 6 Google reviews</dd></div>
+      </dl>
+      <p class="hc-foot">NNA Certified Signing Agent · $50,000 E&amp;O</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ trust strip ============ -->
+<div class="trust">
+  <div class="wrap">
+    <ul>
+      <li>27 years commissioned</li>
+      <li>NNA certified since 2003</li>
+      <li>$50,000 E&amp;O insurance</li>
+      <li>Background screened</li>
+      <li>Prints and scans on site</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ services ============ -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">What he notarizes</p>
+        <h2 class="h2">The documents that stall everything else.</h2>
+      </div>
+      <p class="sec-meta">Tulsa since 2000</p>
+    </div>
+    <p class="lede reveal">Titles, deeds, powers of attorney, loan packages. The work is unglamorous and it has to be exact, so the certificate gets completed the same way every single time.</p>
+
+    <div class="rows">
+      <article class="row reveal">
+        <span class="row-num">01</span>
+        <h3>Acknowledgements and jurats</h3>
+        <p>Deeds, titles, affidavits, guardianship and custody papers, school and medical forms. He checks the photo ID, watches you sign, and completes the certificate in front of you.</p>
+      </article>
+      <article class="row reveal">
+        <span class="row-num">02</span>
+        <h3>Real estate and loan signings</h3>
+        <p>Refinances, purchases, HELOCs, reverse mortgages and loan modifications for title companies and escrow officers. <b>The dual-tray printer and scanner ride along</b>, so a missing page does not cancel the appointment.</p>
+      </article>
+      <article class="row reveal">
+        <span class="row-num">03</span>
+        <h3>Powers of attorney and estate paperwork</h3>
+        <p>Durable and medical powers of attorney, living wills, advance directives, beneficiary and transfer-on-death forms. Family is welcome in the room, and often should be.</p>
+      </article>
+      <article class="row reveal">
+        <span class="row-num">04</span>
+        <h3>Hospitals, care facilities and homes</h3>
+        <p>Bedside signings after surgery, at discharge, or in hospice care, including evenings and weekends when the rest of the paperwork is already moving and cannot wait for business hours.</p>
+      </article>
+      <article class="row reveal">
+        <span class="row-num">05</span>
+        <h3>Remote online notarization</h3>
+        <p>Oklahoma authorizes RON, so when travel is not practical some documents can be sealed over a recorded video session instead of a kitchen table.</p>
+      </article>
+    </div>
+
+    <p class="disclaimer reveal"><span><b>A notary is not your lawyer.</b> He cannot explain, choose or draft your document, and cannot tell you whether it is legally sufficient. He confirms identity, watches the signature, and completes the notarial certificate.</span></p>
+  </div>
+</section>
+
+<!-- ============ signing types (dark band) ============ -->
+<section class="sec band" id="signings">
+  <svg class="deco" viewBox="0 0 600 600" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="300" cy="300" r="60"/><circle cx="300" cy="300" r="120"/>
+      <circle cx="300" cy="300" r="180"/><circle cx="300" cy="300" r="240"/>
+      <circle cx="300" cy="300" r="300"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Signing types accepted</p>
+        <h2 class="h2">If it is on this list, he has signed it before.</h2>
+      </div>
+      <p class="sec-meta" style="color:rgba(250,248,243,.6)">Title · Escrow · Lender</p>
+    </div>
+    <p class="lede reveal">Standard coverage for loan and real estate work. If your package is unusual, call and describe it before the appointment is set.</p>
+
+    <ul class="sign-grid reveal">
+      <li>Refinance</li>
+      <li>Purchase, buyer only</li>
+      <li>Purchase, seller only</li>
+      <li>Purchase, buyer and seller</li>
+      <li>Cash sale</li>
+      <li>HELOC</li>
+      <li>Reverse mortgage</li>
+      <li>Loan modification</li>
+      <li>Attorney packet</li>
+      <li>Power of attorney</li>
+      <li>Deed only</li>
+      <li>Single document or jurat</li>
+      <li>Apostille</li>
+      <li>General notary work</li>
+      <li>Remote online notarization</li>
+    </ul>
+
+    <div class="sign-foot reveal">
+      <span>Travels up to 120 miles from Tulsa · prints on site · dual-tray scanner</span>
+      <a class="btn" href="tel:+19182619999">Order a signing · (918) 261-9999</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ coverage ============ -->
+<section class="sec" id="coverage">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Coverage</p>
+        <h2 class="h2">Based in south Tulsa, working the whole metro.</h2>
+      </div>
+      <p class="sec-meta">120 mile radius</p>
+    </div>
+    <p class="lede reveal">The base is 9705 S 102nd E Ave, a few minutes from Woodland Hills Mall and the Creek Turnpike. From there he runs up to 120 miles, which reaches Stillwater, Bartlesville and Muskogee.</p>
+
+    <div class="cov-grid">
+      <div class="reveal">
+        <form class="checker" id="zipForm" novalidate>
+          <label for="zipInput">Check your zip code or city</label>
+          <div class="checker-row">
+            <input id="zipInput" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="74133" aria-describedby="zipOut">
+            <button class="btn" type="submit">Check</button>
+          </div>
+          <p class="check-out" id="zipOut" role="status" aria-live="polite">Type the zip where the signing is happening.</p>
+        </form>
+        <div class="cities">
+          <span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span>
+          <span>Sand Springs</span><span>Sapulpa</span><span>Glenpool</span><span>Coweta</span><span>Claremore</span>
+          <span>Collinsville</span><span>Catoosa</span><span>Skiatook</span><span>Wagoner</span><span>Pryor</span>
+          <span>Muskogee</span><span>Bartlesville</span><span>Stillwater</span>
+        </div>
+        <p class="base-note">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 15s5.2-4.6 5.2-8.4A5.2 5.2 0 0 0 2.8 6.6C2.8 10.4 8 15 8 15z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6.5" r="1.9" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span>There is no storefront to drive to, which is the point. The signing happens at your address, and the trip is quoted before he leaves.</span>
+        </p>
+      </div>
+
+      <div class="reveal">
+        <div class="map-wrap">
+          <iframe title="Map showing Johnson Mobile Notary Service at 9705 S 102nd E Ave, Tulsa, Oklahoma" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-95.8980%2C36.0050%2C-95.8280%2C36.0410&amp;layer=mapnik&amp;marker=36.02335%2C-95.86298"></iframe>
+          <div class="map-foot">
+            <span>9705 S 102nd E Ave, Tulsa, OK 74133</span>
+            <span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=9705+S+102nd+E+Ave,+Tulsa,+OK+74133" target="_blank" rel="noopener">Directions</a> &nbsp;·&nbsp; <a href="https://www.google.com/maps/place/?q=place_id:ChIJT9OrajaPtocRBMXRdAiGSng" target="_blank" rel="noopener">Google listing</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ how it works ============ -->
+<section class="sec" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">How a signing runs</p>
+        <h2 class="h2">One call, one trip, one signature.</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <h3>Call or text (918) 261-9999</h3>
+        <p>Say what the document is, what city it is in, and how soon it has to be signed. The line is answered 24 hours a day, and it is answered by Richard.</p>
+      </article>
+      <article class="step reveal">
+        <h3>He quotes the trip first</h3>
+        <p>Oklahoma sets the notarial fee at $5 per act. The travel charge depends on distance and is agreed before the truck moves, not after.</p>
+      </article>
+      <article class="step reveal">
+        <h3>He meets you ready to seal</h3>
+        <p>Bring photo ID and the whole document, unsigned. If your document names witnesses, bring them. He prints what is missing, seals it, and leaves you a completed copy.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ credentials ============ -->
+<section class="sec" id="credentials" style="padding-top:0">
+  <div class="wrap cred-wrap">
+    <div>
+      <p class="eyebrow reveal">Credentials</p>
+      <h2 class="h2 reveal" style="margin-bottom:34px">Twenty-seven years, and the paperwork to prove it.</h2>
+      <div class="cred-list">
+        <div class="cred reveal">
+          <b>01</b>
+          <div>
+            <h3>Commissioned in Oklahoma</h3>
+            <p>Notary public for the State of Oklahoma, in good standing, after 27 years in the trade.</p>
+          </div>
+        </div>
+        <div class="cred reveal">
+          <b>02</b>
+          <div>
+            <h3>NNA Certified Signing Agent</h3>
+            <p>Certified through the National Notary Association since 2003 and background screened for lender and title work.</p>
+          </div>
+        </div>
+        <div class="cred reveal">
+          <b>03</b>
+          <div>
+            <h3>$50,000 errors and omissions</h3>
+            <p>E&amp;O coverage carried for loan signings and real estate packages, which is the first thing an escrow officer asks.</p>
+          </div>
+        </div>
+        <div class="cred reveal">
+          <b>04</b>
+          <div>
+            <h3>Equipment that travels</h3>
+            <p>Dual-tray laser printer and high-speed scanner in the vehicle. Documents are printed, signed and scanned in one visit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seal-block reveal">
+      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="60" cy="60" r="50.5" fill="none" stroke="currentColor" stroke-width=".6"/>
+        <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1.4 3"/>
+        <path id="at3" d="M22,60 A38,38 0 0 1 98,60" fill="none"/>
+        <path id="ab3" d="M27,60 A33,33 0 0 0 93,60" fill="none"/>
+        <text font-family="'Space Grotesk',sans-serif" font-size="8.2" letter-spacing="1.4" fill="currentColor"><textPath href="#at3" startOffset="50%" text-anchor="middle">JOHNSON MOBILE NOTARY</textPath></text>
+        <text font-family="'Space Grotesk',sans-serif" font-size="7" letter-spacing="1.2" fill="currentColor"><textPath href="#ab3" startOffset="50%" text-anchor="middle">TULSA · OKLAHOMA · EST 2000</textPath></text>
+        <text x="60" y="66" font-family="'Space Grotesk',sans-serif" font-size="17" font-weight="500" letter-spacing="1" fill="currentColor" text-anchor="middle">RJ</text>
+      </svg>
+      <h3>Notary Public · State of Oklahoma</h3>
+      <p>Johnson Mobile Notary Service<br>Tulsa County, Oklahoma</p>
+      <p class="sig">Richard Johnson, owner</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ reviews ============ -->
+<section class="sec" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Reviews</p>
+        <h2 class="h2">Six reviews, five stars, no misses.</h2>
+      </div>
+      <p class="sec-meta">Google Business Profile</p>
+    </div>
+
+    <div class="rev-grid">
+      <div class="reveal">
+        <div class="rev-score">
+          <b>5.0</b>
+          <span class="meta"><span class="stars">★★★★★</span>6 Google reviews</span>
+        </div>
+        <div class="quote-feature">
+          <blockquote>He actually picked up the phone! We met and got something notarized in 20 minutes.</blockquote>
+          <p class="byline"><b>Jose Jimenez</b><span class="sep"></span>Google review, 3 months ago</p>
+        </div>
+      </div>
+
+      <div class="rev-side reveal">
+        <article>
+          <blockquote>&ldquo;Life saver! Mr. Johnson was extremely professional and friendly. I&rsquo;m currently pcsing to Fort Sill and needed a few DD forms notarized immediately. I was able to meet him at way after hours, to get everything situated in a timely manner&hellip;&rdquo;</blockquote>
+          <p class="byline"><b>Joana Thomas</b><span class="sep"></span>Google review, 4 years ago</p>
+        </article>
+        <article>
+          <blockquote>&ldquo;If you&rsquo;re looking for a mobile notary to get the job done I&rsquo;d recommend calling Johnson Mobile Notary Service. Richard was great to work with, easy to get a hold of and accommodating to my needs for a mobile notary in Tulsa, OK&hellip;&rdquo;</blockquote>
+          <p class="byline"><b>Barry W.</b><span class="sep"></span>Google review, 7 years ago</p>
+        </article>
+        <a class="rev-all" href="https://www.google.com/maps/place/?q=place_id:ChIJT9OrajaPtocRBMXRdAiGSng" target="_blank" rel="noopener">Read the reviews on Google
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ fees + faq ============ -->
+<section class="sec" id="fees" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Fees and questions</p>
+        <h2 class="h2">What it costs, in plain numbers.</h2>
+      </div>
+    </div>
+
+    <div class="fee-grid" style="margin-top:clamp(32px,4.6vw,48px)">
+      <div class="reveal">
+        <div class="fee-card">
+          <div class="fee-line"><span>Acknowledgement, jurat or oath</span><b>$5</b></div>
+          <div class="fee-line"><span>Remote online notarization</span><b>$25</b></div>
+          <div class="fee-line"><span>Travel</span><b>Quoted by distance</b></div>
+          <p class="fee-note">Those two figures are the Oklahoma statutory maximums per notarial act (49 O.S. &sect; 209). The trip is quoted separately, and agreed before the appointment.</p>
+        </div>
+      </div>
+
+      <div class="faq reveal">
+        <details open>
+          <summary>Can you tell me what the document means?</summary>
+          <p>No. An Oklahoma notary cannot give legal advice, choose the right form, or decide whether a document is valid. If the wording matters, that is a conversation with an attorney before the signing.</p>
+        </details>
+        <details>
+          <summary>What do I need to have ready?</summary>
+          <p>Photo ID that is current, the entire document unsigned, and any witnesses your document names. Do not sign before he arrives, because the signature has to be watched.</p>
+        </details>
+        <details>
+          <summary>Do you come to hospitals and care facilities?</summary>
+          <p>Yes, at any hour. Discharges and surgery schedules rarely wait for business hours, and those are the calls he takes most often.</p>
+        </details>
+        <details>
+          <summary>How soon can you get here?</summary>
+          <p>Same day is normal inside Tulsa, and often within a couple of hours. Call and he will tell you honestly whether he can make it, rather than promising and arriving late.</p>
+        </details>
+        <details>
+          <summary>Is a notary the same as a signing agent?</summary>
+          <p>A signing agent is a notary who is trained and certified to handle loan packages, which means printing, presenting and returning a full set of documents correctly. Richard has been NNA certified for that work since 2003.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ request ============ -->
+<section class="sec req" id="request">
+  <div class="wrap req-grid">
+    <div class="reveal">
+      <p class="eyebrow">Request a signing</p>
+      <h2 class="h2">Pick a day and a time that works.</h2>
+      <p>Most notary sites take a form and leave you waiting. Richard answers his own phone, so the fastest route is a call. If you would rather type it out first, this is everything he needs to quote the trip.</p>
+      <div class="req-call">
+        <span>Call or text, 24 hours</span>
+        <a class="tel-link" href="tel:+19182619999">(918) 261-9999</a>
+      </div>
+    </div>
+
+    <form class="panel reveal" id="reqForm" novalidate>
+      <div class="fieldset" style="margin-top:0">
+        <span class="field-label">Day</span>
+        <div class="chips" id="days" role="group" aria-label="Choose a day"></div>
+      </div>
+
+      <div class="fieldset">
+        <span class="field-label">Time</span>
+        <div class="chips chips--time" id="times" role="group" aria-label="Choose a time"></div>
+      </div>
+
+      <div class="fieldset">
+        <span class="field-label">Your details</span>
+        <div class="fields">
+          <input type="text" id="rName" name="name" placeholder="Name" autocomplete="name" aria-label="Your name">
+          <input type="tel" id="rPhone" name="phone" placeholder="Phone" autocomplete="tel" aria-label="Your phone number">
+          <select id="rDoc" name="document" class="full" aria-label="What needs signing">
+            <option value="">What needs signing?</option>
+            <option>Deed, title or property record</option>
+            <option>Power of attorney</option>
+            <option>Loan or real estate signing</option>
+            <option>Affidavit or jurat</option>
+            <option>Hospital or care facility</option>
+            <option>Apostille</option>
+            <option>Something else</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn--seal req-submit" type="submit">Send request</button>
+      <p class="err" id="reqErr" role="alert"></p>
+      <div class="result" id="reqResult" role="status" aria-live="polite"></div>
+      <p class="preview-note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v5M8 4.4v.2" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>This page is a design preview. Nothing is sent and no appointment is booked until you call.</span>
+      </p>
+      <noscript><p class="preview-note">The day and time pickers need JavaScript. Call (918) 261-9999 to book.</p></noscript>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="60" cy="60" r="50.5" fill="none" stroke="currentColor" stroke-width=".6"/>
+          <path id="at4" d="M22,60 A38,38 0 0 1 98,60" fill="none"/>
+          <path id="ab4" d="M27,60 A33,33 0 0 0 93,60" fill="none"/>
+          <text font-family="'Space Grotesk',sans-serif" font-size="8.2" letter-spacing="1.4" fill="currentColor"><textPath href="#at4" startOffset="50%" text-anchor="middle">JOHNSON MOBILE NOTARY</textPath></text>
+          <text font-family="'Space Grotesk',sans-serif" font-size="7" letter-spacing="1.2" fill="currentColor"><textPath href="#ab4" startOffset="50%" text-anchor="middle">TULSA · OKLAHOMA · EST 2000</textPath></text>
+          <text x="60" y="66" font-family="'Space Grotesk',sans-serif" font-size="17" font-weight="500" letter-spacing="1" fill="currentColor" text-anchor="middle">RJ</text>
+        </svg>
+        <h3>Johnson Mobile Notary Service</h3>
+        <p>9705 S 102nd E Ave<br>Tulsa, Oklahoma 74133<br>Open 24 hours, seven days a week</p>
+        <a class="tel tel-link" href="tel:+19182619999">(918) 261-9999</a>
+      </div>
+      <div class="foot-col">
+        <h4>Notary work</h4>
+        <ul>
+          <li><a href="#services">Acknowledgements and jurats</a></li>
+          <li><a href="#services">Powers of attorney</a></li>
+          <li><a href="#services">Hospitals and care facilities</a></li>
+          <li><a href="#signings">Loan and real estate signings</a></li>
+          <li><a href="#signings">Apostille handling</a></li>
+          <li><a href="#signings">Remote online notarization</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Around Tulsa</h4>
+        <ul>
+          <li><a href="#coverage">Tulsa · Broken Arrow · Bixby</a></li>
+          <li><a href="#coverage">Jenks · Glenpool · Sapulpa</a></li>
+          <li><a href="#coverage">Owasso · Collinsville · Catoosa</a></li>
+          <li><a href="#coverage">Claremore · Pryor · Wagoner</a></li>
+          <li><a href="#coverage">Muskogee · Bartlesville · Stillwater</a></li>
+          <li><a href="mailto:tulsapepper@yahoo.com">tulsapepper@yahoo.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span><b>Website concept preview</b> · not yet live</span>
+      <span>Notary public, State of Oklahoma · a notary is not an attorney</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn--seal" href="tel:+19182619999">Call (918) 261-9999</a>
+  <a class="btn btn--ghost" href="#coverage">Check zip</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- mobile nav ---------- */
+  var toggle = document.getElementById('navToggle');
+  var mnav = document.getElementById('mobileNav');
+  if (toggle && mnav){
+    toggle.addEventListener('click', function(){
+      var open = mnav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mnav.addEventListener('click', function(e){
+      if (e.target.closest('a')) {
+        mnav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- zip / city coverage checker ---------- */
+  var TULSA = ['74103','74104','74105','74106','74107','74108','74110','74112','74114','74115','74116','74119','74120','74126','74127','74128','74129','74130','74131','74132','74133','74134','74135','74136','74137','74145','74146','74147','74150','74169','74170'];
+  var METRO = ['74008','74011','74012','74014','74015','74017','74018','74019','74021','74033','74037','74039','74041','74044','74047','74055','74063','74066','74070','74073','74401','74403','74421','74429','74436','74464','74467','74003','74006','74361','74020','74030','74056','74080','74061'];
+  var CITIES = ['tulsa','broken arrow','bixby','jenks','owasso','sand springs','sapulpa','glenpool','coweta','claremore','collinsville','catoosa','skiatook','wagoner','pryor','muskogee','bartlesville','stillwater','kellyville','mounds','kiefer','mannford','cleveland','drumright','haskell','inola','sperry','okmulgee','okemah','hominy','sperry'];
+
+  var zipForm = document.getElementById('zipForm');
+  var zipInput = document.getElementById('zipInput');
+  var zipOut = document.getElementById('zipOut');
+
+  function checkCoverage(raw){
+    var val = (raw || '').trim().toLowerCase();
+    if (!val) return {cls:'', html:'Type the zip where the signing is happening.'};
+    if (/^\d{5}/.test(val)){
+      var zip = val.slice(0,5);
+      if (TULSA.indexOf(zip) > -1) return {cls:'ok', html:'<b>'+zip+'</b> is inside Tulsa. Same day is usually possible, often within a couple of hours.'};
+      if (METRO.indexOf(zip) > -1) return {cls:'ok', html:'<b>'+zip+'</b> is covered on the regular run. He will confirm a window when you call.'};
+      if (/^\d{5}$/.test(zip)) return {cls:'warn', html:'<b>'+zip+'</b> is outside the usual run. He still travels up to 120 miles from Tulsa, so call (918) 261-9999 and he will quote the trip.'};
+      return {cls:'', html:'That looks short for a zip code. Try five digits, like 74133.'};
+    }
+    var cityHit = CITIES.some(function(c){ return val.indexOf(c) > -1; });
+    if (cityHit) return {cls:'ok', html:'<b>'+raw.trim().replace(/\b\w/g, function(m){return m.toUpperCase();})+'</b> is inside the coverage area. Call to lock a time.'};
+    return {cls:'warn', html:'Not on the usual run, but the radius reaches 120 miles. Call (918) 261-9999 and he will tell you straight.'};
+  }
+
+  if (zipForm){
+    zipForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var r = checkCoverage(zipInput.value);
+      zipOut.className = 'check-out ' + r.cls;
+      zipOut.innerHTML = r.html;
+    });
+    zipInput.addEventListener('input', function(){
+      if (zipOut.className !== 'check-out') {
+        zipOut.className = 'check-out';
+        zipOut.textContent = 'Type the zip where the signing is happening.';
+      }
+    });
+  }
+
+  /* ---------- booking picker ---------- */
+  var dayWrap = document.getElementById('days');
+  var timeWrap = document.getElementById('times');
+  var DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var TIMES = ['7:00 AM','9:00 AM','11:00 AM','1:00 PM','3:00 PM','5:00 PM','7:00 PM','9:00 PM'];
+  var chosen = {day:null, dayLabel:'', time:'9:00 AM'};
+
+  function chip(label, sub, pressed){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    if (sub) { var s = document.createElement('small'); s.textContent = sub; b.appendChild(s); }
+    b.appendChild(document.createTextNode(label));
+    return b;
+  }
+
+  if (dayWrap){
+    var today = new Date();
+    for (var i = 0; i < 7; i++){
+      (function(i){
+        var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+        var label = (i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAYS[d.getDay()]);
+        var sub = MONTHS[d.getMonth()] + ' ' + d.getDate();
+        var b = chip(label, sub, i === 0);
+        b.addEventListener('click', function(){
+          Array.prototype.forEach.call(dayWrap.children, function(c){ c.setAttribute('aria-pressed','false'); });
+          b.setAttribute('aria-pressed','true');
+          chosen.day = d;
+          chosen.dayLabel = label + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
+        });
+        dayWrap.appendChild(b);
+        if (i === 0){ chosen.day = d; chosen.dayLabel = 'Today, ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+      })(i);
+    }
+  }
+
+  if (timeWrap){
+    TIMES.forEach(function(t, i){
+      var b = chip(t, null, i === 1);
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(timeWrap.children, function(c){ c.setAttribute('aria-pressed','false'); });
+        b.setAttribute('aria-pressed','true');
+        chosen.time = t;
+      });
+      timeWrap.appendChild(b);
+    });
+  }
+
+  /* ---------- request form ---------- */
+  var form = document.getElementById('reqForm');
+  var err = document.getElementById('reqErr');
+  var out = document.getElementById('reqResult');
+  if (form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('rName').value.trim();
+      var phone = document.getElementById('rPhone').value.trim();
+      var doc = document.getElementById('rDoc').value;
+      var digits = phone.replace(/\D/g,'');
+      var problems = [];
+      if (name.length < 2) problems.push('a name');
+      if (digits.length < 10) problems.push('a phone number with area code');
+      if (!doc) problems.push('what needs signing');
+      if (problems.length){
+        err.textContent = 'Still needed: ' + problems.join(', ') + '.';
+        out.classList.remove('show');
+        return;
+      }
+      err.textContent = '';
+      out.innerHTML = '<b>' + chosen.dayLabel + ' at ' + chosen.time + '</b>'
+        + doc + ' · ' + name + ' · ' + phone
+        + '<br><br>Nothing was sent and no appointment is booked. Call '
+        + '<a href="tel:+19182619999">(918) 261-9999</a> to confirm this window, or text the same details.';
+      out.classList.add('show');
+    });
+  }
+
+  /* ---------- smooth anchor offset for sticky header ---------- */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href');
+    if (id.length < 2) return;
+    var target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    var y = target.getBoundingClientRect().top + window.pageYOffset - 74;
+    window.scrollTo({top: y, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    if (history.replaceState) history.replaceState(null, '', id);
+  });
+})();
+</script>
+</body>
+</html>
