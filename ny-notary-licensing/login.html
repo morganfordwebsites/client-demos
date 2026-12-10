@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var host = document.getElementById('reset-result');
     host.style.display = 'block';
     if (!found) {
-      host.innerHTML = '<div class="form-note" style="background:rgba(30,23,230,.05);border-color:var(--rule);color:var(--muted)">' + Site.icons.info + '<span>If that address is on file, a temporary password has been issued. Nothing matched in this demo.</span></div>';
+      host.innerHTML = '<div class="form-note" style="background:rgba(43,74,69,.05);border-color:var(--rule);color:var(--muted)">' + Site.icons.info + '<span>If that address is on file, a temporary password has been issued. Nothing matched in this demo.</span></div>';
       return;
     }
     var temp = 'nyn' + Math.floor(1000 + Math.random() * 8999);
