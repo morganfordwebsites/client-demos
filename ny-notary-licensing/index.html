@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<p>' + U.esc(big ? c.blurb : c.short) + '</p>' +
       '<div class="program-specs">' +
       '<span>' + I.clock + U.esc(c.duration) + '</span>' +
-      '<span>' + (c.format.indexOf('Online') === 0 ? I.monitor : I.users) + U.esc(c.format) + '</span>' +
+      '<span>' + (c.format.indexOf('Online') === 0 ? I.monitor : I.person) + U.esc(c.format) + '</span>' +
       (sessions ? '<span>' + I.calendar + sessions + ' upcoming ' + (sessions === 1 ? 'date' : 'dates') + '</span>' : '') +
       '</div>' +
       '<div class="program-foot">' +
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="meta"><span>' + I.calendar + U.fmtDate(s.date, { weekday: 'long', month: 'long', day: 'numeric' }) + '</span>' +
       '<span>' + I.clock + U.fmtTime(s.start) + ' to ' + U.fmtTime(s.end) + '</span>' +
       '<span>' + I.pin + U.esc(s.city) + '</span>' +
-      '<span>' + (s.format === 'online' ? I.monitor + 'Live webinar' : I.users + 'In person') + '</span></div></div>' +
+      '<span>' + (s.format === 'online' ? I.monitor + 'Live webinar' : I.person + 'In person') + '</span></div></div>' +
       '<div class="class-seats"><b>' + (left > 0 ? left : 'Full') + '</b><span>' + (left > 0 ? 'seats left' : 'wait list') + '</span></div>' +
       '<div class="class-cta">' + (left > 0
         ? '<a class="btn btn--outline btn--sm" href="enroll.html?course=' + s.courseId + '&session=' + s.id + '">Register</a>'

@@ -295,9 +295,9 @@
     }
     /* online cohort sessions on Wednesdays */
     var wed = nextDow(today, 3);
-    sessions.push({ id: 'sess_9', courseId: 'online-licensing', date: ymd(wed), start: '18:00', end: '20:00', format: 'online', city: 'Live webinar', location: 'Zoom, link sent after registration', seatsTotal: 100, seats: 62, status: 'open', note: 'Live Q&A with Mike Brown' });
-    sessions.push({ id: 'sess_10', courseId: 'online-licensing', date: ymd(addDays(wed, 14)), start: '18:00', end: '20:00', format: 'online', city: 'Live webinar', location: 'Zoom, link sent after registration', seatsTotal: 100, seats: 88, status: 'open', note: 'Live Q&A with Mike Brown' });
-    sessions.push({ id: 'sess_11', courseId: 'ron-certification', date: ymd(addDays(fri, 21)), start: '10:00', end: '13:00', format: 'online', city: 'Live webinar', location: 'Zoom, link sent after registration', seatsTotal: 40, seats: 12, status: 'open', note: 'Commissioned notaries only' });
+    sessions.push({ id: 'sess_9', courseId: 'online-licensing', date: ymd(wed), start: '18:00', end: '20:00', format: 'online', city: 'Online', location: 'Zoom, link sent after registration', seatsTotal: 100, seats: 62, status: 'open', note: 'Live Q&A with Mike Brown' });
+    sessions.push({ id: 'sess_10', courseId: 'online-licensing', date: ymd(addDays(wed, 14)), start: '18:00', end: '20:00', format: 'online', city: 'Online', location: 'Zoom, link sent after registration', seatsTotal: 100, seats: 88, status: 'open', note: 'Live Q&A with Mike Brown' });
+    sessions.push({ id: 'sess_11', courseId: 'ron-certification', date: ymd(addDays(fri, 21)), start: '10:00', end: '13:00', format: 'online', city: 'Online', location: 'Zoom, link sent after registration', seatsTotal: 40, seats: 12, status: 'open', note: 'Commissioned notaries only' });
     sessions.push({ id: 'sess_12', courseId: 'live-seminar', date: ymd(addDays(fri, 56)), start: '09:00', end: '14:00', format: 'in-person', city: 'Manhattan', location: '440 W 57th St, New York, NY 10019', seatsTotal: 24, seats: 24, status: 'open', note: 'Breakfast and lunch included' });
 
     var students = [

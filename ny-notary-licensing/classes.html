@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<div class="meta"><span>' + I.calendar + U.fmtDate(s.date, { weekday: 'long', month: 'long', day: 'numeric' }) + '</span>' +
         '<span>' + I.clock + U.fmtTime(s.start) + ' to ' + U.fmtTime(s.end) + '</span>' +
         '<span>' + I.pin + U.esc(s.city) + '</span>' +
-        '<span>' + (s.format === 'online' ? I.monitor + 'Live webinar' : I.users + 'In person') + '</span>' +
+        '<span>' + (s.format === 'online' ? I.monitor + 'Live webinar' : I.person + 'In person') + '</span>' +
         (s.note ? '<span>' + U.esc(s.note) + '</span>' : '') + '</div>' +
         '<p class="xs muted" style="margin-top:6px">' + U.esc(s.location) + '</p></div>' +
         '<div class="class-seats">' + status + '</div>' +
