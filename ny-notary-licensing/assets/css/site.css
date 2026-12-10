@@ -637,11 +637,15 @@ svg{flex-shrink:0}
 .lesson-link{display:flex;align-items:center;gap:9px;padding:7px 8px;font-size:13px;line-height:1.35;border-radius:var(--r-1);color:#3c3340;transition:background .15s}
 .lesson-link:hover{background:var(--bone-2)}
 .lesson-link.active{background:var(--ink);color:var(--bone)}
-.lesson-link.active .lesson-tick{border-color:rgba(251,247,238,.5)}
-.lesson-tick{width:14px;height:14px;border:1.5px solid var(--line-2);display:grid;place-items:center;flex-shrink:0}
-.lesson-tick svg{width:9px;height:9px;color:var(--cobalt);opacity:0}
-.lesson-link.done .lesson-tick{background:var(--cobalt);border-color:var(--cobalt)}
-.lesson-link.done .lesson-tick svg{opacity:1;color:var(--cream)}
+.lesson-tick{width:15px;height:15px;border:1.5px solid var(--line-2);display:grid;place-items:center;flex-shrink:0;position:relative;background:rgba(28,36,48,.04)}
+.lesson-tick svg{width:9px;height:9px;grid-area:1/1}
+.lesson-tick .t-type{color:var(--muted);opacity:.85}
+.lesson-tick .t-done{display:none;color:var(--cream)}
+.lesson-link.active .lesson-tick{border-color:rgba(251,247,238,.55);background:rgba(251,247,238,.12)}
+.lesson-link.active .lesson-tick .t-type{color:var(--bone)}
+.lesson-tick.done{background:var(--cobalt);border-color:var(--cobalt)}
+.lesson-tick.done .t-type{display:none}
+.lesson-tick.done .t-done{display:block;color:var(--cream)}
 .lesson-main{padding:clamp(20px,3vw,40px);min-width:0}
 .lesson-h{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.035em;line-height:1.06}
 .lesson-body{display:grid;gap:18px;max-width:74ch}
@@ -666,8 +670,11 @@ svg{flex-shrink:0}
 .video-meta{position:absolute;bottom:12px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(251,247,238,.8)}
 .res-list{display:grid;gap:0;border-top:1.5px solid var(--ink)}
 .res-item{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14px}
-.res-ico{width:28px;height:28px;display:grid;place-items:center;border:1.5px solid var(--ink);color:var(--ink);background:var(--bone-2);flex-shrink:0}
-.res-ico svg{width:14px;height:14px}
+.res-ico{width:32px;height:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  border:1.5px solid var(--ink);color:var(--ink);background:var(--bone-2);flex-shrink:0}
+.res-ico svg{width:12px;height:12px;flex-shrink:0}
+.res-ico b{font-family:var(--f-mono);font-size:6.5px;letter-spacing:.1em;line-height:1;color:var(--muted);font-weight:500;text-transform:uppercase}
+.res-item:hover .res-ico{background:var(--clay-soft)}
 .res-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px)}
 
 /* ---------- cta band ---------- */

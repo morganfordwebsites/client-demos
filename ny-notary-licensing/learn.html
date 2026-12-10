@@ -6,7 +6,7 @@
 <title>Course player | NY Notary Licensing Classes</title>
 <meta name="description" content="Lesson player for New York notary licensing courses.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=7">
 </head>
 <body class="app-body">
 <div class="lesson-shell">
@@ -14,8 +14,8 @@
   <main class="lesson-main" id="lesson-main"></main>
 </div>
 
-<script src="assets/js/store.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/store.js?v=7"></script>
+<script src="assets/js/site.js?v=7"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var S = Store, U = S.util, I = Site.icons;
@@ -62,7 +62,12 @@ document.addEventListener('DOMContentLoaded', function () {
           m.lessons.map(function (l) {
             var done = !!(en.progress.lessons || {})[l.id];
             return '<button class="lesson-link' + (l.id === lessonId && !certView ? ' active' : '') + '" data-lesson="' + l.id + '">' +
-              '<span class="lesson-tick' + (done ? ' done' : '') + '">' + (done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>' : '') + '</span>' +
+              '<span class="lesson-tick' + (done ? ' done' : '') + '">' +
+                '<svg class="t-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">' +
+                  (l.type === 'video' ? '<path d="M9 6.4v11.2L18.4 12Z" fill="currentColor" stroke="none"/>' : l.type === 'quiz' ? '<path d="M9.4 9.2a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2 1-1.2 1.9v.3"/><path d="M12 17.2v.6"/>' : '<path d="M5.5 7h13M5.5 12h13M5.5 17h8.5"/>') +
+                '</svg>' +
+                '<svg class="t-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"><path d="m4.5 12.4 4.7 4.7L19.6 6.6"/></svg>' +
+              '</span>' +
               '<span style="flex:1">' + U.esc(l.title) + '</span>' +
               '<span class="xs muted mono" style="font-size:10px">' + (l.type === 'quiz' ? 'Quiz' : l.min ? l.min + 'm' : '') + '</span></button>';
           }).join('') + '</div>';
@@ -148,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<p class="kicker kicker--bare">Lesson materials</p>' +
       '<div class="res-list" style="margin-top:10px">' +
       (S.load().resources.filter(function (r) { return r.courseId === courseId; }).slice(0, 3).map(function (r) {
-        return '<a class="res-item" href="#" data-dl="' + U.esc(r.title) + '"><span class="res-ico">' + I.doc + '</span>' +
+        return '<a class="res-item" href="#" data-dl="' + U.esc(r.title) + '"><span class="res-ico">' + I.doc + '<b>' + U.esc(r.type) + '</b></span>' +
           '<span style="flex:1"><b>' + U.esc(r.title) + '</b><span>' + r.type + ' · ' + r.size + '</span></span><span class="muted">' + I.download + '</span></a>';
       }).join('')) +
       '</div></div>';
