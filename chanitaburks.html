@@ -47,6 +47,7 @@ body{
   overflow-x:hidden;
 }
 img{max-width:100%;display:block}
+figure{margin:0}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{font-family:var(--f-display);font-weight:600;margin:0;letter-spacing:-.02em;line-height:1.05}
 p{margin:0}
@@ -108,7 +109,7 @@ h2{font-size:clamp(1.9rem,1.35rem + 2.4vw,3.1rem);letter-spacing:-.035em;line-he
 }
 .pvbar .wrap{display:flex;align-items:center;justify-content:center;gap:14px;min-height:34px;padding-block:8px;text-align:center}
 .pvbar b{color:#D9C08A;font-weight:600}
-.pvbar button{background:none;border:0;color:rgba(250,248,243,.5);font-size:1rem;line-height:1;cursor:pointer;padding:2px 6px;margin-left:auto}
+.pvbar button{background:none;border:0;color:rgba(250,248,243,.5);font-size:1rem;line-height:1;cursor:pointer;min-width:32px;min-height:32px;display:grid;place-items:center;margin-left:auto}
 .pvbar button:hover{color:#fff}
 
 /* ---------- header ---------- */
@@ -259,10 +260,11 @@ h2{font-size:clamp(1.9rem,1.35rem + 2.4vw,3.1rem);letter-spacing:-.035em;line-he
 .svc p{font-size:.88rem;color:var(--slate);line-height:1.62;max-width:44ch}
 .svc .tag-pending{margin-top:16px;display:inline-block}
 .tag-pending{
-  font-family:var(--f-text);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--brass-deep);border:1px solid rgba(169,132,60,.38);border-radius:100px;
-  padding:5px 10px;white-space:nowrap;font-weight:600;background:rgba(169,132,60,.05);
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--f-text);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--brass-deep);white-space:nowrap;font-weight:600;
 }
+.tag-pending::before{content:"";width:5px;height:5px;border-radius:50%;border:1px solid var(--brass);flex:none}
 body.no-tags .tag-pending{display:none}
 
 /* ---------- image band ---------- */
@@ -437,7 +439,7 @@ body.no-tags .tag-pending{display:none}
   display:grid;place-items:center;color:rgba(250,248,243,.5);cursor:default;
 }
 .ft h4{font-family:var(--f-text);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#D9C08A;font-weight:600;margin-bottom:16px}
-.ft ul li{padding:7px 0}
+.ft ul li{padding:9px 0}
 .ft ul a{font-size:.88rem;color:rgba(250,248,243,.62);transition:color .18s}
 .ft ul a:hover{color:var(--paper)}
 .ft-contact p{font-size:.88rem;line-height:1.7;color:rgba(250,248,243,.62);padding:6px 0}
