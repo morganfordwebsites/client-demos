@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | NY Notary Licensing Classes</title>
+<meta name="description" content="Call (732) 553-0654 or the class hotline at (347) 427-9091. Office at 440 W 57th St, New York, NY 10019. Questions about licensing classes, private training and supplies.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="section section--tight" style="border-bottom:1px solid var(--rule)">
+  <div class="wrap">
+    <p class="kicker">Contact</p>
+    <div class="sec-head" style="margin-top:14px;margin-bottom:0">
+      <div><h1 class="h-lg" style="max-width:20ch">Ask about the class before you pay for it.</h1></div>
+      <p class="lede">Calls are answered by the school, not a call center. If you get voicemail, leave a number and a time to call back.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="aside-layout">
+      <div>
+        <div class="panel">
+          <h2 class="h-sm">Send a message</h2>
+          <p class="small muted" style="margin-top:6px">Tell us what you need and we will reply within one business day.</p>
+          <form id="contact-form" novalidate style="margin-top:20px">
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-name">Full name</label>
+                <input class="input" id="c-name" name="name" autocomplete="name" required>
+                <span class="err-msg">Please enter your name.</span>
+              </div>
+              <div class="field">
+                <label for="c-email">Email</label>
+                <input class="input" id="c-email" name="email" type="email" autocomplete="email" required>
+                <span class="err-msg">Please enter a valid email address.</span>
+              </div>
+              <div class="field">
+                <label for="c-phone">Phone <span class="hint">(optional)</span></label>
+                <input class="input" id="c-phone" name="phone" type="tel" autocomplete="tel">
+                <span class="err-msg">Please check the phone number.</span>
+              </div>
+              <div class="field">
+                <label for="c-topic">What is this about</label>
+                <select class="select" id="c-topic" name="topic" required>
+                  <option value="">Choose a topic</option>
+                  <option>Online licensing class</option>
+                  <option>Live seminar date or city</option>
+                  <option>Private training at our office</option>
+                  <option>RON certification</option>
+                  <option>Signing agent course</option>
+                  <option>Notary supplies</option>
+                  <option>Student account or login</option>
+                  <option>Something else</option>
+                </select>
+                <span class="err-msg">Please choose a topic.</span>
+              </div>
+              <div class="field span-2">
+                <label for="c-message">Message</label>
+                <textarea class="textarea" id="c-message" name="message" required placeholder="Where are you located, and when would you like to sit the exam?"></textarea>
+                <span class="err-msg">Please add a short message.</span>
+              </div>
+              <div class="span-2">
+                <div class="form-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><span>This is a demonstration site. Your message is saved in the demo dashboard rather than emailed to the school.</span></div>
+              </div>
+              <div class="span-2">
+                <button class="btn btn--gold btn--lg" type="submit">Send message</button>
+              </div>
+            </div>
+          </form>
+          <div id="contact-done" style="display:none;margin-top:20px">
+            <div class="form-note" style="background:rgba(31,107,74,.07);border-color:rgba(31,107,74,.28);color:#14503a">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>
+              <span><b>Message recorded.</b> In this demo it is saved in the owner dashboard instead of being emailed. In production it goes to the school's inbox and creates a follow-up task.</span>
+            </div>
+            <button class="btn btn--outline btn--sm" style="margin-top:14px" id="contact-again">Send another</button>
+          </div>
+        </div>
+      </div>
+
+      <aside style="display:grid;gap:16px">
+        <div class="panel">
+          <p class="kicker kicker--bare">Direct lines</p>
+          <div style="display:grid;gap:14px;margin-top:14px">
+            <div>
+              <p class="xs muted" style="letter-spacing:.1em;text-transform:uppercase;font-weight:600">Office</p>
+              <a href="tel:+17325530654" class="serif" style="font-size:21px;display:block;margin-top:3px">(732) 553-0654</a>
+            </div>
+            <div>
+              <p class="xs muted" style="letter-spacing:.1em;text-transform:uppercase;font-weight:600">Class hotline</p>
+              <a href="tel:+13474279091" class="serif" style="font-size:21px;display:block;margin-top:3px">(347) 427-9091</a>
+            </div>
+            <div>
+              <p class="xs muted" style="letter-spacing:.1em;text-transform:uppercase;font-weight:600">Email</p>
+              <a href="mailto:notarytrainer1@gmail.com" class="small" style="display:block;margin-top:3px;word-break:break-all">notarytrainer1@gmail.com</a>
+            </div>
+            <div>
+              <p class="xs muted" style="letter-spacing:.1em;text-transform:uppercase;font-weight:600">Fax</p>
+              <p class="small" style="margin-top:3px">(732) 553-0330</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <p class="kicker kicker--bare">Office hours</p>
+          <div id="hours-list" style="display:grid;gap:8px;margin-top:12px"></div>
+        </div>
+
+        <div class="panel" style="padding:0;overflow:hidden">
+          <div style="padding:18px 22px 14px">
+            <p class="kicker kicker--bare">Midtown office</p>
+            <p class="small" style="margin-top:8px">440 W 57th St<br>New York, NY 10019</p>
+            <p class="xs muted" style="margin-top:8px">Mailing address: 1602 Pebble Pl, Parlin, NJ 08859</p>
+          </div>
+          <iframe title="Map of 440 W 57th St, New York" src="https://maps.google.com/maps?q=440%20W%2057th%20St%2C%20New%20York%2C%20NY%2010019&z=15&output=embed" width="100%" height="230" style="border:0;display:block;filter:grayscale(.35) contrast(1.02)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = Store, U = S.util;
+  var st = S.load();
+
+  document.getElementById('hours-list').innerHTML = st.settings.hours.map(function (h) {
+    return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;padding-bottom:7px;border-bottom:1px solid var(--rule-soft)">' +
+      '<span class="muted">' + U.esc(h.d) + '</span><b style="font-weight:600">' + U.esc(h.h) + '</b></div>';
+  }).join('');
+
+  var form = document.getElementById('contact-form');
+  function setErr(field, on) { field.classList.toggle('err', on); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    var name = form.querySelector('#c-name'), email = form.querySelector('#c-email'),
+        phone = form.querySelector('#c-phone'), topic = form.querySelector('#c-topic'),
+        msg = form.querySelector('#c-message');
+
+    [[name, name.value.trim().length > 1], [email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value)],
+     [topic, !!topic.value], [msg, msg.value.trim().length > 4],
+     [phone, !phone.value || phone.value.replace(/\D/g, '').length >= 10]].forEach(function (pair) {
+      setErr(pair[0].closest('.field') || pair[0].parentElement, !pair[1]);
+      if (!pair[1]) ok = false;
+    });
+    if (!ok) { Site.toast('Check the highlighted fields.', 'err'); return; }
+
+    st.inquiries = st.inquiries || [];
+    st.inquiries.unshift({
+      id: U.uid('inq'), name: name.value.trim(), email: email.value.trim(), phone: phone.value.trim(),
+      topic: topic.value, message: msg.value.trim(), date: new Date().toISOString(), read: false
+    });
+    S.save();
+    form.style.display = 'none';
+    document.getElementById('contact-done').style.display = 'block';
+    Site.toast('Message saved to the demo dashboard.', 'ok');
+  });
+
+  document.getElementById('contact-again').onclick = function () {
+    form.reset(); form.style.display = ''; document.getElementById('contact-done').style.display = 'none';
+  };
+});
+</script>
+</body>
+</html>

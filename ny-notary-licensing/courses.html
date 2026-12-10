@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses | NY Notary Licensing Classes</title>
+<meta name="description" content="New York notary licensing courses: the $77 online class, live five-hour seminars statewide, RON certification and signing agent training.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="section section--tight" style="border-bottom:1px solid var(--rule)">
+  <div class="wrap">
+    <p class="kicker">Course catalog</p>
+    <div class="sec-head" style="margin-top:14px;margin-bottom:0">
+      <div><h1 class="h-lg" style="max-width:20ch">Programs for the license, and for the work after it.</h1></div>
+      <p class="lede">Every licensing course covers the New York notary law you are tested on. The difference is the format and how much support you want around it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="admin-toolbar">
+      <div class="tabs" id="filter-tabs" style="margin-bottom:0;border-bottom:0">
+        <button class="tab active" data-filter="all">All programs</button>
+        <button class="tab" data-filter="online">Online</button>
+        <button class="tab" data-filter="person">In person</button>
+        <button class="tab" data-filter="advanced">After you are licensed</button>
+      </div>
+      <p class="xs muted" id="count-note"></p>
+    </div>
+    <div id="catalog" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<section class="section section--paper2 section--tight">
+  <div class="wrap">
+    <div class="grid-2" style="align-items:center;gap:clamp(24px,4vw,56px)">
+      <div>
+        <p class="kicker">For employers</p>
+        <h2 class="h-md" style="margin-top:12px">Private training at your office.</h2>
+        <p class="lede" style="margin-top:12px">Banks, title agencies, law firms and municipal offices book closed sessions for staff who need the commission. Same five-hour curriculum, your conference room, your schedule.</p>
+        <a class="btn btn--outline" style="margin-top:20px" href="contact.html">Request a private session</a>
+      </div>
+      <div class="panel panel--flat">
+        <p class="kicker kicker--bare" style="margin-bottom:14px">What a private session includes</p>
+        <ul style="display:grid;gap:12px">
+          <li style="display:flex;gap:10px;font-size:14px"><span class="gold">·</span> Five hours of instruction on site, up to 30 staff</li>
+          <li style="display:flex;gap:10px;font-size:14px"><span class="gold">·</span> Printed workbooks and practice exams for every seat</li>
+          <li style="display:flex;gap:10px;font-size:14px"><span class="gold">·</span> Online course access included for each attendee</li>
+          <li style="display:flex;gap:10px;font-size:14px"><span class="gold">·</span> Association membership for each newly licensed notary</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = Store, U = S.util, I = Site.icons;
+  var filter = 'all';
+
+  function card(c) {
+    var sessions = S.sessionsFor(c.id);
+    var next = sessions[0];
+    return '<article class="program reveal" style="margin-bottom:20px">' +
+      '<div style="display:grid;grid-template-columns:340px 1fr;gap:0" class="cat-row">' +
+      '<div class="program-img" style="aspect-ratio:auto;height:100%;min-height:230px"><img src="' + c.image + '" alt="' + U.esc(c.title) + '" loading="lazy">' +
+      (c.badge ? '<span class="tag tag--gold program-badge">' + U.esc(c.badge) + '</span>' : '') + '</div>' +
+      '<div class="program-body">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+      '<span class="tag">' + U.esc(c.format) + '</span><span class="tag">' + U.esc(c.duration) + '</span>' +
+      (c.access ? '<span class="tag">' + U.esc(c.access) + '</span>' : '') + '</div>' +
+      '<h3>' + U.esc(c.title) + '</h3>' +
+      '<p>' + U.esc(c.blurb) + '</p>' +
+      '<div class="program-specs">' +
+      '<span>' + I.calendar + (next ? 'Next: ' + U.fmtDate(next.date, { month: 'short', day: 'numeric' }) + ' · ' + U.esc(next.city) : 'Start any time') + '</span>' +
+      '<span>' + I.book + S.lessonCount(c.id) + ' lessons · ' + c.modules.length + ' modules</span>' +
+      '</div>' +
+      '<div class="program-foot">' +
+      '<div class="program-price">' + U.money(c.price) + '<small>Course fee</small></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<a class="btn btn--outline btn--sm" href="course.html?id=' + c.id + '">Course details</a>' +
+      '<a class="btn btn--gold btn--sm" href="enroll.html?course=' + c.id + '">Enroll</a>' +
+      '</div></div></div></div></article>';
+  }
+
+  function render() {
+    var all = S.courses().filter(function (c) { return c.status === 'published'; });
+    var shown = all.filter(function (c) {
+      if (filter === 'all') return true;
+      if (filter === 'online') return c.format.indexOf('Online') === 0 && (c.id === 'online-licensing');
+      if (filter === 'person') return c.format === 'In person';
+      return c.id === 'ron-certification' || c.id === 'signing-agent';
+    });
+    document.getElementById('catalog').innerHTML = shown.map(card).join('');
+    document.getElementById('count-note').textContent = shown.length + ' of ' + all.length + ' programs shown';
+    Site.reveal();
+  }
+
+  document.getElementById('filter-tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    document.querySelectorAll('#filter-tabs .tab').forEach(function (t) { t.classList.remove('active'); });
+    b.classList.add('active'); filter = b.dataset.filter; render();
+  });
+
+  render();
+});
+</script>
+<style>
+@media (max-width:860px){ .cat-row{grid-template-columns:1fr !important} .cat-row .program-img{min-height:200px !important;aspect-ratio:16/9 !important} }
+</style>
+</body>
+</html>

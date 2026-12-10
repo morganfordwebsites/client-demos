@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcoming Classes | NY Notary Licensing Classes</title>
+<meta name="description" content="Monthly calendar of New York notary licensing classes: live seminars in Manhattan, Albany, Buffalo, Long Island, Rochester, Syracuse and Fishkill, plus live online webinars.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="section section--tight" style="border-bottom:1px solid var(--rule)">
+  <div class="wrap">
+    <p class="kicker">Class schedule</p>
+    <div class="sec-head" style="margin-top:14px;margin-bottom:0">
+      <div><h1 class="h-lg" style="max-width:22ch">Pick a date, or start the online class tonight.</h1></div>
+      <p class="lede">Live seminars are capped per room and seats update as registrations come in. The online class has no capacity limit and no fixed start time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div class="tabs" id="fmt-tabs" style="margin-bottom:0;border-bottom:0">
+        <button class="tab active" data-fmt="all">All formats</button>
+        <button class="tab" data-fmt="in-person">In person</button>
+        <button class="tab" data-fmt="online">Online</button>
+      </div>
+      <a class="btn btn--gold btn--sm" href="enroll.html?course=online-licensing">Start online instead</a>
+    </div>
+
+    <div class="cal-shell" id="calendar"></div>
+
+    <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--muted)">
+      <span style="display:flex;align-items:center;gap:7px"><i style="width:10px;height:10px;background:rgba(28,59,92,.08);border-left:2px solid var(--gold);display:inline-block"></i>In-person seminar</span>
+      <span style="display:flex;align-items:center;gap:7px"><i style="width:10px;height:10px;background:rgba(11,26,43,.06);border-left:2px solid var(--navy-3);display:inline-block"></i>Live webinar</span>
+      <span style="display:flex;align-items:center;gap:7px"><i style="width:10px;height:10px;background:rgba(163,50,31,.08);border-left:2px solid var(--err);display:inline-block"></i>Cancelled or rescheduled</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper2">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Next sessions</p>
+        <h2 class="h-md">Every open date, in order.</h2>
+      </div>
+      <p class="lede">Seat counts shown are live. When a room fills the date closes automatically, and the next available date in that city is listed beside it.</p>
+    </div>
+    <div class="class-list" id="session-list"></div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="grid-3">
+      <div class="panel">
+        <p class="kicker kicker--bare">What to bring</p>
+        <p class="small muted" style="margin-top:10px">Photo ID for building security, a pen, and your questions. Workbooks, breakfast and lunch are provided at live seminars.</p>
+      </div>
+      <div class="panel">
+        <p class="kicker kicker--bare">Rescheduling</p>
+        <p class="small muted" style="margin-top:10px">Move a live seat to another date at no charge with 48 hours notice. Online access is not date-bound, so nothing to move.</p>
+      </div>
+      <div class="panel">
+        <p class="kicker kicker--bare">After class</p>
+        <p class="small muted" style="margin-top:10px">Every seat includes the full online course, so you can review the weekend before the state exam on Monday or Tuesday.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = Store, U = S.util, I = Site.icons;
+  var fmt = 'all';
+  var cursor = new Date();
+  cursor.setDate(1);
+
+  function sessionsInMonth(y, m) {
+    return S.sessions().filter(function (s) {
+      if (fmt !== 'all' && s.format !== fmt) return false;
+      var d = new Date(s.date + 'T12:00:00');
+      return d.getFullYear() === y && d.getMonth() === m;
+    });
+  }
+
+  function renderCalendar() {
+    var y = cursor.getFullYear(), m = cursor.getMonth();
+    var first = new Date(y, m, 1);
+    var startDow = first.getDay();
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var prevDays = new Date(y, m, 0).getDate();
+    var todayStr = U.ymd(new Date());
+    var cells = [];
+
+    for (var i = startDow - 1; i >= 0; i--) {
+      cells.push('<div class="cal-cell cal-cell--out"><span class="cal-num">' + (prevDays - i) + '</span></div>');
+    }
+    for (var d = 1; d <= daysInMonth; d++) {
+      var ds = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      var evs = S.sessions().filter(function (s) {
+        if (fmt !== 'all' && s.format !== fmt) return false;
+        return s.date === ds;
+      });
+      var cls = 'cal-cell' + (ds === todayStr ? ' cal-cell--today' : '');
+      var evHtml = evs.map(function (s) {
+        var c = S.course(s.courseId);
+        var left = S.seatsLeft(s);
+        var e = 'cal-ev' + (s.format === 'online' ? ' cal-ev--online' : '') + (s.status !== 'open' ? ' cal-ev--cancelled' : (left === 0 ? ' cal-ev--full' : ''));
+        return '<button class="' + e + '" data-goto="' + s.id + '" title="' + U.esc((c ? c.title : '') + ' · ' + s.city) + '">' +
+          '<b>' + U.fmtTime(s.start) + '</b><span>' + U.esc(s.city) + (left === 0 ? ' · full' : '') + '</span></button>';
+      }).join('');
+      cells.push('<div class="' + cls + '"><span class="cal-num">' + d + '</span><div class="cal-events">' + evHtml + '</div></div>');
+    }
+    var tail = (7 - ((startDow + daysInMonth) % 7)) % 7;
+    for (var t = 1; t <= tail; t++) cells.push('<div class="cal-cell cal-cell--out"><span class="cal-num">' + t + '</span></div>');
+
+    document.getElementById('calendar').innerHTML =
+      '<div class="cal-head"><div><h3>' + first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + '</h3>' +
+      '<p class="xs muted" style="margin-top:2px">' + sessionsInMonth(y, m).length + ' sessions this month</p></div>' +
+      '<div class="cal-nav"><button class="cal-btn" id="cal-prev" aria-label="Previous month">' + I.chevL + '</button>' +
+      '<button class="cal-btn" id="cal-next" aria-label="Next month">' + I.chevR + '</button></div></div>' +
+      '<div class="cal-dow">' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
+      '<div class="cal-grid">' + cells.join('') + '</div>';
+
+    document.getElementById('cal-prev').onclick = function () { cursor.setMonth(cursor.getMonth() - 1); renderCalendar(); };
+    document.getElementById('cal-next').onclick = function () { cursor.setMonth(cursor.getMonth() + 1); renderCalendar(); };
+    document.querySelectorAll('[data-goto]').forEach(function (b) {
+      b.onclick = function () {
+        var id = b.dataset.goto;
+        var row = document.querySelector('[data-session="' + id + '"]');
+        if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.style.background = 'rgba(201,162,83,.14)'; setTimeout(function () { row.style.background = ''; }, 1600); }
+      };
+    });
+  }
+
+  function renderList() {
+    var list = S.sessions().filter(function (s) {
+      if (fmt !== 'all' && s.format !== fmt) return false;
+      return s.date >= U.ymd(new Date()) || s.status !== 'open';
+    }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+
+    document.getElementById('session-list').innerHTML = list.length ? list.map(function (s) {
+      var c = S.course(s.courseId);
+      var d = new Date(s.date + 'T12:00:00');
+      var left = S.seatsLeft(s);
+      var status = s.status !== 'open' ? '<span class="tag tag--err">Cancelled</span>' : (left === 0 ? '<span class="tag tag--warn">Full</span>' : '<span class="tag tag--ok">' + left + ' seats</span>');
+      return '<div class="class-row" data-session="' + s.id + '">' +
+        '<div class="class-date"><b>' + d.getDate() + '</b><span>' + d.toLocaleDateString('en-US', { month: 'short' }) + '</span></div>' +
+        '<div class="class-main"><h3>' + U.esc(c ? c.title : 'Session') + '</h3>' +
+        '<div class="meta"><span>' + I.calendar + U.fmtDate(s.date, { weekday: 'long', month: 'long', day: 'numeric' }) + '</span>' +
+        '<span>' + I.clock + U.fmtTime(s.start) + ' to ' + U.fmtTime(s.end) + '</span>' +
+        '<span>' + I.pin + U.esc(s.city) + '</span>' +
+        '<span>' + (s.format === 'online' ? I.monitor + 'Live webinar' : I.users + 'In person') + '</span>' +
+        (s.note ? '<span>' + U.esc(s.note) + '</span>' : '') + '</div>' +
+        '<p class="xs muted" style="margin-top:6px">' + U.esc(s.location) + '</p></div>' +
+        '<div class="class-seats">' + status + '</div>' +
+        '<div class="class-cta">' + (s.status === 'open' && left > 0
+          ? '<a class="btn btn--outline btn--sm" href="enroll.html?course=' + s.courseId + '&session=' + s.id + '">Register</a>'
+          : '<a class="btn btn--ghost btn--sm" href="contact.html">Join wait list</a>') + '</div>' +
+        '</div>';
+    }).join('') : '<div class="empty"><h3>No sessions match that filter</h3><p>Try all formats, or take the online class which starts immediately.</p></div>';
+  }
+
+  document.getElementById('fmt-tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    document.querySelectorAll('#fmt-tabs .tab').forEach(function (t) { t.classList.remove('active'); });
+    b.classList.add('active'); fmt = b.dataset.fmt; renderCalendar(); renderList();
+  });
+
+  renderCalendar(); renderList();
+});
+</script>
+</body>
+</html>

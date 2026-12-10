@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Dashboard | NY Notary Licensing Classes</title>
+<meta name="description" content="Your courses, progress, class dates and learning materials.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="app-body">
+<div class="app-shell">
+  <aside class="app-side" id="app-side"></aside>
+  <main class="app-main">
+    <div class="app-top">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="icon-btn" id="side-toggle" aria-label="Open menu" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div><p class="crumb" id="crumb">Student portal</p><h1 id="page-title">Dashboard</h1></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <a class="btn btn--outline btn--sm" href="courses.html">Browse courses</a>
+        <button class="btn btn--ghost btn--sm" id="sign-out">Sign out</button>
+      </div>
+    </div>
+    <div class="app-content" id="app-content"></div>
+  </main>
+</div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = Store, U = S.util, I = Site.icons;
+  var user = Site.guard('student');
+  if (!user) return;
+
+  var NAV = [
+    { id: 'overview', label: 'Dashboard', icon: I.grid },
+    { id: 'courses', label: 'My courses', icon: I.book },
+    { id: 'schedule', label: 'Class dates', icon: I.calendar },
+    { id: 'resources', label: 'Resources', icon: I.doc },
+    { id: 'notifications', label: 'Notifications', icon: I.bell },
+    { id: 'account', label: 'Account', icon: I.users }
+  ];
+  var current = (location.hash || '#overview').slice(1);
+  if (!NAV.some(function (n) { return n.id === current; })) current = 'overview';
+
+  function side() {
+    var host = document.getElementById('app-side');
+    var unread = S.myNotifications(user.id).filter(function (n) { return !n.read; }).length;
+    host.innerHTML =
+      '<a class="brand" href="index.html" style="display:flex">' +
+      '<span class="brand-mark" style="width:32px;height:32px;color:var(--gold-2)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="20" r="14"/><circle cx="24" cy="20" r="10.5" stroke-dasharray="1 2.2"/><path d="M24 13.5v13M19.5 17.5h9M19.5 22.5h9"/><path d="M17 33.5 14 44l10-4.5L34 44l-3-10.5"/></svg></span>' +
+      '<span class="brand-txt"><span class="brand-name">Student portal</span><span class="brand-sub">NY Notary Licensing</span></span></a>' +
+      '<div class="side-group"><p class="side-h">Learning</p>' +
+      NAV.map(function (n) {
+        return '<a class="side-link' + (n.id === current ? ' active' : '') + '" href="#' + n.id + '">' + n.icon + n.label +
+          (n.id === 'notifications' && unread ? '<span class="tag tag--gold" style="margin-left:auto;padding:1px 7px;font-size:10px">' + unread + '</span>' : '') + '</a>';
+      }).join('') + '</div>' +
+      '<div class="side-group"><p class="side-h">Website</p>' +
+      '<a class="side-link" href="classes.html">' + I.calendar + 'Class calendar</a>' +
+      '<a class="side-link" href="contact.html">' + I.mail + 'Contact the school</a></div>' +
+      '<div class="side-foot"><div class="side-user"><span class="side-av">' + U.initials(user.name) + '</span>' +
+      '<div><b>' + U.esc(user.name) + '</b><span>' + U.esc(user.email) + '</span></div></div></div>';
+  }
+
+  function setTitle(t, crumb) {
+    document.getElementById('page-title').textContent = t;
+    document.getElementById('crumb').textContent = crumb || 'Student portal';
+  }
+
+  /* ---------- views ---------- */
+  function overview() {
+    setTitle('Dashboard', 'Student portal');
+    var ens = S.myEnrollments(user.id);
+    var totalLessons = ens.reduce(function (a, e) { return a + S.lessonCount(e.courseId); }, 0);
+    var doneLessons = ens.reduce(function (a, e) { return a + Object.keys(e.progress.lessons || {}).length; }, 0);
+    var last = ens.filter(function (e) { return e.progress.lastLesson; }).sort(function (a, b) { return (a.progress.lastAt || '') < (b.progress.lastAt || '') ? 1 : -1; })[0];
+    var nextSess = ens.map(function (e) { return e.sessionId ? S.session(e.sessionId) : null; })
+      .filter(function (s) { return s && s.date >= U.ymd(new Date()); })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
+    var notes = S.myNotifications(user.id).slice(0, 4);
+
+    var host = document.getElementById('app-content');
+    host.innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px">' +
+      '<div><h2 class="h-md" style="font-size:clamp(24px,2.6vw,30px)">Welcome back, ' + U.esc(user.name.split(' ')[0]) + '.</h2>' +
+      '<p class="small muted" style="margin-top:6px">' + (last ? 'You stopped at <b>' + U.esc(lessonTitle(last.courseId, last.progress.lastLesson)) + '</b>. Pick it up whenever you are ready.' : 'Your course is ready when you are.') + '</p></div>' +
+      '<span class="tag tag--ok">' + (doneLessons === 0 ? 'Just started' : Math.round(doneLessons / Math.max(1, totalLessons) * 100) + '% complete overall') + '</span></div>' +
+
+      '<div class="app-cards">' +
+      metric('Courses', ens.length, 'Active enrollments') +
+      metric('Lessons done', doneLessons + '/' + totalLessons, 'Across all courses') +
+      metric('Next class', nextSess ? U.fmtDate(nextSess.date, { month: 'short', day: 'numeric' }) : 'None', nextSess ? nextSess.city : 'Self-paced only') +
+      metric('Access', '24/7', 'Four months from enrollment') +
+      '</div>' +
+
+      '<div class="app-grid">' +
+      '<div>' +
+      '<div class="card-w"><div class="card-w-head"><h2>Continue learning</h2><a class="xs gold" href="#courses">All courses</a></div>' +
+      '<div class="card-w-body" style="display:grid;gap:2px">' +
+      (ens.length ? ens.map(function (e) {
+        var c = S.course(e.courseId); var pct = S.progressPct(e);
+        var nextLesson = nextIncomplete(e);
+        return '<div class="course-mini">' +
+          '<img src="' + c.image + '" alt="">' +
+          '<div style="flex:1;min-width:0"><h4>' + U.esc(c.title) + '</h4>' +
+          '<div class="meta">' + pct + '% complete · ' + Object.keys(e.progress.lessons || {}).length + ' of ' + S.lessonCount(c.id) + ' lessons</div>' +
+          '<div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+          '<a class="btn btn--outline btn--sm" href="learn.html?course=' + c.id + (nextLesson ? '&lesson=' + nextLesson.id : '') + '">' + (pct === 0 ? 'Start' : pct === 100 ? 'Review' : 'Resume') + '</a>' +
+          '</div>';
+      }).join('') : '<div class="empty"><h3>No courses yet</h3><p>Enroll in the online licensing class and start in the next five minutes.</p><a class="btn btn--gold btn--sm" href="courses.html">Browse courses</a></div>') +
+      '</div></div>' +
+
+      '<div class="card-w" style="margin-top:16px"><div class="card-w-head"><h2>Upcoming class dates</h2><a class="xs gold" href="#schedule">Schedule</a></div>' +
+      '<div class="card-w-body">' +
+      (nextSess ? '<div style="display:flex;gap:14px;align-items:center">' +
+        '<div style="text-align:center;padding-right:14px;border-right:1px solid var(--rule-soft)"><div class="serif" style="font-size:26px;line-height:1">' + new Date(nextSess.date + 'T12:00:00').getDate() + '</div>' +
+        '<div class="xs muted" style="text-transform:uppercase;letter-spacing:.1em">' + new Date(nextSess.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short' }) + '</div></div>' +
+        '<div><b class="small">' + U.esc(S.course(nextSess.courseId).title) + '</b>' +
+        '<p class="xs muted" style="margin-top:3px">' + U.fmtTime(nextSess.start) + ' to ' + U.fmtTime(nextSess.end) + ' · ' + U.esc(nextSess.city) + '</p>' +
+        '<p class="xs muted">' + U.esc(nextSess.location) + '</p></div></div>'
+        : '<p class="small muted">No live session booked. Your course is self-paced, so there is nothing to attend.</p>') +
+      '</div></div>' +
+      '</div>' +
+
+      '<div>' +
+      '<div class="card-w"><div class="card-w-head"><h2>Notifications</h2><a class="xs gold" href="#notifications">All</a></div>' +
+      '<div class="card-w-body">' +
+      notes.map(function (n) {
+        return '<div class="notice"><span class="notice-ico">' + I.bell + '</span><div><b>' + U.esc(n.title) + '</b>' +
+          '<p class="small muted" style="margin-top:2px;font-size:12.5px">' + U.esc(n.body) + '</p>' +
+          '<span>' + U.fmtDate(n.date.slice(0, 10), { month: 'short', day: 'numeric' }) + '</span></div></div>';
+      }).join('') + '</div></div>' +
+
+      '<div class="card-w" style="margin-top:16px"><div class="card-w-head"><h2>Exam day</h2></div>' +
+      '<div class="card-w-body"><ul style="display:grid;gap:10px;font-size:12.5px;color:var(--muted)">' +
+      '<li style="display:flex;gap:9px">' + I.checkCircle + '<span>40 questions, one hour, 70% to pass</span></li>' +
+      '<li style="display:flex;gap:9px">' + I.checkCircle + '<span>Two No. 2 pencils, photo ID</span></li>' +
+      '<li style="display:flex;gap:9px">' + I.checkCircle + '<span>13 walk-in centers; Manhattan by email</span></li>' +
+      '<li style="display:flex;gap:9px">' + I.checkCircle + '<span>Pass slip arrives by mail in about a week</span></li>' +
+      '</ul><a class="btn btn--outline btn--sm btn--block" style="margin-top:14px" href="faq.html">Exam FAQ</a></div></div>' +
+      '</div></div>';
+  }
+
+  function metric(label, value, sub) {
+    return '<div class="metric"><span>' + label + '</span><b>' + value + '</b><i>' + sub + '</i></div>';
+  }
+
+  function lessonTitle(courseId, lessonId) {
+    var l = S.allLessons(courseId).filter(function (x) { return x.id === lessonId; })[0];
+    return l ? l.title : 'your first lesson';
+  }
+  function nextIncomplete(en) {
+    var done = en.progress.lessons || {};
+    var list = S.allLessons(en.courseId);
+    for (var i = 0; i < list.length; i++) if (!done[list[i].id]) return list[i];
+    return null;
+  }
+
+  function courses() {
+    setTitle('My courses', 'Learning');
+    var ens = S.myEnrollments(user.id);
+    var host = document.getElementById('app-content');
+    host.innerHTML = '<div style="display:grid;gap:16px">' +
+      (ens.length ? ens.map(function (e) {
+        var c = S.course(e.courseId); var pct = S.progressPct(e);
+        var next = nextIncomplete(e);
+        var done = Object.keys(e.progress.lessons || {}).length;
+        return '<div class="card-w"><div style="display:grid;grid-template-columns:200px 1fr;gap:0" class="course-wide">' +
+          '<img src="' + c.image + '" alt="" style="width:100%;height:100%;object-fit:cover;min-height:170px">' +
+          '<div style="padding:20px">' +
+          '<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">' +
+          '<div><h2 style="font-size:19px">' + U.esc(c.title) + '</h2>' +
+          '<p class="xs muted" style="margin-top:4px">' + U.esc(c.format) + ' · Enrolled ' + U.fmtDate(e.created.slice(0, 10), { month: 'short', day: 'numeric', year: 'numeric' }) + '</p></div>' +
+          (pct === 100 ? '<span class="tag tag--ok">Completed</span>' : '<span class="tag">' + pct + '% complete</span>') + '</div>' +
+          '<div class="bar" style="margin-top:16px"><i style="width:' + pct + '%"></i></div>' +
+          '<p class="xs muted" style="margin-top:7px">' + done + ' of ' + S.lessonCount(c.id) + ' lessons complete' + (next ? ' · next: ' + U.esc(next.title) : '') + '</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">' +
+          '<a class="btn ' + (pct === 100 ? 'btn--outline' : 'btn--gold') + ' btn--sm" href="learn.html?course=' + c.id + (next ? '&lesson=' + next.id : '') + '">' + (pct === 0 ? 'Start course' : pct === 100 ? 'Review course' : 'Resume lesson') + '</a>' +
+          (pct === 100 ? '<a class="btn btn--outline btn--sm" href="learn.html?course=' + c.id + '&cert=1">View certificate</a>' : '') +
+          '<a class="btn btn--ghost btn--sm" href="course.html?id=' + c.id + '">Course outline</a>' +
+          '</div></div></div></div>';
+      }).join('') : '<div class="empty"><h3>Nothing here yet</h3><p>Your enrollments will appear here.</p><a class="btn btn--gold btn--sm" href="courses.html">Browse courses</a></div>') +
+      '</div>';
+  }
+
+  function schedule() {
+    setTitle('Class dates', 'Learning');
+    var ens = S.myEnrollments(user.id);
+    var ids = ens.map(function (e) { return e.courseId; });
+    var upcoming = S.sessions().filter(function (s) {
+      return ids.indexOf(s.courseId) >= 0 && s.date >= U.ymd(new Date());
+    }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var booked = ens.map(function (e) { return e.sessionId; }).filter(Boolean);
+
+    document.getElementById('app-content').innerHTML =
+      '<div class="card-w"><div class="card-w-head"><h2>Your booked sessions</h2></div><div class="card-w-body">' +
+      (booked.length ? booked.map(function (id) {
+        var s = S.session(id); if (!s) return '';
+        var c = S.course(s.courseId);
+        return '<div style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule-soft);flex-wrap:wrap">' +
+          '<div><b class="small">' + U.esc(c.title) + '</b>' +
+          '<p class="xs muted" style="margin-top:3px">' + U.fmtDate(s.date, { weekday: 'long', month: 'long', day: 'numeric' }) + ' · ' + U.fmtTime(s.start) + ' to ' + U.fmtTime(s.end) + '</p>' +
+          '<p class="xs muted">' + U.esc(s.location) + '</p></div>' +
+          '<span class="tag tag--ok">Confirmed</span></div>';
+      }).join('') : '<p class="small muted">No live sessions booked. The online class is self-paced, so there is nothing to attend.</p>') +
+      '</div></div>' +
+
+      '<div class="card-w" style="margin-top:16px"><div class="card-w-head"><h2>Other dates for your courses</h2><a class="xs gold" href="classes.html">Full calendar</a></div>' +
+      '<div class="card-w-body">' +
+      (upcoming.length ? upcoming.map(function (s) {
+        var c = S.course(s.courseId);
+        return '<div style="display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule-soft);flex-wrap:wrap">' +
+          '<div><b class="xs" style="font-size:13px">' + U.fmtDate(s.date, { month: 'long', day: 'numeric' }) + ' · ' + U.esc(s.city) + '</b>' +
+          '<p class="xs muted" style="margin-top:2px">' + U.esc(c.title) + '</p></div>' +
+          '<span class="tag">' + S.seatsLeft(s) + ' seats</span></div>';
+      }).join('') : '<p class="small muted">No other dates scheduled right now.</p>') +
+      '</div></div>';
+  }
+
+  function resources() {
+    setTitle('Resources', 'Learning');
+    var ens = S.myEnrollments(user.id);
+    var ids = ens.map(function (e) { return e.courseId; });
+    var list = S.load().resources.filter(function (r) { return ids.indexOf(r.courseId) >= 0; });
+    document.getElementById('app-content').innerHTML =
+      '<div class="card-w"><div class="card-w-head"><h2>Downloads for your courses</h2><span class="xs muted">' + list.length + ' files</span></div>' +
+      '<div class="card-w-body"><div class="res-list">' +
+      (list.length ? list.map(function (r) {
+        return '<a class="res-item" href="#" data-dl="' + U.esc(r.title) + '"><span class="res-ico">' + I.doc + '</span>' +
+          '<span style="flex:1"><b>' + U.esc(r.title) + '</b><span>' + r.type + ' · ' + r.size + ' · ' + U.esc(S.course(r.courseId).title) + '</span></span>' +
+          '<span class="muted">' + I.download + '</span></a>';
+      }).join('') : '<p class="small muted">Resources appear once you are enrolled in a course.</p>') +
+      '</div><p class="xs muted" style="margin-top:14px">Downloads are simulated in this demonstration.</p></div></div>' +
+      '<div class="card-w" style="margin-top:16px"><div class="card-w-head"><h2>Supplies</h2></div><div class="card-w-body">' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" class="res-two">' +
+      [['Notary seal / embosser', '$51'], ['Self-inking desk stamp', '$31'], ['Pocket stamp', '$41'], ['Journal / log book', '$29'], ['License wall display', '$45'], ['Jurat certificates', '$29']].map(function (p) {
+        return '<div style="display:flex;justify-content:space-between;gap:10px;padding:11px 13px;border:1px solid var(--rule);border-radius:var(--r-1);font-size:13px;background:var(--white)">' +
+          '<span>' + p[0] + '</span><b class="mono">' + p[1] + '</b></div>';
+      }).join('') + '</div>' +
+      '<p class="xs muted" style="margin-top:12px">Ordered after you receive your license number. Call (347) 427-9091 x1.</p></div></div>';
+
+    document.querySelectorAll('[data-dl]').forEach(function (a) {
+      a.onclick = function (e) { e.preventDefault(); Site.toast('Demo download: ' + a.dataset.dl, 'ok'); };
+    });
+  }
+
+  function notifications() {
+    setTitle('Notifications', 'Learning');
+    var notes = S.myNotifications(user.id);
+    document.getElementById('app-content').innerHTML =
+      '<div class="card-w"><div class="card-w-head"><h2>All notifications</h2>' +
+      '<button class="btn btn--outline btn--sm" id="mark-read">Mark all read</button></div><div class="card-w-body">' +
+      notes.map(function (n) {
+        return '<div class="notice"><span class="notice-ico" style="' + (n.read ? 'background:rgba(11,26,43,.05);color:var(--muted)' : '') + '">' + I.bell + '</span>' +
+          '<div><b>' + U.esc(n.title) + (n.read ? '' : ' <span class="tag tag--gold" style="padding:0 6px;font-size:9.5px">New</span>') + '</b>' +
+          '<p class="small muted" style="margin-top:2px;font-size:12.5px">' + U.esc(n.body) + '</p>' +
+          '<span>' + U.fmtDate(n.date.slice(0, 10), { month: 'long', day: 'numeric' }) + '</span></div></div>';
+      }).join('') + '</div></div>';
+    document.getElementById('mark-read').onclick = function () {
+      S.markNotificationsRead(user.id); Site.toast('All caught up.', 'ok'); side(); notifications();
+    };
+  }
+
+  function account() {
+    setTitle('Account', 'Settings');
+    var ens = S.myEnrollments(user.id);
+    document.getElementById('app-content').innerHTML =
+      '<div class="app-grid" style="margin-top:0">' +
+      '<div class="card-w"><div class="card-w-head"><h2>Profile</h2></div><div class="card-w-body">' +
+      '<form id="profile-form" style="display:grid;gap:14px">' +
+      '<div class="field"><label for="p-name">Full name</label><input class="input" id="p-name" value="' + U.esc(user.name) + '"></div>' +
+      '<div class="field"><label for="p-email">Email (login)</label><input class="input" id="p-email" value="' + U.esc(user.email) + '" disabled></div>' +
+      '<div class="field"><label for="p-phone">Phone</label><input class="input" id="p-phone" value="' + U.esc(user.phone || '') + '"></div>' +
+      '<div class="field"><label for="p-county">County</label><input class="input" id="p-county" value="' + U.esc(user.county || '') + '"></div>' +
+      '<button class="btn btn--gold btn--sm" style="justify-self:start" type="submit">Save profile</button>' +
+      '</form></div></div>' +
+      '<div><div class="card-w"><div class="card-w-head"><h2>Password</h2></div><div class="card-w-body">' +
+      '<form id="pass-form" style="display:grid;gap:12px">' +
+      '<div class="field"><label for="p-old">Current password</label><input class="input" id="p-old" type="password"></div>' +
+      '<div class="field"><label for="p-new">New password</label><input class="input" id="p-new" type="password"><span class="hint">At least 6 characters.</span></div>' +
+      '<button class="btn btn--outline btn--sm" style="justify-self:start" type="submit">Update password</button></form>' +
+      '</div></div></div></div>' +
+
+      '<div class="card-w" style="margin-top:16px"><div class="card-w-head"><h2>Enrollment history</h2></div>' +
+      '<div class="card-w-body table-wrap"><table class="table"><thead><tr><th>Course</th><th>Enrolled</th><th>Session</th><th class="num">Paid</th><th>Status</th></tr></thead><tbody>' +
+      (ens.length ? ens.map(function (e) {
+        var c = S.course(e.courseId); var s = e.sessionId ? S.session(e.sessionId) : null;
+        return '<tr><td><b>' + U.esc(c.title) + '</b></td><td>' + U.fmtDate(e.created.slice(0, 10), { month: 'short', day: 'numeric', year: 'numeric' }) + '</td>' +
+          '<td>' + (s ? U.fmtDate(s.date, { month: 'short', day: 'numeric' }) + ', ' + U.esc(s.city) : 'Self-paced') + '</td>' +
+          '<td class="num">' + U.money(e.amount) + '</td><td><span class="tag tag--ok">' + (e.status === 'paid' ? 'Paid' : e.status) + '</span></td></tr>';
+      }).join('') : '<tr><td colspan="5" class="muted">No enrollments yet.</td></tr>') +
+      '</tbody></table></div></div>';
+
+    document.getElementById('profile-form').onsubmit = function (e) {
+      e.preventDefault();
+      S.updateStudent(user.id, {
+        name: document.getElementById('p-name').value.trim() || user.name,
+        phone: document.getElementById('p-phone').value.trim(),
+        county: document.getElementById('p-county').value.trim()
+      });
+      Site.toast('Profile saved.', 'ok'); side();
+    };
+    document.getElementById('pass-form').onsubmit = function (e) {
+      e.preventDefault();
+      var oldP = document.getElementById('p-old').value, np = document.getElementById('p-new').value;
+      if (oldP !== user.password) { Site.toast('Current password is incorrect.', 'err'); return; }
+      if (np.length < 6) { Site.toast('New password needs 6 characters.', 'err'); return; }
+      S.updateStudent(user.id, { password: np });
+      Site.toast('Password updated.', 'ok');
+      e.target.reset();
+    };
+  }
+
+  function render() {
+    side();
+    ({ overview: overview, courses: courses, schedule: schedule, resources: resources, notifications: notifications, account: account })[current]();
+  }
+
+  window.addEventListener('hashchange', function () {
+    current = (location.hash || '#overview').slice(1);
+    if (!NAV.some(function (n) { return n.id === current; })) current = 'overview';
+    render(); window.scrollTo({ top: 0 });
+  });
+
+  document.getElementById('sign-out').onclick = function () { S.logout(); location.href = 'index.html'; };
+
+  var toggle = document.getElementById('side-toggle');
+  if (window.innerWidth <= 900) toggle.style.display = 'grid';
+  toggle.onclick = function () { document.getElementById('app-side').classList.toggle('open'); };
+  window.addEventListener('resize', function () {
+    toggle.style.display = window.innerWidth <= 900 ? 'grid' : 'none';
+    if (window.innerWidth > 900) document.getElementById('app-side').classList.remove('open');
+  });
+
+  render();
+});
+</script>
+<style>
+@media (max-width:760px){ .course-wide{grid-template-columns:1fr !important} .res-two{grid-template-columns:1fr !important} }
+</style>
+</body>
+</html>

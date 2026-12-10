@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequently Asked Questions | NY Notary Licensing Classes</title>
+<meta name="description" content="Answers about enrolling, eligibility, the New York notary exam, class schedules, online learning, payment, accounts and certificates.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="section section--tight" style="border-bottom:1px solid var(--rule)">
+  <div class="wrap">
+    <p class="kicker">Questions and answers</p>
+    <div class="sec-head" style="margin-top:14px;margin-bottom:0">
+      <div><h1 class="h-lg" style="max-width:20ch">Everything students ask, in plain language.</h1></div>
+      <p class="lede">If your question is not here, call the class hotline at (347) 427-9091 or send a note from the contact page. Both reach a person.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap" style="max-width:960px">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:24px">
+      <div class="tabs" id="cat-tabs" style="margin-bottom:0;border-bottom:0;flex-wrap:wrap">
+        <button class="tab active" data-cat="all">All</button>
+        <button class="tab" data-cat="Enrolling">Enrolling</button>
+        <button class="tab" data-cat="Requirements">Requirements</button>
+        <button class="tab" data-cat="The exam">The exam</button>
+        <button class="tab" data-cat="Schedules">Schedules</button>
+        <button class="tab" data-cat="Online learning">Online learning</button>
+        <button class="tab" data-cat="Payment">Payment</button>
+        <button class="tab" data-cat="Your account">Your account</button>
+        <button class="tab" data-cat="Completion">Completion</button>
+      </div>
+    </div>
+    <label class="field" style="margin-bottom:20px">
+      <span class="xs muted" style="font-weight:600;letter-spacing:.1em;text-transform:uppercase">Search questions</span>
+      <input class="input" id="faq-search" type="search" placeholder="Try &quot;exam&quot;, &quot;refund&quot; or &quot;access&quot;">
+    </label>
+    <div class="faq-list" id="faq-list"></div>
+    <p class="xs muted" style="margin-top:18px">Answers shown here come from the owner dashboard. Edit one there and this page updates immediately.</p>
+  </div>
+</section>
+
+<section class="section section--paper2 section--tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <p class="kicker kicker--light">Still stuck</p>
+        <h2 class="h-md" style="margin-top:12px">Ask a person, not a form robot.</h2>
+        <p class="lede">Class hotline, Monday to Friday, 9:00 AM to 7:00 PM.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn--gold btn--lg" href="tel:+13474279091">(347) 427-9091</a>
+        <a class="btn btn--light" href="contact.html">Send a message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = Store, U = S.util;
+  var cat = 'all', term = '';
+
+  function render() {
+    var list = S.load().faqs.filter(function (f) {
+      if (cat !== 'all' && f.cat !== cat) return false;
+      if (!term) return true;
+      return (f.q + ' ' + f.a + ' ' + f.cat).toLowerCase().indexOf(term.toLowerCase()) > -1;
+    });
+    var host = document.getElementById('faq-list');
+    if (!list.length) {
+      host.innerHTML = '<div class="empty"><h3>No questions match that</h3><p>Try a different word, or call the hotline at (347) 427-9091.</p></div>';
+      return;
+    }
+    host.innerHTML = list.map(function (f) {
+      return '<div class="faq-item"><button class="faq-q" aria-expanded="false">' +
+        '<span><span class="eyebrow-num" style="font-size:11px">' + U.esc(f.cat) + '</span><br>' + U.esc(f.q) + '</span>' +
+        '<span class="faq-ico"></span></button>' +
+        '<div class="faq-a"><div><p>' + U.esc(f.a) + '</p></div></div></div>';
+    }).join('');
+  }
+
+  document.getElementById('cat-tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    document.querySelectorAll('#cat-tabs .tab').forEach(function (t) { t.classList.remove('active'); });
+    b.classList.add('active'); cat = b.dataset.cat; render();
+  });
+  document.getElementById('faq-search').addEventListener('input', function (e) { term = e.target.value; render(); });
+  document.getElementById('faq-list').addEventListener('click', function (e) {
+    var btn = e.target.closest('.faq-q'); if (!btn) return;
+    var item = btn.parentElement;
+    var open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  render();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Login | NY Notary Licensing Classes</title>
+<meta name="description" content="Sign in to your student dashboard to access your notary licensing course, track progress and view class dates.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="auth-shell">
+  <aside class="auth-side">
+    <div>
+      <div id="auth-brand"></div>
+      <h2>Your course, your progress, your class dates. One login.</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg> Five-hour licensing course with seven video sessions</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg> Five practice exams with answer review</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg> Lesson tracking that picks up where you stopped</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg> Access 24 hours a day for four months</li>
+      </ul>
+    </div>
+    <div style="position:relative">
+      <p class="xs" style="color:rgba(248,245,238,.5);letter-spacing:.14em;text-transform:uppercase;font-weight:600">Need help</p>
+      <p class="small" style="color:rgba(248,245,238,.8);margin-top:6px">Class hotline <a href="tel:+13474279091" style="border-bottom:1px solid rgba(248,245,238,.3)">(347) 427-9091</a></p>
+      <a href="index.html" class="xs" style="display:inline-block;margin-top:14px;color:rgba(248,245,238,.6);border-bottom:1px solid rgba(248,245,238,.25)">Back to the website</a>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="signin">Sign in</button>
+        <button class="auth-tab" data-tab="create">Create account</button>
+        <button class="auth-tab" data-tab="reset">Reset password</button>
+      </div>
+
+      <section class="auth-panel active" id="panel-signin">
+        <h1 class="h-md" style="font-size:26px">Welcome back</h1>
+        <p class="small muted" style="margin-top:6px">Your email address is your user ID.</p>
+        <form id="signin-form" novalidate style="margin-top:22px;display:grid;gap:16px">
+          <div class="field">
+            <label for="s-email">Email</label>
+            <input class="input" id="s-email" type="email" autocomplete="username" placeholder="you@example.com">
+            <span class="err-msg">Enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="s-pass">Password</label>
+            <input class="input" id="s-pass" type="password" autocomplete="current-password" placeholder="Your password">
+            <span class="err-msg">Enter your password.</span>
+          </div>
+          <div id="signin-error" class="form-note" style="display:none;background:rgba(163,50,31,.07);border-color:rgba(163,50,31,.25);color:#8a2f1d"></div>
+          <button class="btn btn--gold btn--lg btn--block" type="submit">Sign in</button>
+        </form>
+        <div class="demo-creds">
+          <b>Demo credentials</b>
+          <div><span>Student</span><code>student@demo.com / demo1234</code></div>
+          <div><span>Owner dashboard</span><code>admin@demo.com / admin1234</code></div>
+          <button class="btn btn--outline btn--sm" style="margin-top:10px;width:100%" id="fill-student">Fill student login</button>
+        </div>
+      </section>
+
+      <section class="auth-panel" id="panel-create">
+        <h1 class="h-md" style="font-size:26px">Create your account</h1>
+        <p class="small muted" style="margin-top:6px">Enrolling in a course creates this for you. Use this form if you only want the free practice exam and association updates.</p>
+        <form id="create-form" novalidate style="margin-top:22px;display:grid;gap:16px">
+          <div class="field"><label for="c-name">Full name</label><input class="input" id="c-name" autocomplete="name"><span class="err-msg">Enter your name.</span></div>
+          <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" type="email" autocomplete="email"><span class="err-msg">Enter a valid email address.</span></div>
+          <div class="field"><label for="c-phone">Phone <span class="hint">(optional)</span></label><input class="input" id="c-phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="c-pass">Password</label><input class="input" id="c-pass" type="password" autocomplete="new-password"><span class="hint">At least 6 characters.</span><span class="err-msg">Use at least 6 characters.</span></div>
+          <div id="create-error" class="form-note" style="display:none;background:rgba(163,50,31,.07);border-color:rgba(163,50,31,.25);color:#8a2f1d"></div>
+          <button class="btn btn--gold btn--lg btn--block" type="submit">Create account</button>
+        </form>
+      </section>
+
+      <section class="auth-panel" id="panel-reset">
+        <h1 class="h-md" style="font-size:26px">Reset your password</h1>
+        <p class="small muted" style="margin-top:6px">Enter your email and we will issue a temporary password. In this demo it is shown on screen instead of emailed.</p>
+        <form id="reset-form" novalidate style="margin-top:22px;display:grid;gap:16px">
+          <div class="field"><label for="r-email">Email</label><input class="input" id="r-email" type="email" autocomplete="username"><span class="err-msg">Enter a valid email address.</span></div>
+          <button class="btn btn--gold btn--lg btn--block" type="submit">Issue temporary password</button>
+        </form>
+        <div id="reset-result" style="display:none;margin-top:16px"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = Store, U = S.util;
+  var next = Site.qs('next');
+  var brandHost = document.getElementById('auth-brand');
+  brandHost.innerHTML = '<a class="brand" href="index.html" style="margin-bottom:26px;display:inline-flex">' +
+    '<span class="brand-mark" style="color:var(--gold-3)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="20" r="14"/><circle cx="24" cy="20" r="10.5" stroke-dasharray="1 2.2"/><path d="M24 13.5v13M19.5 17.5h9M19.5 22.5h9"/><path d="M17 33.5 14 44l10-4.5L34 44l-3-10.5"/></svg></span>' +
+    '<span class="brand-txt"><span class="brand-name" style="color:#fffefb">NY Notary Licensing Classes</span>' +
+    '<span class="brand-sub" style="color:rgba(248,245,238,.45)">N.Y.S. Notary Public Association</span></span></a>';
+
+  document.querySelectorAll('.auth-tab').forEach(function (t) {
+    t.onclick = function () {
+      document.querySelectorAll('.auth-tab').forEach(function (x) { x.classList.remove('active'); });
+      document.querySelectorAll('.auth-panel').forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      document.getElementById('panel-' + t.dataset.tab).classList.add('active');
+    };
+  });
+
+  function go(role) {
+    if (next) { location.href = next; return; }
+    location.href = role === 'admin' ? 'admin.html' : 'portal.html';
+  }
+
+  document.getElementById('fill-student').onclick = function () {
+    document.getElementById('s-email').value = 'student@demo.com';
+    document.getElementById('s-pass').value = 'demo1234';
+  };
+
+  document.getElementById('signin-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = document.getElementById('s-email'), pw = document.getElementById('s-pass');
+    var err = document.getElementById('signin-error');
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()) && pw.value.length > 0;
+    em.closest('.field').classList.toggle('err', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()));
+    pw.closest('.field').classList.toggle('err', pw.value.length === 0);
+    if (!ok) return;
+    var res = S.login(em.value, pw.value);
+    if (!res.ok) { err.style.display = 'flex'; err.innerHTML = Site.icons.info + '<span>' + U.esc(res.error) + '</span>'; return; }
+    Site.toast('Signed in. Loading your dashboard.', 'ok');
+    setTimeout(function () { go(res.role); }, 350);
+  });
+
+  document.getElementById('create-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nm = document.getElementById('c-name'), em = document.getElementById('c-email'),
+        ph = document.getElementById('c-phone'), pw = document.getElementById('c-pass');
+    var err = document.getElementById('create-error');
+    var ok = true;
+    [['c-name', nm.value.trim().length > 1], ['c-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())], ['c-pass', pw.value.length >= 6]].forEach(function (p) {
+      var el = document.getElementById(p[0]);
+      el.closest('.field').classList.toggle('err', !p[1]); if (!p[1]) ok = false;
+    });
+    if (!ok) return;
+    var res = S.createStudent({ name: nm.value.trim(), email: em.value.trim(), phone: ph.value.trim(), password: pw.value });
+    if (!res.ok) { err.style.display = 'flex'; err.innerHTML = Site.icons.info + '<span>' + U.esc(res.error) + '</span>'; return; }
+    S.login(em.value, pw.value);
+    Site.toast('Account created.', 'ok');
+    setTimeout(function () { go('student'); }, 400);
+  });
+
+  document.getElementById('reset-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = document.getElementById('r-email');
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
+    em.closest('.field').classList.toggle('err', !valid);
+    if (!valid) return;
+    var found = S.load().students.filter(function (x) { return x.email.toLowerCase() === em.value.trim().toLowerCase(); })[0];
+    var host = document.getElementById('reset-result');
+    host.style.display = 'block';
+    if (!found) {
+      host.innerHTML = '<div class="form-note" style="background:rgba(11,26,43,.04);border-color:var(--rule);color:var(--muted)">' + Site.icons.info + '<span>If that address is on file, a temporary password has been issued. Nothing matched in this demo.</span></div>';
+      return;
+    }
+    var temp = 'nyn' + Math.floor(1000 + Math.random() * 8999);
+    S.updateStudent(found.id, { password: temp });
+    host.innerHTML = '<div class="form-note">' + Site.icons.info + '<span><b>Temporary password issued for ' + U.esc(found.email) + ':</b> <code style="font-family:ui-monospace,monospace;background:rgba(255,255,255,.7);padding:2px 6px;border-radius:3px">' + temp + '</code><br>In production this arrives by email and must be changed at first sign in.</span></div>';
+  });
+});
+</script>
+</body>
+</html>

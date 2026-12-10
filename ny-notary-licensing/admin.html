@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner Dashboard | NY Notary Licensing Classes</title>
+<meta name="description" content="Manage courses, class schedules, students, registrations, FAQs and website content.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="app-body">
+<div class="app-shell">
+  <aside class="app-side" id="app-side"></aside>
+  <main class="app-main">
+    <div class="app-top">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="icon-btn" id="side-toggle" aria-label="Open menu" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div><p class="crumb" id="crumb">Owner dashboard</p><h1 id="page-title">Overview</h1></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <a class="btn btn--outline btn--sm" href="index.html" target="_blank" rel="noopener">View website</a>
+        <button class="btn btn--ghost btn--sm" id="sign-out">Sign out</button>
+      </div>
+    </div>
+    <div class="app-content" id="app-content"></div>
+  </main>
+</div>
+
+<div class="modal-back" id="modal-back"><div class="modal" id="modal"></div></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = Store, U = S.util, I = Site.icons;
+  var user = Site.guard('admin');
+  if (!user) return;
+
+  var NAV = [
+    { id: 'overview', label: 'Overview', icon: I.grid },
+    { id: 'courses', label: 'Courses', icon: I.book },
+    { id: 'classes', label: 'Class schedule', icon: I.calendar },
+    { id: 'students', label: 'Students', icon: I.users },
+    { id: 'registrations', label: 'Registrations', icon: I.card },
+    { id: 'content', label: 'Website content', icon: I.doc },
+    { id: 'settings', label: 'Settings', icon: I.shield }
+  ];
+  var current = (location.hash || '#overview').slice(1);
+  if (!NAV.some(function (n) { return n.id === current; })) current = 'overview';
+  var host = document.getElementById('app-content');
+
+  /* ---------- shell ---------- */
+  function side() {
+    document.getElementById('app-side').innerHTML =
+      '<a class="brand" href="index.html" style="display:flex">' +
+      '<span class="brand-mark" style="width:32px;height:32px;color:var(--gold-2)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="20" r="14"/><circle cx="24" cy="20" r="10.5" stroke-dasharray="1 2.2"/><path d="M24 13.5v13M19.5 17.5h9M19.5 22.5h9"/><path d="M17 33.5 14 44l10-4.5L34 44l-3-10.5"/></svg></span>' +
+      '<span class="brand-txt"><span class="brand-name">Owner dashboard</span><span class="brand-sub">NY Notary Licensing</span></span></a>' +
+      '<div class="side-group"><p class="side-h">Manage</p>' +
+      NAV.map(function (n) { return '<a class="side-link' + (n.id === current ? ' active' : '') + '" href="#' + n.id + '">' + n.icon + n.label + '</a>'; }).join('') +
+      '</div>' +
+      '<div class="side-group"><p class="side-h">Shortcuts</p>' +
+      '<a class="side-link" href="enroll.html" target="_blank" rel="noopener">' + I.card + 'Test the checkout</a>' +
+      '<a class="side-link" href="portal.html" target="_blank" rel="noopener">' + I.users + 'Student view</a></div>' +
+      '<div class="side-foot"><div class="side-user"><span class="side-av">' + U.initials(user.name) + '</span>' +
+      '<div><b>' + U.esc(user.name) + '</b><span>Administrator</span></div></div></div>';
+  }
+  function setTitle(t, crumb) { document.getElementById('page-title').textContent = t; document.getElementById('crumb').textContent = crumb || 'Owner dashboard'; }
+
+  /* ---------- modal ---------- */
+  var back = document.getElementById('modal-back'), modal = document.getElementById('modal');
+  function openModal(title, bodyHtml, footHtml) {
+    modal.innerHTML = '<div class="modal-head"><h3>' + title + '</h3><button class="icon-btn" id="modal-x" aria-label="Close">' + I.x + '</button></div>' +
+      '<div class="modal-body">' + bodyHtml + '</div>' +
+      (footHtml ? '<div class="modal-foot">' + footHtml + '</div>' : '');
+    back.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modal-x').onclick = closeModal;
+  }
+  function closeModal() { back.classList.remove('open'); document.body.style.overflow = ''; }
+  back.addEventListener('click', function (e) { if (e.target === back) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  function field(id, label, value, type, extra) {
+    return '<div class="field"><label for="' + id + '">' + label + '</label>' +
+      (type === 'textarea'
+        ? '<textarea class="textarea" id="' + id + '"' + (extra || '') + '>' + U.esc(value || '') + '</textarea>'
+        : type === 'select' ? '<select class="select" id="' + id + '"' + (extra || '') + '>' + value + '</select>'
+        : '<input class="input" id="' + id + '" type="' + (type || 'text') + '" value="' + U.esc(value == null ? '' : value) + '"' + (extra || '') + '>') +
+      '</div>';
+  }
+
+  /* ---------- overview ---------- */
+  function overview() {
+    setTitle('Overview');
+    var st = S.stats();
+    var regs = S.load().registrations.slice().sort(function (a, b) { return a.created < b.created ? 1 : -1; }).slice(0, 6);
+    var up = S.upcomingSessions(5);
+    var inquiries = (S.load().inquiries || []).slice(0, 4);
+    var maxRev = Math.max.apply(null, st.byCourse.map(function (b) { return b.revenue; }).concat([1]));
+
+    host.innerHTML =
+      '<div class="app-cards">' +
+      '<div class="metric"><span>Total students</span><b>' + st.students + '</b><i class="up">+3 this week</i></div>' +
+      '<div class="metric"><span>Enrollments</span><b>' + st.enrollments + '</b><i>' + st.registrations + ' paid registrations</i></div>' +
+      '<div class="metric"><span>Upcoming classes</span><b>' + st.upcoming + '</b><i>' + up.filter(function (s) { return s.seats <= 0; }).length + ' full</i></div>' +
+      '<div class="metric"><span>Demo revenue</span><b>' + U.money(st.revenue) + '</b><i>Simulated payments</i></div>' +
+      '</div>' +
+
+      '<div class="app-grid">' +
+      '<div class="card-w"><div class="card-w-head"><h2>Recent registrations</h2><a class="xs gold" href="#registrations">All records</a></div>' +
+      '<div class="card-w-body table-wrap"><table class="table"><thead><tr><th>Student</th><th>Course</th><th>Date</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>' +
+      regs.map(function (r) {
+        var c = S.course(r.courseId);
+        return '<tr><td><b>' + U.esc(r.name) + '</b><div class="xs muted">' + U.esc(r.email) + '</div></td>' +
+          '<td>' + U.esc(c ? c.title.replace('NY Notary ', '') : '') + '</td>' +
+          '<td>' + U.fmtDate(r.created.slice(0, 10), { month: 'short', day: 'numeric' }) + '</td>' +
+          '<td class="num">' + U.money(r.amount) + '</td><td><span class="tag tag--ok">Paid</span></td></tr>';
+      }).join('') + '</tbody></table></div></div>' +
+
+      '<div><div class="card-w"><div class="card-w-head"><h2>Course performance</h2></div><div class="card-w-body">' +
+      st.byCourse.map(function (b) {
+        return '<div style="padding:9px 0;border-bottom:1px solid var(--rule-soft)">' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px"><b style="font-weight:600">' + U.esc(b.course.title.replace('NY Notary ', '')) + '</b><span class="mono">' + U.money(b.revenue) + '</span></div>' +
+          '<div class="bar" style="margin-top:6px;height:4px"><i style="width:' + Math.round(b.revenue / maxRev * 100) + '%"></i></div>' +
+          '<div class="xs muted" style="margin-top:3px">' + b.count + ' enrollments</div></div>';
+      }).join('') + '</div></div>' +
+
+      '<div class="card-w" style="margin-top:16px"><div class="card-w-head"><h2>Next classes</h2><a class="xs gold" href="#classes">Manage</a></div>' +
+      '<div class="card-w-body">' +
+      up.map(function (s) {
+        var c = S.course(s.courseId);
+        return '<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule-soft);font-size:12.5px">' +
+          '<div><b style="font-weight:600">' + U.fmtDate(s.date, { month: 'short', day: 'numeric' }) + ' · ' + U.esc(s.city) + '</b>' +
+          '<div class="xs muted">' + U.esc(c ? c.title.replace('NY Notary ', '') : '') + '</div></div>' +
+          '<span class="tag ' + (s.seats <= 0 ? 'tag--err' : s.seats < 6 ? 'tag--warn' : 'tag--ok') + '">' + s.seats + '/' + s.seatsTotal + '</span></div>';
+      }).join('') + '</div></div></div></div>' +
+
+      '<div class="card-w" style="margin-top:16px"><div class="card-w-head"><h2>Website inquiries</h2><a class="xs gold" href="contact.html" target="_blank" rel="noopener">Contact page</a></div>' +
+      '<div class="card-w-body">' +
+      (inquiries.length ? inquiries.map(function (q) {
+        return '<div class="notice"><span class="notice-ico">' + I.mail + '</span><div><b>' + U.esc(q.name) + ' · ' + U.esc(q.topic) + '</b>' +
+          '<p class="small muted" style="margin-top:2px;font-size:12.5px">' + U.esc(q.message.slice(0, 140)) + (q.message.length > 140 ? '…' : '') + '</p>' +
+          '<span>' + U.esc(q.email) + ' · ' + U.fmtDate(q.date.slice(0, 10), { month: 'short', day: 'numeric' }) + '</span></div></div>';
+      }).join('') : '<p class="small muted">No messages yet. Submit the contact form on the public site to see one arrive here.</p>') +
+      '</div></div>';
+  }
+
+  /* ---------- courses ---------- */
+  function courses() {
+    setTitle('Courses', 'Manage');
+    var list = S.courses();
+    host.innerHTML =
+      '<div class="admin-toolbar"><div><h1 style="font-family:var(--f-display);font-size:23px">Course catalog</h1>' +
+      '<p class="xs muted" style="margin-top:4px">Publish, price and structure the programs students see.</p></div>' +
+      '<button class="btn btn--gold btn--sm" id="add-course">' + I.plus + ' New course</button></div>' +
+      '<div class="card-w"><div class="card-w-body table-wrap"><table class="table"><thead><tr><th>Course</th><th>Format</th><th>Lessons</th><th class="num">Price</th><th>Status</th><th style="width:120px"></th></tr></thead><tbody>' +
+      list.map(function (c) {
+        return '<tr><td><div style="display:flex;gap:10px;align-items:center"><img src="' + c.image + '" alt="" style="width:46px;height:34px;object-fit:cover;border-radius:3px">' +
+          '<div><b>' + U.esc(c.title) + '</b><div class="xs muted">' + c.modules.length + ' modules · ' + S.lessonCount(c.id) + ' lessons</div></div></div></td>' +
+          '<td>' + U.esc(c.format) + '</td><td>' + S.lessonCount(c.id) + '</td><td class="num">' + U.money(c.price) + '</td>' +
+          '<td><label class="switch"><input type="checkbox" data-publish="' + c.id + '"' + (c.status === 'published' ? ' checked' : '') + '><i></i></label></td>' +
+          '<td style="text-align:right;white-space:nowrap">' +
+          '<button class="icon-btn" data-edit="' + c.id + '" title="Edit">' + I.edit + '</button>' +
+          '<button class="icon-btn" data-curric="' + c.id + '" title="Curriculum">' + I.book + '</button>' +
+          '<button class="icon-btn danger" data-del="' + c.id + '" title="Delete">' + I.trash + '</button></td></tr>';
+      }).join('') + '</tbody></table></div></div>' +
+      '<p class="xs muted" style="margin-top:12px">Unpublished courses disappear from the public catalog immediately. Deleting a course also removes its class dates.</p>';
+
+    document.getElementById('add-course').onclick = function () { editCourse(null); };
+    host.querySelectorAll('[data-edit]').forEach(function (b) { b.onclick = function () { editCourse(b.dataset.edit); }; });
+    host.querySelectorAll('[data-curric]').forEach(function (b) { b.onclick = function () { editCurriculum(b.dataset.curric); }; });
+    host.querySelectorAll('[data-publish]').forEach(function (t) {
+      t.onchange = function () {
+        S.upsertCourse({ id: t.dataset.publish, status: t.checked ? 'published' : 'draft' });
+        Site.toast(t.checked ? 'Course published.' : 'Course unpublished.', 'ok');
+      };
+    });
+    host.querySelectorAll('[data-del]').forEach(function (b) {
+      b.onclick = function () {
+        var c = S.course(b.dataset.del);
+        openModal('Delete course', '<p class="small">Delete <b>' + U.esc(c.title) + '</b> and its class dates? Existing student enrollments are kept for the record but the course disappears from the catalog.</p>',
+          '<button class="btn btn--outline btn--sm" id="cancel">Cancel</button><button class="btn btn--gold btn--sm" id="confirm-del">Delete course</button>');
+        document.getElementById('cancel').onclick = closeModal;
+        document.getElementById('confirm-del').onclick = function () { S.deleteCourse(c.id); closeModal(); Site.toast('Course deleted.', 'ok'); courses(); };
+      };
+    });
+  }
+
+  function editCourse(id) {
+    var c = id ? S.course(id) : null;
+    var images = ['course-online.jpg', 'course-live.jpg', 'course-ron.jpg', 'course-signing.jpg'];
+    openModal(c ? 'Edit course' : 'New course',
+      '<div style="display:grid;gap:14px">' +
+      field('c-title', 'Course title', c ? c.title : '', 'text') +
+      field('c-short', 'Short line for cards', c ? c.short : '', 'text') +
+      field('c-blurb', 'Full description', c ? c.blurb : '', 'textarea') +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+      field('c-price', 'Price (USD)', c ? c.price : 77, 'number') +
+      field('c-duration', 'Duration', c ? c.duration : '5 hours', 'text') +
+      field('c-format', 'Format', '<option' + (!c || c.format === 'Online, self-paced' ? ' selected' : '') + '>Online, self-paced</option><option' + (c && c.format === 'In person' ? ' selected' : '') + '>In person</option><option' + (c && c.format === 'Hybrid' ? ' selected' : '') + '>Hybrid</option>', 'select') +
+      field('c-access', 'Access period', c ? c.access : '4 months access', 'text') +
+      '</div>' +
+      field('c-image', 'Cover image', images.map(function (f) { return '<option value="assets/img/' + f + '"' + (c && c.image.indexOf(f) > -1 ? ' selected' : '') + '>' + f.replace('.jpg', '') + '</option>'; }).join(''), 'select') +
+      field('c-badge', 'Badge (optional)', c ? (c.badge || '') : '', 'text') +
+      '<label class="check"><input type="checkbox" id="c-featured"' + (c && c.featured ? ' checked' : '') + '><span>Feature on the homepage</span></label>' +
+      '<label class="check"><input type="checkbox" id="c-published"' + (!c || c.status === 'published' ? ' checked' : '') + '><span>Published and visible on the website</span></label>' +
+      '</div>',
+      '<button class="btn btn--outline btn--sm" id="cancel">Cancel</button><button class="btn btn--gold btn--sm" id="save">Save course</button>');
+
+    document.getElementById('cancel').onclick = closeModal;
+    document.getElementById('save').onclick = function () {
+      var data = {
+        title: document.getElementById('c-title').value.trim(),
+        short: document.getElementById('c-short').value.trim(),
+        blurb: document.getElementById('c-blurb').value.trim(),
+        price: Number(document.getElementById('c-price').value) || 0,
+        duration: document.getElementById('c-duration').value.trim(),
+        format: document.getElementById('c-format').value,
+        access: document.getElementById('c-access').value.trim(),
+        image: document.getElementById('c-image').value,
+        badge: document.getElementById('c-badge').value.trim(),
+        featured: document.getElementById('c-featured').checked,
+        status: document.getElementById('c-published').checked ? 'published' : 'draft'
+      };
+      if (!data.title) { Site.toast('A course needs a title.', 'err'); return; }
+      if (c) data.id = c.id;
+      S.upsertCourse(data);
+      closeModal(); Site.toast('Course saved.', 'ok'); courses();
+    };
+  }
+
+  function editCurriculum(id) {
+    var c = S.course(id);
+    function body() {
+      return '<p class="xs muted" style="margin-bottom:14px">Modules and lessons appear in the student portal in this order.</p>' +
+        c.modules.map(function (m, mi) {
+          return '<div style="border:1px solid var(--rule);border-radius:var(--r-1);padding:12px;margin-bottom:10px;background:var(--white)">' +
+            '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">' +
+            '<span class="eyebrow-num">M' + (mi + 1) + '</span>' +
+            '<input class="input" style="padding:7px 10px;font-size:13px" value="' + U.esc(m.title) + '" data-mtitle="' + m.id + '">' +
+            '<button class="icon-btn danger" data-rmod="' + m.id + '">' + I.trash + '</button></div>' +
+            m.lessons.map(function (l) {
+              return '<div style="display:flex;gap:8px;align-items:center;padding:5px 0 5px 14px;border-top:1px solid var(--rule-soft)">' +
+                '<span class="xs muted" style="width:44px">' + (l.type === 'quiz' ? 'Quiz' : l.type === 'video' ? 'Video' : 'Read') + '</span>' +
+                '<input class="input" style="padding:6px 9px;font-size:12.5px" value="' + U.esc(l.title) + '" data-ltitle="' + l.id + '">' +
+                '<input class="input" style="padding:6px 9px;font-size:12.5px;width:64px" type="number" value="' + (l.min || 0) + '" data-lmin="' + l.id + '">' +
+                '<button class="icon-btn danger" data-rlesson="' + m.id + ':' + l.id + '">' + I.x + '</button></div>';
+            }).join('') +
+            '<button class="btn btn--ghost btn--sm" style="margin-top:6px;font-size:12px" data-addlesson="' + m.id + '">' + I.plus + ' Add lesson</button></div>';
+        }).join('') +
+        '<button class="btn btn--outline btn--sm" id="add-module">' + I.plus + ' Add module</button>';
+    }
+    openModal('Curriculum · ' + U.esc(c.title), body(),
+      '<button class="btn btn--outline btn--sm" id="cancel">Close</button><button class="btn btn--gold btn--sm" id="save-cur">Save curriculum</button>');
+
+    document.getElementById('cancel').onclick = closeModal;
+    document.getElementById('add-module').onclick = function () {
+      c.modules.push({ id: U.uid('m'), title: 'New module', lessons: [] });
+      S.save(); editCurriculum(c.id);
+    };
+    modal.querySelectorAll('[data-addlesson]').forEach(function (b) {
+      b.onclick = function () {
+        var m = c.modules.filter(function (x) { return x.id === b.dataset.addlesson; })[0];
+        m.lessons.push({ id: U.uid('l'), title: 'New lesson', type: 'video', min: 10, body: 'Lesson notes to be written.' });
+        S.save(); editCurriculum(c.id);
+      };
+    });
+    modal.querySelectorAll('[data-rmod]').forEach(function (b) {
+      b.onclick = function () {
+        c.modules = c.modules.filter(function (x) { return x.id !== b.dataset.rmod; });
+        S.save(); editCurriculum(c.id);
+      };
+    });
+    modal.querySelectorAll('[data-rlesson]').forEach(function (b) {
+      b.onclick = function () {
+        var parts = b.dataset.rlesson.split(':');
+        var m = c.modules.filter(function (x) { return x.id === parts[0]; })[0];
+        m.lessons = m.lessons.filter(function (l) { return l.id !== parts[1]; });
+        S.save(); editCurriculum(c.id);
+      };
+    });
+    document.getElementById('save-cur').onclick = function () {
+      modal.querySelectorAll('[data-mtitle]').forEach(function (i) {
+        var m = c.modules.filter(function (x) { return x.id === i.dataset.mtitle; })[0]; if (m) m.title = i.value;
+      });
+      modal.querySelectorAll('[data-ltitle]').forEach(function (i) {
+        c.modules.forEach(function (m) { m.lessons.forEach(function (l) { if (l.id === i.dataset.ltitle) l.title = i.value; }); });
+      });
+      modal.querySelectorAll('[data-lmin]').forEach(function (i) {
+        c.modules.forEach(function (m) { m.lessons.forEach(function (l) { if (l.id === i.dataset.lmin) l.min = Number(i.value) || 0; }); });
+      });
+      S.save(); closeModal(); Site.toast('Curriculum saved.', 'ok'); courses();
+    };
+  }
+
+  /* ---------- classes ---------- */
+  function classes() {
+    setTitle('Class schedule', 'Manage');
+    var list = S.sessions().slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    host.innerHTML =
+      '<div class="admin-toolbar"><div><h1 style="font-family:var(--f-display);font-size:23px">Class dates</h1>' +
+      '<p class="xs muted" style="margin-top:4px">Add, reschedule, cap or cancel any session. Changes appear on the public calendar immediately.</p></div>' +
+      '<button class="btn btn--gold btn--sm" id="add-class">' + I.plus + ' Add class date</button></div>' +
+      '<div class="card-w"><div class="card-w-body table-wrap"><table class="table"><thead><tr><th>Date</th><th>Course</th><th>City</th><th>Format</th><th>Seats</th><th>Status</th><th style="width:110px"></th></tr></thead><tbody>' +
+      list.map(function (s) {
+        var c = S.course(s.courseId);
+        return '<tr><td><b>' + U.fmtDate(s.date, { month: 'short', day: 'numeric', year: 'numeric' }) + '</b><div class="xs muted">' + U.fmtTime(s.start) + ' to ' + U.fmtTime(s.end) + '</div></td>' +
+          '<td>' + U.esc(c ? c.title.replace('NY Notary ', '') : 'Deleted course') + '</td>' +
+          '<td>' + U.esc(s.city) + '</td><td>' + (s.format === 'online' ? 'Online' : 'In person') + '</td>' +
+          '<td><b>' + s.seats + '</b><span class="xs muted">/' + s.seatsTotal + '</span></td>' +
+          '<td>' + (s.status === 'open' ? (s.seats <= 0 ? '<span class="tag tag--warn">Full</span>' : '<span class="tag tag--ok">Open</span>') : '<span class="tag tag--err">Cancelled</span>') + '</td>' +
+          '<td style="text-align:right;white-space:nowrap"><button class="icon-btn" data-edit="' + s.id + '" title="Edit">' + I.edit + '</button>' +
+          '<button class="icon-btn danger" data-del="' + s.id + '" title="Delete">' + I.trash + '</button></td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+
+    document.getElementById('add-class').onclick = function () { editClass(null); };
+    host.querySelectorAll('[data-edit]').forEach(function (b) { b.onclick = function () { editClass(b.dataset.edit); }; });
+    host.querySelectorAll('[data-del]').forEach(function (b) {
+      b.onclick = function () {
+        var s = S.session(b.dataset.del);
+        openModal('Remove class date', '<p class="small">Remove the session on <b>' + U.fmtDate(s.date) + '</b> in <b>' + U.esc(s.city) + '</b>? Registered students keep their enrollment and course access.</p>',
+          '<button class="btn btn--outline btn--sm" id="cancel">Cancel</button><button class="btn btn--gold btn--sm" id="confirm">Remove date</button>');
+        document.getElementById('cancel').onclick = closeModal;
+        document.getElementById('confirm').onclick = function () { S.deleteSession(s.id); closeModal(); Site.toast('Class date removed.', 'ok'); classes(); };
+      };
+    });
+  }
+
+  function editClass(id) {
+    var s = id ? S.session(id) : null;
+    var courseOpts = S.courses().map(function (c) { return '<option value="' + c.id + '"' + (s && s.courseId === c.id ? ' selected' : '') + '>' + U.esc(c.title) + '</option>'; }).join('');
+    openModal(s ? 'Edit class date' : 'Add class date',
+      '<div style="display:grid;gap:14px">' +
+      field('s-course', 'Course', courseOpts, 'select') +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+      field('s-date', 'Date', s ? s.date : U.ymd(U.addDays(new Date(), 14)), 'date') +
+      field('s-format', 'Format', '<option value="in-person"' + (!s || s.format === 'in-person' ? ' selected' : '') + '>In person</option><option value="online"' + (s && s.format === 'online' ? ' selected' : '') + '>Online</option>', 'select') +
+      field('s-start', 'Start time', s ? s.start : '09:00', 'time') +
+      field('s-end', 'End time', s ? s.end : '14:00', 'time') +
+      '</div>' +
+      field('s-city', 'City label', s ? s.city : 'Manhattan', 'text') +
+      field('s-location', 'Venue address or link', s ? s.location : '440 W 57th St, New York, NY 10019', 'text') +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+      field('s-total', 'Room capacity', s ? s.seatsTotal : 24, 'number') +
+      field('s-seats', 'Seats remaining', s ? s.seats : 24, 'number') +
+      '</div>' +
+      field('s-note', 'Note shown to students (optional)', s ? (s.note || '') : 'Breakfast and lunch included', 'text') +
+      field('s-status', 'Status', '<option value="open"' + (!s || s.status === 'open' ? ' selected' : '') + '>Open for registration</option><option value="cancelled"' + (s && s.status === 'cancelled' ? ' selected' : '') + '>Cancelled</option>', 'select') +
+      '</div>',
+      '<button class="btn btn--outline btn--sm" id="cancel">Cancel</button><button class="btn btn--gold btn--sm" id="save">' + (s ? 'Save changes' : 'Publish date') + '</button>');
+
+    document.getElementById('cancel').onclick = closeModal;
+    document.getElementById('save').onclick = function () {
+      var total = Number(document.getElementById('s-total').value) || 1;
+      var seats = Math.min(Number(document.getElementById('s-seats').value) || 0, total);
+      var data = {
+        courseId: document.getElementById('s-course').value,
+        date: document.getElementById('s-date').value,
+        format: document.getElementById('s-format').value,
+        start: document.getElementById('s-start').value,
+        end: document.getElementById('s-end').value,
+        city: document.getElementById('s-city').value.trim(),
+        location: document.getElementById('s-location').value.trim(),
+        seatsTotal: total, seats: seats,
+        note: document.getElementById('s-note').value.trim(),
+        status: document.getElementById('s-status').value
+      };
+      if (!data.date) { Site.toast('Pick a date.', 'err'); return; }
+      if (s) data.id = s.id;
+      S.upsertSession(data);
+      closeModal(); Site.toast(s ? 'Class date updated.' : 'Class date published.', 'ok'); classes();
+    };
+  }
+
+  /* ---------- students ---------- */
+  function students() {
+    setTitle('Students', 'Manage');
+    var list = S.load().students;
+    host.innerHTML =
+      '<div class="admin-toolbar"><div><h1 style="font-family:var(--f-display);font-size:23px">Registered students</h1>' +
+      '<p class="xs muted" style="margin-top:4px">' + list.length + ' accounts. Open a student to see enrollments and progress.</p></div>' +
+      '<input class="input" id="stu-search" placeholder="Search name, email or county" style="max-width:280px;padding:9px 12px;font-size:13px"></div>' +
+      '<div class="card-w"><div class="card-w-body table-wrap"><table class="table"><thead><tr><th>Student</th><th>County</th><th>Joined</th><th>Courses</th><th>Access</th><th style="width:90px"></th></tr></thead><tbody id="stu-rows"></tbody></table></div></div>';
+
+    function rows(term) {
+      var t = (term || '').toLowerCase();
+      document.getElementById('stu-rows').innerHTML = list.filter(function (s) {
+        return !t || (s.name + s.email + (s.county || '')).toLowerCase().indexOf(t) > -1;
+      }).map(function (s) {
+        var ens = S.myEnrollments(s.id);
+        return '<tr><td><div style="display:flex;gap:10px;align-items:center"><span class="side-av" style="width:28px;height:28px;font-size:11px;background:var(--navy)">' + U.initials(s.name) + '</span>' +
+          '<div><b>' + U.esc(s.name) + '</b><div class="xs muted">' + U.esc(s.email) + '</div></div></div></td>' +
+          '<td>' + U.esc(s.county || '—') + '</td>' +
+          '<td>' + U.fmtDate(s.joined.slice(0, 10), { month: 'short', day: 'numeric' }) + '</td>' +
+          '<td>' + ens.length + '</td>' +
+          '<td>' + (s.status === 'active' ? '<span class="tag tag--ok">Active</span>' : '<span class="tag tag--err">Suspended</span>') + '</td>' +
+          '<td style="text-align:right"><button class="icon-btn" data-view="' + s.id + '" title="View">' + I.arrow + '</button></td></tr>';
+      }).join('') || '<tr><td colspan="6" class="muted">No students match that search.</td></tr>';
+
+      document.querySelectorAll('[data-view]').forEach(function (b) { b.onclick = function () { viewStudent(b.dataset.view); }; });
+    }
+    rows('');
+    document.getElementById('stu-search').oninput = function (e) { rows(e.target.value); };
+  }
+
+  function viewStudent(id) {
+    var s = S.student(id);
+    var ens = S.myEnrollments(id);
+    var regs = S.load().registrations.filter(function (r) { return r.studentId === id; });
+    openModal(U.esc(s.name),
+      '<div style="display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--rule)">' +
+      '<span class="side-av" style="width:46px;height:46px;font-size:16px">' + U.initials(s.name) + '</span>' +
+      '<div><b class="small">' + U.esc(s.email) + '</b><p class="xs muted">' + U.esc(s.phone || 'No phone') + ' · ' + U.esc(s.county || 'No county') + '</p>' +
+      '<p class="xs muted">Joined ' + U.fmtDate(s.joined.slice(0, 10)) + '</p></div></div>' +
+      '<p class="kicker kicker--bare" style="margin-top:16px">Enrollments</p>' +
+      (ens.length ? ens.map(function (e) {
+        var c = S.course(e.courseId); var pct = S.progressPct(e);
+        return '<div style="padding:11px 0;border-bottom:1px solid var(--rule-soft)">' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;font-size:13px"><b style="font-weight:600">' + U.esc(c.title) + '</b><span class="mono">' + U.money(e.amount) + '</span></div>' +
+          '<div class="bar" style="margin-top:6px;height:4px"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="xs muted" style="margin-top:4px">' + pct + '% complete · ' + Object.keys(e.progress.lessons || {}).length + ' of ' + S.lessonCount(c.id) + ' lessons · ' + (e.sessionId ? U.fmtDate(S.session(e.sessionId).date, { month: 'short', day: 'numeric' }) : 'Self-paced') + '</div></div>';
+      }).join('') : '<p class="small muted">No enrollments.</p>') +
+      '<p class="kicker kicker--bare" style="margin-top:16px">Payment records</p>' +
+      (regs.length ? regs.map(function (r) {
+        return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--rule-soft)">' +
+          '<span class="mono">' + U.esc(r.ref) + '</span><span>' + U.fmtDate(r.created.slice(0, 10), { month: 'short', day: 'numeric' }) + '</span>' +
+          '<span class="mono">' + U.money(r.amount) + '</span><span class="tag tag--ok">' + r.status + '</span></div>';
+      }).join('') : '<p class="small muted">No payments.</p>'),
+      '<button class="btn btn--outline btn--sm" id="toggle-status">' + (s.status === 'active' ? 'Suspend access' : 'Restore access') + '</button>' +
+      '<button class="btn btn--gold btn--sm" id="close">Done</button>');
+
+    document.getElementById('close').onclick = closeModal;
+    document.getElementById('toggle-status').onclick = function () {
+      S.setStudentStatus(s.id, s.status === 'active' ? 'suspended' : 'active');
+      closeModal(); Site.toast('Student access updated.', 'ok'); students();
+    };
+  }
+
+  /* ---------- registrations ---------- */
+  function registrations() {
+    setTitle('Registrations', 'Manage');
+    var list = S.load().registrations.slice().sort(function (a, b) { return a.created < b.created ? 1 : -1; });
+    var total = list.reduce(function (a, r) { return a + Number(r.amount); }, 0);
+    host.innerHTML =
+      '<div class="admin-toolbar"><div><h1 style="font-family:var(--f-display);font-size:23px">Registrations and payments</h1>' +
+      '<p class="xs muted" style="margin-top:4px">' + list.length + ' records · ' + U.money(total) + ' simulated revenue</p></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><select class="select" id="reg-filter" style="padding:9px 12px;font-size:13px;width:auto">' +
+      '<option value="all">All courses</option>' + S.courses().map(function (c) { return '<option value="' + c.id + '">' + U.esc(c.title.replace('NY Notary ', '')) + '</option>'; }).join('') + '</select>' +
+      '<button class="btn btn--outline btn--sm" id="export">' + I.download + ' Export CSV</button></div></div>' +
+      '<div class="card-w"><div class="card-w-body table-wrap"><table class="table"><thead><tr><th>Reference</th><th>Student</th><th>Course</th><th>Session</th><th>Date</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody id="reg-rows"></tbody></table></div></div>' +
+      '<p class="xs muted" style="margin-top:12px">Payments are simulated. In production this table is fed by Stripe webhooks, and the export matches the school accounting format.</p>';
+
+    function rows(filter) {
+      var shown = list.filter(function (r) { return filter === 'all' || r.courseId === filter; });
+      document.getElementById('reg-rows').innerHTML = shown.map(function (r) {
+        var c = S.course(r.courseId); var s = r.sessionId ? S.session(r.sessionId) : null;
+        return '<tr><td class="mono xs">' + U.esc(r.ref) + '</td>' +
+          '<td><b>' + U.esc(r.name) + '</b><div class="xs muted">' + U.esc(r.email) + '</div></td>' +
+          '<td>' + U.esc(c ? c.title.replace('NY Notary ', '') : '—') + '</td>' +
+          '<td class="xs">' + (s ? U.fmtDate(s.date, { month: 'short', day: 'numeric' }) + ' · ' + U.esc(s.city) : 'Self-paced') + '</td>' +
+          '<td class="xs">' + U.fmtDate(r.created.slice(0, 10), { month: 'short', day: 'numeric' }) + '</td>' +
+          '<td class="num">' + U.money(r.amount) + '</td>' +
+          '<td><span class="tag tag--ok">' + U.esc(r.status) + '</span></td></tr>';
+      }).join('') || '<tr><td colspan="7" class="muted">No registrations for that course yet.</td></tr>';
+    }
+    rows('all');
+    document.getElementById('reg-filter').onchange = function (e) { rows(e.target.value); };
+    document.getElementById('export').onclick = function () {
+      var head = ['Reference', 'Name', 'Email', 'Phone', 'Course', 'Session date', 'Amount', 'Status', 'Created'];
+      var lines = [head.join(',')].concat(list.map(function (r) {
+        var c = S.course(r.courseId); var s = r.sessionId ? S.session(r.sessionId) : null;
+        return [r.ref, r.name, r.email, r.phone, c ? c.title : '', s ? s.date : 'self-paced', r.amount, r.status, r.created.slice(0, 10)]
+          .map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+      }));
+      var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ny-notary-registrations.csv';
+      a.click();
+      Site.toast('CSV exported.', 'ok');
+    };
+  }
+
+  /* ---------- content ---------- */
+  function content() {
+    setTitle('Website content', 'Manage');
+    var st = S.load();
+    host.innerHTML =
+      '<div class="admin-toolbar"><div><h1 style="font-family:var(--f-display);font-size:23px">Website content</h1>' +
+      '<p class="xs muted" style="margin-top:4px">Everything here publishes to the public site the moment you save.</p></div></div>' +
+      '<div class="tabs" id="content-tabs">' +
+      '<button class="tab active" data-tab="faq">FAQs</button>' +
+      '<button class="tab" data-tab="home">Homepage</button>' +
+      '<button class="tab" data-tab="reviews">Testimonials</button>' +
+      '<button class="tab" data-tab="contact">Contact details</button></div>' +
+
+      '<section class="admin-section active" id="sec-faq">' +
+      '<div class="admin-toolbar"><p class="small muted">' + st.faqs.length + ' questions across ' + [...new Set(st.faqs.map(function (f) { return f.cat; }))].length + ' categories.</p>' +
+      '<button class="btn btn--gold btn--sm" id="add-faq">' + I.plus + ' Add question</button></div>' +
+      '<div class="card-w"><div class="card-w-body"><div id="faq-rows"></div></div></div></section>' +
+
+      '<section class="admin-section" id="sec-home">' +
+      '<div class="card-w"><div class="card-w-body">' +
+      '<div style="display:grid;gap:14px">' +
+      field('h-headline', 'Homepage headline', st.settings.heroHeadline, 'textarea') +
+      field('h-announce', 'Announcement strip', st.settings.announcement, 'textarea') +
+      field('h-abouthead', 'About page heading', st.settings.aboutHeading, 'text') +
+      field('h-aboutbody', 'About page introduction', st.settings.aboutBody, 'textarea') +
+      '<div><button class="btn btn--gold btn--sm" id="save-home">Publish changes</button></div>' +
+      '</div></div></div>' +
+      '<p class="xs muted" style="margin-top:12px">The headline appears in the homepage hero. Keep it under about 70 characters so it holds two lines.</p></section>' +
+
+      '<section class="admin-section" id="sec-reviews">' +
+      '<div class="admin-toolbar"><p class="small muted">' + st.testimonials.length + ' testimonials in rotation.</p>' +
+      '<button class="btn btn--gold btn--sm" id="add-test">' + I.plus + ' Add testimonial</button></div>' +
+      '<div class="card-w"><div class="card-w-body"><div id="test-rows"></div></div></div></section>' +
+
+      '<section class="admin-section" id="sec-contact">' +
+      '<div class="card-w"><div class="card-w-body"><div style="display:grid;gap:14px;grid-template-columns:1fr 1fr">' +
+      field('k-phone', 'Office phone', st.settings.phone, 'text') +
+      field('k-alt', 'Class hotline', st.settings.phoneAlt, 'text') +
+      field('k-email', 'Email', st.settings.email, 'email') +
+      field('k-fax', 'Fax', st.settings.fax, 'text') +
+      field('k-address', 'Office address', st.settings.address, 'text') +
+      field('k-mailing', 'Mailing address', st.settings.mailing, 'text') +
+      '</div><div style="margin-top:16px"><button class="btn btn--gold btn--sm" id="save-contact">Save contact details</button></div></div></div></section>';
+
+    document.querySelectorAll('#content-tabs .tab').forEach(function (t) {
+      t.onclick = function () {
+        document.querySelectorAll('#content-tabs .tab').forEach(function (x) { x.classList.remove('active'); });
+        document.querySelectorAll('.admin-section').forEach(function (x) { x.classList.remove('active'); });
+        t.classList.add('active');
+        document.getElementById('sec-' + t.dataset.tab).classList.add('active');
+      };
+    });
+
+    function faqRows() {
+      document.getElementById('faq-rows').innerHTML = S.load().faqs.map(function (f) {
+        return '<div style="display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--rule-soft)">' +
+          '<div style="flex:1"><span class="tag" style="font-size:10px">' + U.esc(f.cat) + '</span>' +
+          '<b class="small" style="display:block;margin-top:6px">' + U.esc(f.q) + '</b>' +
+          '<p class="xs muted" style="margin-top:3px">' + U.esc(f.a.slice(0, 130)) + (f.a.length > 130 ? '…' : '') + '</p></div>' +
+          '<button class="icon-btn" data-efaq="' + f.id + '">' + I.edit + '</button>' +
+          '<button class="icon-btn danger" data-dfaq="' + f.id + '">' + I.trash + '</button></div>';
+      }).join('');
+      document.querySelectorAll('[data-efaq]').forEach(function (b) { b.onclick = function () { editFaq(b.dataset.efaq); }; });
+      document.querySelectorAll('[data-dfaq]').forEach(function (b) {
+        b.onclick = function () {
+          S.deleteFaq(b.dataset.dfaq); Site.toast('Question removed from the site.', 'ok'); content();
+        };
+      });
+    }
+    faqRows();
+
+    function editFaq(id) {
+      var f = id ? S.load().faqs.filter(function (x) { return x.id === id; })[0] : null;
+      var cats = ['Enrolling', 'Requirements', 'The exam', 'Schedules', 'Online learning', 'Payment', 'Your account', 'Completion'];
+      openModal(f ? 'Edit question' : 'New question',
+        '<div style="display:grid;gap:14px">' +
+        field('f-cat', 'Category', cats.map(function (c) { return '<option' + (f && f.cat === c ? ' selected' : '') + '>' + c + '</option>'; }).join(''), 'select') +
+        field('f-q', 'Question', f ? f.q : '', 'text') +
+        field('f-a', 'Answer', f ? f.a : '', 'textarea') + '</div>',
+        '<button class="btn btn--outline btn--sm" id="cancel">Cancel</button><button class="btn btn--gold btn--sm" id="save">' + (f ? 'Save and publish' : 'Add question') + '</button>');
+      document.getElementById('cancel').onclick = closeModal;
+      document.getElementById('save').onclick = function () {
+        var q = document.getElementById('f-q').value.trim(), a = document.getElementById('f-a').value.trim();
+        if (!q || !a) { Site.toast('A question needs both parts.', 'err'); return; }
+        var data = { cat: document.getElementById('f-cat').value, q: q, a: a };
+        if (f) data.id = f.id;
+        S.upsertFaq(data);
+        closeModal(); Site.toast('FAQ published to the website.', 'ok'); content();
+      };
+    }
+    document.getElementById('add-faq').onclick = function () { editFaq(null); };
+
+    document.getElementById('save-home').onclick = function () {
+      S.updateSettings({
+        heroHeadline: document.getElementById('h-headline').value.trim(),
+        announcement: document.getElementById('h-announce').value.trim(),
+        aboutHeading: document.getElementById('h-abouthead').value.trim(),
+        aboutBody: document.getElementById('h-aboutbody').value.trim()
+      });
+      Site.toast('Homepage content published.', 'ok');
+    };
+    document.getElementById('save-contact').onclick = function () {
+      S.updateSettings({
+        phone: document.getElementById('k-phone').value.trim(),
+        phoneAlt: document.getElementById('k-alt').value.trim(),
+        email: document.getElementById('k-email').value.trim(),
+        fax: document.getElementById('k-fax').value.trim(),
+        address: document.getElementById('k-address').value.trim(),
+        mailing: document.getElementById('k-mailing').value.trim()
+      });
+      Site.toast('Contact details updated site-wide.', 'ok');
+    };
+
+    function testRows() {
+      document.getElementById('test-rows').innerHTML = S.load().testimonials.map(function (t) {
+        return '<div style="display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--rule-soft)">' +
+          '<div style="flex:1"><b class="small">' + U.esc(t.name) + ' <span class="xs muted" style="font-weight:400">· ' + U.esc(t.location) + '</span></b>' +
+          '<p class="xs muted" style="margin-top:3px">' + U.esc(t.quote.slice(0, 130)) + '…</p></div>' +
+          '<button class="icon-btn" data-etest="' + t.id + '">' + I.edit + '</button>' +
+          '<button class="icon-btn danger" data-dtest="' + t.id + '">' + I.trash + '</button></div>';
+      }).join('');
+      document.querySelectorAll('[data-etest]').forEach(function (b) { b.onclick = function () { editTest(b.dataset.etest); }; });
+      document.querySelectorAll('[data-dtest]').forEach(function (b) {
+        b.onclick = function () { S.deleteTestimonial(b.dataset.dtest); Site.toast('Testimonial removed.', 'ok'); content(); };
+      });
+    }
+    testRows();
+
+    function editTest(id) {
+      var t = id ? S.load().testimonials.filter(function (x) { return x.id === id; })[0] : null;
+      openModal(t ? 'Edit testimonial' : 'New testimonial',
+        '<div style="display:grid;gap:14px">' +
+        field('t-name', 'Student name', t ? t.name : '', 'text') +
+        field('t-loc', 'Location', t ? t.location : '', 'text') +
+        field('t-course', 'Course taken', t ? t.course : 'Online licensing class', 'text') +
+        field('t-quote', 'Quote', t ? t.quote : '', 'textarea') + '</div>',
+        '<button class="btn btn--outline btn--sm" id="cancel">Cancel</button><button class="btn btn--gold btn--sm" id="save">Save</button>');
+      document.getElementById('cancel').onclick = closeModal;
+      document.getElementById('save').onclick = function () {
+        var data = {
+          name: document.getElementById('t-name').value.trim(),
+          location: document.getElementById('t-loc').value.trim(),
+          course: document.getElementById('t-course').value.trim(),
+          quote: document.getElementById('t-quote').value.trim()
+        };
+        if (!data.name || !data.quote) { Site.toast('Name and quote are required.', 'err'); return; }
+        if (t) data.id = t.id;
+        S.upsertTestimonial(data);
+        closeModal(); Site.toast('Testimonial saved.', 'ok'); content();
+      };
+    }
+    document.getElementById('add-test').onclick = function () { editTest(null); };
+  }
+
+  /* ---------- settings ---------- */
+  function settings() {
+    setTitle('Settings', 'Manage');
+    host.innerHTML =
+      '<div class="grid-2" style="align-items:start">' +
+      '<div class="card-w"><div class="card-w-head"><h2>Demo controls</h2></div><div class="card-w-body">' +
+      '<p class="small muted">Reset puts courses, students, class dates, FAQs and payments back to the seeded demo state. Useful between client presentations.</p>' +
+      '<button class="btn btn--gold btn--sm" style="margin-top:14px" id="reset-demo">Reset demo data</button></div></div>' +
+      '<div class="card-w"><div class="card-w-head"><h2>Production notes</h2></div><div class="card-w-body">' +
+      '<ul style="display:grid;gap:10px;font-size:13px;color:var(--muted)">' +
+      '<li style="display:flex;gap:9px">' + I.checkCircle + '<span>Authentication: replace the browser session with a hosted identity provider and role claims.</span></li>' +
+      '<li style="display:flex;gap:9px">' + I.checkCircle + '<span>Payments: Stripe Checkout and webhooks; card data never touches this application.</span></li>' +
+      '<li style="display:flex;gap:9px">' + I.checkCircle + '<span>Records: PostgreSQL tables for students, courses, sessions, enrollments and payments.</span></li>' +
+      '<li style="display:flex;gap:9px">' + I.checkCircle + '<span>Email: transactional confirmations and password resets from the school domain.</span></li>' +
+      '</ul></div></div></div>';
+    document.getElementById('reset-demo').onclick = function () {
+      openModal('Reset demo data', '<p class="small">This clears every change made in this browser session and restores the seeded demo content. Student and admin logins return to the defaults.</p>',
+        '<button class="btn btn--outline btn--sm" id="cancel">Cancel</button><button class="btn btn--gold btn--sm" id="confirm">Reset everything</button>');
+      document.getElementById('cancel').onclick = closeModal;
+      document.getElementById('confirm').onclick = function () {
+        S.reset(); closeModal(); Site.toast('Demo data reset.', 'ok'); location.hash = '#overview'; location.reload();
+      };
+    };
+  }
+
+  function render() {
+    side();
+    ({ overview: overview, courses: courses, classes: classes, students: students, registrations: registrations, content: content, settings: settings })[current]();
+  }
+
+  window.addEventListener('hashchange', function () {
+    current = (location.hash || '#overview').slice(1);
+    if (!NAV.some(function (n) { return n.id === current; })) current = 'overview';
+    render(); window.scrollTo({ top: 0 });
+  });
+
+  document.getElementById('sign-out').onclick = function () { S.logout(); location.href = 'index.html'; };
+  var toggle = document.getElementById('side-toggle');
+  if (window.innerWidth <= 900) toggle.style.display = 'grid';
+  toggle.onclick = function () { document.getElementById('app-side').classList.toggle('open'); };
+  window.addEventListener('resize', function () {
+    toggle.style.display = window.innerWidth <= 900 ? 'grid' : 'none';
+    if (window.innerWidth > 900) document.getElementById('app-side').classList.remove('open');
+  });
+
+  render();
+});
+</script>
+</body>
+</html>

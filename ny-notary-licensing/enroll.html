@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enroll | NY Notary Licensing Classes</title>
+<meta name="description" content="Register for a New York notary licensing class. Choose a course, pick a session, create your student account and complete demo checkout.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="stepper" id="stepper">
+      <div class="stepdot active" data-s="1"><i>1</i><span>Course and date</span></div>
+      <div class="stepdot" data-s="2"><i>2</i><span>Your details</span></div>
+      <div class="stepdot" data-s="3"><i>3</i><span>Review</span></div>
+      <div class="stepdot" data-s="4"><i>4</i><span>Payment</span></div>
+      <div class="stepdot" data-s="5"><i>5</i><span>Confirmation</span></div>
+    </div>
+
+    <div class="aside-layout" id="enroll-layout">
+      <div id="stage"></div>
+      <aside class="sticky" id="summary"></aside>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = Store, U = S.util, I = Site.icons;
+  var state = {
+    step: 1,
+    courseId: Site.qs('course') || null,
+    sessionId: Site.qs('session') || null,
+    form: { name: '', email: '', phone: '', county: '', password: '', card: '', exp: '', cvc: '', cardName: '' },
+    result: null
+  };
+
+  var stage = document.getElementById('stage');
+  var summary = document.getElementById('summary');
+  var layout = document.getElementById('enroll-layout');
+
+  if (!state.courseId) {
+    var first = S.courses().filter(function (c) { return c.status === 'published'; })[0];
+    if (first) state.courseId = first.id;
+  }
+
+  function course() { return S.course(state.courseId); }
+  function session() { return state.sessionId ? S.session(state.sessionId) : null; }
+  function price() { var c = course(); return c ? c.price : 0; }
+
+  function stepper() {
+    document.querySelectorAll('.stepdot').forEach(function (d) {
+      var n = +d.dataset.s;
+      d.classList.toggle('active', n === state.step);
+      d.classList.toggle('done', n < state.step);
+      d.querySelector('i').innerHTML = n < state.step ? '✓' : n;
+    });
+  }
+
+  function renderSummary() {
+    var c = course(), s = session();
+    if (state.step === 5) { summary.innerHTML = ''; summary.style.display = 'none'; layout.style.gridTemplateColumns = '1fr'; return; }
+    summary.style.display = '';
+    layout.style.gridTemplateColumns = '';
+    summary.innerHTML = '<div class="panel" style="padding:0;overflow:hidden">' +
+      (c ? '<img src="' + c.image + '" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover">' : '') +
+      '<div style="padding:20px">' +
+      '<p class="kicker kicker--bare">Order summary</p>' +
+      '<h3 class="h-sm" style="margin-top:10px;font-size:16px;font-family:var(--f-ui);font-weight:600">' + (c ? U.esc(c.title) : 'Choose a course') + '</h3>' +
+      (s ? '<p class="xs muted" style="margin-top:5px">' + U.fmtDate(s.date, { weekday: 'short', month: 'long', day: 'numeric' }) + ' · ' + U.fmtTime(s.start) + ' to ' + U.fmtTime(s.end) + '<br>' + U.esc(s.city) + '</p>'
+         : (c && c.format.indexOf('Online') === 0 ? '<p class="xs muted" style="margin-top:5px">Self-paced, starts immediately</p>' : '')) +
+      '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rule-soft);display:grid;gap:8px;font-size:13px">' +
+      '<div style="display:flex;justify-content:space-between"><span class="muted">Course fee</span><span class="mono">' + U.money(price()) + '</span></div>' +
+      '<div style="display:flex;justify-content:space-between"><span class="muted">Association membership</span><span class="mono">Included</span></div>' +
+      '<div style="display:flex;justify-content:space-between"><span class="muted">Processing</span><span class="mono">$0.00</span></div>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)">' +
+      '<b class="small">Total due today</b><span class="serif" style="font-size:24px">' + U.money(price()) + '</span></div>' +
+      '<div class="form-note" style="margin-top:16px">' + I.info + '<span>Demo checkout. No card is charged and no card data is stored.</span></div>' +
+      '</div></div>';
+  }
+
+  function render() {
+    stepper(); renderSummary();
+    if (state.step === 1) return step1();
+    if (state.step === 2) return step2();
+    if (state.step === 3) return step3();
+    if (state.step === 4) return step4();
+    return step5();
+  }
+
+  /* ---------- step 1 ---------- */
+  function step1() {
+    var courses = S.courses().filter(function (c) { return c.status === 'published'; });
+    var c = course();
+    var sessions = c ? S.sessionsFor(c.id) : [];
+
+    stage.innerHTML = '<div class="panel">' +
+      '<p class="kicker kicker--bare">Step 1 of 4</p>' +
+      '<h1 class="h-md" style="margin-top:12px">Choose your course and date.</h1>' +
+      '<p class="small muted" style="margin-top:8px">Live seminars are capped per room. Online courses start the moment you finish checkout.</p>' +
+      '<div style="display:grid;gap:10px;margin-top:22px" id="course-pick">' +
+      courses.map(function (x) {
+        return '<label style="display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid ' + (x.id === state.courseId ? 'var(--gold)' : 'var(--rule)') + ';border-radius:var(--r-1);cursor:pointer;background:' + (x.id === state.courseId ? 'rgba(169,125,41,.05)' : 'var(--white)') + '">' +
+          '<input type="radio" name="course" value="' + x.id + '"' + (x.id === state.courseId ? ' checked' : '') + ' style="margin-top:4px;accent-color:var(--gold)">' +
+          '<span style="flex:1"><b class="small" style="display:block;font-size:14.5px">' + U.esc(x.title) + '</b>' +
+          '<span class="xs muted" style="display:block;margin-top:3px">' + U.esc(x.format) + ' · ' + U.esc(x.duration) + ' · ' + S.lessonCount(x.id) + ' lessons</span></span>' +
+          '<span class="serif" style="font-size:19px">' + U.money(x.price) + '</span></label>';
+      }).join('') + '</div>' +
+
+      '<div id="session-block" style="margin-top:24px"></div>' +
+      '<div style="display:flex;justify-content:flex-end;margin-top:26px"><button class="btn btn--gold btn--lg" id="to-2">Continue to your details</button></div>' +
+      '</div>';
+
+    function renderSessions() {
+      var cid = state.courseId;
+      var list = S.sessionsFor(cid);
+      var block = document.getElementById('session-block');
+      if (!list.length) {
+        block.innerHTML = '<p class="kicker kicker--bare">Dates</p>' +
+          '<div class="form-note" style="margin-top:12px">' + I.info + '<span>This course is self-paced, so there is no date to pick. Access opens at checkout.</span></div>';
+        state.sessionId = null; renderSummary(); return;
+      }
+      block.innerHTML = '<p class="kicker kicker--bare">Pick a session</p>' +
+        '<div style="display:grid;gap:9px;margin-top:12px">' +
+        list.map(function (s) {
+          var left = S.seatsLeft(s);
+          var disabled = left <= 0;
+          var sel = s.id === state.sessionId;
+          return '<label style="display:flex;gap:13px;align-items:center;padding:14px;border:1px solid ' + (sel ? 'var(--gold)' : 'var(--rule)') + ';border-radius:var(--r-1);cursor:' + (disabled ? 'not-allowed' : 'pointer') + ';background:' + (sel ? 'rgba(169,125,41,.05)' : 'var(--white)') + ';opacity:' + (disabled ? '.55' : '1') + '">' +
+            '<input type="radio" name="session" value="' + s.id + '"' + (sel ? ' checked' : '') + (disabled ? ' disabled' : '') + ' style="accent-color:var(--gold)">' +
+            '<span style="flex:1"><b class="small" style="display:block;font-size:14px">' + U.fmtDate(s.date, { weekday: 'long', month: 'long', day: 'numeric' }) + '</b>' +
+            '<span class="xs muted">' + U.fmtTime(s.start) + ' to ' + U.fmtTime(s.end) + ' · ' + U.esc(s.city) + ' · ' + (s.format === 'online' ? 'Live webinar' : 'In person') + '</span>' +
+            (s.note ? '<span class="xs" style="display:block;color:var(--gold);margin-top:2px">' + U.esc(s.note) + '</span>' : '') + '</span>' +
+            '<span class="tag ' + (disabled ? 'tag--err' : (left < 5 ? 'tag--warn' : 'tag--ok')) + '">' + (disabled ? 'Full' : left + ' left') + '</span></label>';
+        }).join('') + '</div>';
+    }
+
+    renderSessions();
+
+    stage.querySelector('#course-pick').addEventListener('change', function (e) {
+      if (e.target.name !== 'course') return;
+      state.courseId = e.target.value;
+      state.sessionId = null;
+      var firstOpen = S.sessionsFor(state.courseId)[0];
+      if (firstOpen) state.sessionId = firstOpen.id;
+      render();
+    });
+    document.getElementById('session-block').addEventListener('change', function (e) {
+      if (e.target.name !== 'session') return;
+      state.sessionId = e.target.value; render();
+    });
+    document.getElementById('to-2').onclick = function () {
+      if (!state.courseId) { Site.toast('Choose a course first.', 'err'); return; }
+      if (S.sessionsFor(state.courseId).length && !state.sessionId) { Site.toast('Pick a session date.', 'err'); return; }
+      state.step = 2; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  }
+
+  /* ---------- step 2 ---------- */
+  function step2() {
+    var existing = null;
+    if (state.form.email) {
+      var e = state.form.email.trim().toLowerCase();
+      existing = S.load().students.filter(function (x) { return x.email.toLowerCase() === e; })[0] || null;
+    }
+    var f = state.form;
+    stage.innerHTML = '<div class="panel">' +
+      '<p class="kicker kicker--bare">Step 2 of 4</p>' +
+      '<h1 class="h-md" style="margin-top:12px">Who is taking the class?</h1>' +
+      '<p class="small muted" style="margin-top:8px">This creates your student account, where your course and progress live.</p>' +
+      '<form id="details" novalidate style="margin-top:22px"><div class="form-grid">' +
+      field('name', 'Full name', 'text', f.name, 'name', true) +
+      field('email', 'Email address', 'email', f.email, 'email', true, 'This becomes your login.') +
+      field('phone', 'Phone', 'tel', f.phone, 'tel', true) +
+      '<div class="field"><label for="f-county">County</label>' +
+      '<select class="select" id="f-county" name="county"><option value="">Select your county</option>' +
+      ['New York','Kings','Queens','Bronx','Richmond','Nassau','Suffolk','Westchester','Albany','Erie','Monroe','Onondaga','Dutchess','Orange','Rockland','Other'].map(function (x) {
+        return '<option' + (f.county === x ? ' selected' : '') + '>' + x + '</option>';
+      }).join('') + '</select><span class="err-msg">Please choose a county.</span></div>' +
+      field('password', existing ? 'Your password' : 'Create a password', 'password', f.password, 'new-password', true, existing ? 'We found your account. Enter your password to add this course.' : 'At least 6 characters. You will use it to sign in.') +
+      '<div class="span-2" id="account-note"></div>' +
+      '<div class="span-2"><label class="check"><input type="checkbox" id="agree" checked><span>I understand the class fee is not refundable once course materials are accessed, and that this demo does not charge a card.</span></label></div>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;gap:12px;margin-top:24px">' +
+      '<button type="button" class="btn btn--outline" id="back-1">Back</button>' +
+      '<button type="submit" class="btn btn--gold btn--lg">Review registration</button></div></form></div>';
+
+    var note = document.getElementById('account-note');
+    function checkExisting() {
+      var em = document.getElementById('f-email').value.trim().toLowerCase();
+      var found = S.load().students.filter(function (x) { return x.email.toLowerCase() === em; })[0];
+      if (found) {
+        note.innerHTML = '<div class="form-note">' + I.info + '<span><b>Welcome back, ' + U.esc(found.name.split(' ')[0]) + '.</b> That email already has a student account. Enter its password above and this course will be added to it.</span></div>';
+      } else if (em) {
+        note.innerHTML = '<div class="form-note" style="background:rgba(11,26,43,.04);border-color:var(--rule);color:var(--muted)">' + I.info + '<span>A new student account will be created with this email.</span></div>';
+      } else note.innerHTML = '';
+    }
+    document.getElementById('f-email').addEventListener('blur', checkExisting);
+    checkExisting();
+
+    function field(name, label, type, val, ac, req, hint) {
+      return '<div class="field"><label for="f-' + name + '">' + label + (req ? '' : ' <span class="hint">(optional)</span>') + '</label>' +
+        '<input class="input" id="f-' + name + '" name="' + name + '" type="' + type + '" autocomplete="' + ac + '" value="' + U.esc(val) + '">' +
+        (hint ? '<span class="hint">' + hint + '</span>' : '') +
+        '<span class="err-msg">Please check this field.</span></div>';
+    }
+
+    document.getElementById('back-1').onclick = function () { state.step = 1; render(); };
+    document.getElementById('details').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var ok = true;
+      ['name', 'email', 'phone', 'password'].forEach(function (k) {
+        var el = document.getElementById('f-' + k);
+        var val = el.value.trim();
+        var valid = val.length > 0;
+        if (k === 'email') valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+        if (k === 'password') valid = val.length >= 6;
+        if (k === 'phone') valid = val.replace(/\D/g, '').length >= 10;
+        el.closest('.field').classList.toggle('err', !valid);
+        if (!valid) ok = false;
+        state.form[k] = val;
+      });
+      var county = document.getElementById('f-county');
+      if (!county.value) { county.closest('.field').classList.add('err'); ok = false; }
+      state.form.county = county.value;
+      if (!document.getElementById('agree').checked) { Site.toast('Please accept the enrollment terms.', 'err'); ok = false; }
+
+      if (ok) {
+        var em = state.form.email.toLowerCase();
+        var found = S.load().students.filter(function (x) { return x.email.toLowerCase() === em; })[0];
+        if (found && found.password !== state.form.password) {
+          document.getElementById('f-password').closest('.field').classList.add('err');
+          Site.toast('That password does not match the account on file.', 'err');
+          return;
+        }
+        state.step = 3; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else Site.toast('Check the highlighted fields.', 'err');
+    });
+  }
+
+  /* ---------- step 3 ---------- */
+  function step3() {
+    var c = course(), s = session(), f = state.form;
+    stage.innerHTML = '<div class="panel">' +
+      '<p class="kicker kicker--bare">Step 3 of 4</p>' +
+      '<h1 class="h-md" style="margin-top:12px">Check the details before paying.</h1>' +
+      '<div style="display:grid;gap:0;margin-top:22px">' +
+      row('Course', c.title) +
+      row('Format', c.format + ' · ' + c.duration) +
+      row('Session', s ? U.fmtDate(s.date, { weekday: 'long', month: 'long', day: 'numeric' }) + ', ' + U.fmtTime(s.start) + ' to ' + U.fmtTime(s.end) : 'Self-paced, start any time') +
+      row('Location', s ? s.city + ', ' + s.location : 'Online, any device') +
+      row('Student', f.name) +
+      row('Email (login)', f.email) +
+      row('Phone', f.phone) +
+      row('County', f.county) +
+      row('Fee', U.money(price())) +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;gap:12px;margin-top:26px">' +
+      '<button class="btn btn--outline" id="back-2">Edit details</button>' +
+      '<button class="btn btn--gold btn--lg" id="to-4">Continue to payment</button></div></div>';
+    document.getElementById('back-2').onclick = function () { state.step = 2; render(); };
+    document.getElementById('to-4').onclick = function () { state.step = 4; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  }
+
+  function row(k, v) {
+    return '<div style="display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--rule-soft);font-size:14px">' +
+      '<span class="muted">' + k + '</span><span style="text-align:right;max-width:60%">' + U.esc(v) + '</span></div>';
+  }
+
+  /* ---------- step 4 ---------- */
+  function step4() {
+    var f = state.form;
+    stage.innerHTML = '<div class="panel">' +
+      '<p class="kicker kicker--bare">Step 4 of 4</p>' +
+      '<h1 class="h-md" style="margin-top:12px">Payment</h1>' +
+      '<p class="small muted" style="margin-top:8px">Card payments are simulated in this demonstration. Nothing is charged and no card details are stored.</p>' +
+      '<div class="form-note" style="margin-top:16px">' + I.shield + '<span><b>Demo mode.</b> Use the button below to fill a test card. In production this screen connects to Stripe, and card data never touches this site.</span></div>' +
+      '<form id="pay" novalidate style="margin-top:20px"><div class="form-grid">' +
+      '<div class="span-2 field"><label for="p-card">Card number</label>' +
+      '<input class="input mono" id="p-card" inputmode="numeric" placeholder="4242 4242 4242 4242" value="' + U.esc(f.card) + '">' +
+      '<span class="err-msg">Enter a 16-digit test card number.</span></div>' +
+      '<div class="field"><label for="p-exp">Expiry</label><input class="input mono" id="p-exp" placeholder="MM/YY" value="' + U.esc(f.exp) + '"><span class="err-msg">Use MM/YY.</span></div>' +
+      '<div class="field"><label for="p-cvc">CVC</label><input class="input mono" id="p-cvc" placeholder="123" value="' + U.esc(f.cvc) + '"><span class="err-msg">3 or 4 digits.</span></div>' +
+      '<div class="span-2 field"><label for="p-name">Name on card</label><input class="input" id="p-name" value="' + U.esc(f.cardName || state.form.name) + '"><span class="err-msg">Enter the name on the card.</span></div>' +
+      '</div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
+      '<button type="button" class="btn btn--outline btn--sm" id="fill-demo">Use demo card</button>' +
+      '<span class="xs muted" style="align-self:center">Visa test card, no charge</span></div>' +
+      '<div style="display:flex;justify-content:space-between;gap:12px;margin-top:26px">' +
+      '<button type="button" class="btn btn--outline" id="back-3">Back</button>' +
+      '<button type="submit" class="btn btn--gold btn--lg">Pay ' + U.money(price()) + ' and enroll</button></div></form></div>';
+
+    document.getElementById('back-3').onclick = function () { state.step = 3; render(); };
+    document.getElementById('fill-demo').onclick = function () {
+      document.getElementById('p-card').value = '4242 4242 4242 4242';
+      document.getElementById('p-exp').value = '12/28';
+      document.getElementById('p-cvc').value = '123';
+      document.getElementById('p-name').value = state.form.name;
+      Site.toast('Demo card filled.', 'ok');
+    };
+
+    document.getElementById('pay').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var card = document.getElementById('p-card'), exp = document.getElementById('p-exp'),
+          cvc = document.getElementById('p-cvc'), nm = document.getElementById('p-name');
+      var ok = true;
+      var cardOk = card.value.replace(/\D/g, '').length >= 15;
+      card.closest('.field').classList.toggle('err', !cardOk); if (!cardOk) ok = false;
+      var expOk = /^(0[1-9]|1[0-2])\/?\d{2}$/.test(exp.value.trim());
+      exp.closest('.field').classList.toggle('err', !expOk); if (!expOk) ok = false;
+      var cvcOk = /^\d{3,4}$/.test(cvc.value.trim());
+      cvc.closest('.field').classList.toggle('err', !cvcOk); if (!cvcOk) ok = false;
+      var nmOk = nm.value.trim().length > 2;
+      nm.closest('.field').classList.toggle('err', !nmOk); if (!nmOk) ok = false;
+      if (!ok) { Site.toast('Check the card fields.', 'err'); return; }
+
+      var last4 = card.value.replace(/\D/g, '').slice(-4);
+      var res = S.register({
+        courseId: state.courseId, sessionId: state.sessionId,
+        name: state.form.name, email: state.form.email, phone: state.form.phone,
+        county: state.form.county, password: state.form.password, last4: last4, amount: price()
+      });
+      if (!res.ok) { Site.toast(res.error, 'err'); return; }
+      state.result = res; state.step = 5; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- step 5 ---------- */
+  function step5() {
+    var r = state.result, c = S.course(r.registration.courseId), s = r.session;
+    stage.innerHTML = '<div style="max-width:760px">' +
+      '<div style="display:flex;align-items:center;gap:12px"><span style="width:44px;height:44px;border-radius:50%;background:rgba(31,107,74,.12);color:var(--ok);display:grid;place-items:center">' + I.check + '</span>' +
+      '<div><p class="kicker kicker--bare">Registration complete</p><h1 class="h-lg" style="margin-top:4px;font-size:clamp(28px,3.4vw,40px)">You are enrolled.</h1></div></div>' +
+      '<p class="lede" style="margin-top:16px">A confirmation was generated for ' + U.esc(r.student.email) + '. In production it lands in your inbox within a minute; here it is shown below.</p>' +
+
+      '<div class="panel" style="margin-top:24px;padding:0;overflow:hidden">' +
+      '<div style="padding:14px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;background:var(--paper-2)">' +
+      '<span class="xs" style="letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)">Confirmation email preview</span>' +
+      '<span class="tag tag--ok">Simulated</span></div>' +
+      '<div style="padding:22px">' +
+      '<p class="xs muted">From: NY Notary Licensing Classes &lt;' + U.esc(S.load().settings.email) + '&gt;</p>' +
+      '<p class="xs muted" style="margin-top:4px">To: ' + U.esc(r.student.email) + '</p>' +
+      '<p class="small" style="margin-top:12px"><b>Subject: Your seat is confirmed, ' + U.esc(state.form.name.split(' ')[0]) + '</b></p>' +
+      '<hr class="rule" style="margin:14px 0">' +
+      '<p class="small" style="line-height:1.7">Thank you for registering for <b>' + U.esc(c.title) + '</b>.' +
+      (s ? '<br><br>Your session: <b>' + U.fmtDate(s.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + '</b>, ' + U.fmtTime(s.start) + ' to ' + U.fmtTime(s.end) + '.<br>' + U.esc(s.location) + '.' : '<br><br>Your course is open now and available for four months.') +
+      '<br><br>Your login is this email address. Your student dashboard holds the course, your progress and any upcoming class dates.' +
+      '<br><br>Order reference: <b>' + U.esc(r.registration.ref) + '</b><br>Amount paid: <b>' + U.money(r.registration.amount) + '</b> (demo transaction)</p>' +
+      '<p class="xs muted" style="margin-top:16px">Questions? Call (347) 427-9091.</p>' +
+      '</div></div>' +
+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">' +
+      '<a class="btn btn--gold btn--lg" href="portal.html">Open my dashboard</a>' +
+      '<a class="btn btn--outline" href="learn.html?course=' + c.id + '">Start the first lesson</a>' +
+      '<a class="btn btn--ghost" href="classes.html">Back to the calendar</a></div>' +
+
+      '<div class="panel panel--flat" style="margin-top:26px">' +
+      '<p class="kicker kicker--bare">Demo account</p>' +
+      '<p class="small muted" style="margin-top:8px">Signed in as <b>' + U.esc(r.student.email) + '</b>. To show this journey again from a different angle, reset the demo data from the owner dashboard.</p>' +
+      '</div></div>';
+  }
+
+  if (state.courseId) {
+    var open = S.sessionsFor(state.courseId);
+    if (!state.sessionId && open.length) state.sessionId = open[0].id;
+  }
+  render();
+});
+</script>
+</body>
+</html>
