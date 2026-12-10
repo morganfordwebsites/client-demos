@@ -17,7 +17,7 @@
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>',
     users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 5.2a3.2 3.2 0 0 1 0 6"/><path d="M18 14.5a5.6 5.6 0 0 1 3.5 5.5"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h6a3 3 0 0 1 3 3V20a2.4 2.4 0 0 0-2.4-2.4H4Z"/><path d="M20 4.5h-6a3 3 0 0 0-3 3V20a2.4 2.4 0 0 1 2.4-2.4H20Z"/></svg>',
-    seal: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="20" r="14"/><circle cx="24" cy="20" r="10.5" stroke-dasharray="1 2.2"/><path d="M24 13.5v13M19.5 17.5h9M19.5 22.5h9"/><path d="M17 33.5 14 44l10-4.5L34 44l-3-10.5"/></svg>',
+    seal: '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><defs><path id="cert-ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="57" stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="60" r="35" stroke="currentColor" stroke-width="1.1"/><circle cx="60" cy="60" r="31.5" stroke="currentColor" stroke-width=".9" stroke-dasharray="1.6 3.2"/><text fill="currentColor" font-family="\'JetBrains Mono\',monospace" font-size="7" letter-spacing="1.35" font-weight="500"><textPath href="#cert-ring" startOffset="1%">N.Y.S. NOTARY PUBLIC ASSOCIATION · SINCE 2001 ·</textPath></text><text x="60" y="56" text-anchor="middle" fill="currentColor" font-family="\'Bricolage Grotesque\',sans-serif" font-size="22" font-weight="800" letter-spacing="-1.2">NY</text><text x="60" y="69" text-anchor="middle" fill="currentColor" font-family="\'JetBrains Mono\',monospace" font-size="6" letter-spacing="1.6">NOTARY</text></svg>',
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>',
     calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
     monitor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
@@ -48,7 +48,7 @@
 
   function brandMarkup(small) {
     return '<a class="brand" href="index.html" aria-label="NY Notary Licensing Classes home">' +
-      '<span class="brand-mark">' + I.seal + '</span>' +
+      '<span class="brand-mark" aria-hidden="true"><b>NY</b></span>' +
       '<span class="brand-txt"><span class="brand-name">NY Notary Licensing Classes</span>' +
       '<span class="brand-sub">N.Y.S. Notary Public Association</span></span></a>';
   }
