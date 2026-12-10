@@ -30,17 +30,22 @@
     onScroll();
   }
 
-  /* preview forms: say plainly that nothing was sent */
+  /* forms: hand the message to the visitor's email app */
   document.querySelectorAll("[data-preview-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var note = form.parentElement.querySelector("[data-form-note]");
-      if (!note) return;
       var isContact = form.classList.contains("contact-form");
-      note.textContent = isContact
-        ? "This is a concept form, so nothing was sent. Email info@tanktrack.app to reach Tank Track."
-        : "This is a concept form, so nothing was sent. The real launch list is not connected yet.";
-      note.classList.add("ok");
+      var lines = [];
+      new FormData(form).forEach(function (v, k) { lines.push(k + ": " + v); });
+      var subject = isContact ? "Tank Track website enquiry" : "Tank Track launch list";
+      var href = "mailto:info@tanktrack.app?subject=" + encodeURIComponent(subject) +
+                 "&body=" + encodeURIComponent(lines.join("\n"));
+      window.location.href = href;
+      if (note) {
+        note.textContent = "Your email app should open with the message ready to send. You can also write to info@tanktrack.app.";
+        note.classList.add("ok");
+      }
     });
   });
   /* fuel calculator preview */
