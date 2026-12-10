@@ -66,7 +66,7 @@
       'Online licensing class <b>$' + (st.courses.filter(function (c) { return c.id === 'online-licensing'; })[0] || { price: 77 }).price + '</b>',
       next ? 'Next live class <b>' + Store.util.fmtDate(next.date, { month: 'short', day: 'numeric' }) + '</b> &middot; ' + next.location : 'Live classes statewide',
       '<b>13</b> state testing centers',
-      '<b>60,000+</b> notaries trained since 2001',
+      '<b>70,000+</b> notaries trained since 2001',
       'Exam <b>70%</b> to pass &middot; 40 questions',
       'N.Y.S. Notary Association membership included'
     ];
