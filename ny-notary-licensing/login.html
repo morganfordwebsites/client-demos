@@ -57,7 +57,10 @@
           <b>Demo credentials</b>
           <div><span>Student</span><code>student@demo.com / demo1234</code></div>
           <div><span>Owner dashboard</span><code>admin@demo.com / admin1234</code></div>
-          <button class="btn btn--outline btn--sm" style="margin-top:10px;width:100%" id="fill-student">Fill student login</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+            <button class="btn btn--outline btn--sm" id="fill-student">Student login</button>
+            <button class="btn btn--outline btn--sm" id="fill-admin">Owner login</button>
+          </div>
         </div>
       </section>
 
@@ -113,10 +116,13 @@ document.addEventListener('DOMContentLoaded', function () {
     location.href = role === 'admin' ? 'admin.html' : 'portal.html';
   }
 
-  document.getElementById('fill-student').onclick = function () {
-    document.getElementById('s-email').value = 'student@demo.com';
-    document.getElementById('s-pass').value = 'demo1234';
-  };
+  function fill(email, pass) {
+    document.getElementById('s-email').value = email;
+    document.getElementById('s-pass').value = pass;
+    document.getElementById('signin-error').style.display = 'none';
+  }
+  document.getElementById('fill-student').onclick = function () { fill('student@demo.com', 'demo1234'); };
+  document.getElementById('fill-admin').onclick = function () { fill('admin@demo.com', 'admin1234'); };
 
   document.getElementById('signin-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -160,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var host = document.getElementById('reset-result');
     host.style.display = 'block';
     if (!found) {
-      host.innerHTML = '<div class="form-note" style="background:rgba(11,26,43,.04);border-color:var(--rule);color:var(--muted)">' + Site.icons.info + '<span>If that address is on file, a temporary password has been issued. Nothing matched in this demo.</span></div>';
+      host.innerHTML = '<div class="form-note" style="background:rgba(30,23,230,.05);border-color:var(--rule);color:var(--muted)">' + Site.icons.info + '<span>If that address is on file, a temporary password has been issued. Nothing matched in this demo.</span></div>';
       return;
     }
     var temp = 'nyn' + Math.floor(1000 + Math.random() * 8999);

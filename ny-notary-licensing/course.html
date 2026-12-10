@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<ul style="padding-bottom:20px;display:grid;gap:0">' +
       m.lessons.map(function (l) {
         return '<li style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-soft);font-size:14px">' +
-          '<span style="width:24px;height:24px;border-radius:50%;background:rgba(11,26,43,.05);display:grid;place-items:center;flex-shrink:0;color:var(--navy)">' +
+          '<span style="width:24px;height:24px;border-radius:2px;background:rgba(30,23,230,.07);display:grid;place-items:center;flex-shrink:0;color:var(--navy)">' +
           (l.type === 'video' ? '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M8 5.5v13l11-6.5Z"/></svg>' : l.type === 'quiz' ? '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12.5 5 5L20 6.5"/></svg>' : '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>') + '</span>' +
           '<span style="flex:1">' + U.esc(l.title) + '</span>' +
           '<span class="xs muted mono">' + (l.min ? l.min + ' min' : 'Access') + '</span></li>';
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function () {
           '<div class="panel">' +
             '<p class="kicker kicker--bare">Instructor</p>' +
             '<div style="display:flex;gap:12px;align-items:center;margin-top:14px">' +
-              '<span style="width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--paper);display:grid;place-items:center;font-family:var(--f-display);font-size:17px">MB</span>' +
+              '<span style="width:46px;height:46px;border-radius:2px;background:var(--ink);color:var(--flame);display:grid;place-items:center;font-family:var(--f-display);font-size:17px">MB</span>' +
               '<div><b class="small">Mike Brown</b><p class="xs muted">Lead instructor, 14 years teaching NY notary law</p></div>' +
             '</div>' +
             '<p class="small muted" style="margin-top:14px">More than 70,000 students through the material since 2002. Filmed lectures, live seminars and the association refresher videos are all his.</p>' +

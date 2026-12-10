@@ -7,6 +7,20 @@ Live demo: https://morganfordwebsites.github.io/client-demos/ny-notary-licensing
 
 ---
 
+## Design direction
+
+"Electric Notary" — the language of an official New York certificate, rebuilt
+for a screen. Warm bone paper with a fine grain, aubergine-black ink, electric
+cobalt and a hot flame orange. Hairline rules and hard offset shadows instead of
+soft cards. Bricolage Grotesque for display, Instrument Serif italic for the
+emphasis words, JetBrains Mono for labels, prices and data. A running ticker,
+a slowly turning seal, and a giant outlined word behind the hero.
+
+Everything is one CSS file (`assets/css/site.css`) with tokens at the top, so the
+palette and type can be re-skinned without touching markup.
+
+---
+
 ## Demo logins
 
 | Role | Email | Password |

@@ -58,6 +58,22 @@
     return p;
   }
 
+  function tickerMarkup(s) {
+    var st = Store.load();
+    var next = (st.sessions || []).filter(function (x) { return x.status === 'open' && Store.seatsLeft(x) > 0; })
+      .sort(function (a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; })[0];
+    var items = [
+      'Online licensing class <b>$' + (st.courses.filter(function (c) { return c.id === 'online-licensing'; })[0] || { price: 77 }).price + '</b>',
+      next ? 'Next live class <b>' + Store.util.fmtDate(next.date, { month: 'short', day: 'numeric' }) + '</b> &middot; ' + next.location : 'Live classes statewide',
+      '<b>13</b> state testing centers',
+      '<b>60,000+</b> notaries trained since 2001',
+      'Exam <b>70%</b> to pass &middot; 40 questions',
+      'N.Y.S. Notary Association membership included'
+    ];
+    var row = items.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+    return '<div class="ticker" aria-hidden="true"><div class="ticker-track">' + row + row + '</div></div>';
+  }
+
   function header() {
     var host = document.getElementById('site-header');
     if (!host) return;
@@ -84,6 +100,7 @@
       '<a class="btn btn--gold btn--sm" href="courses.html">Enroll</a>' +
       '<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>' +
       '</div></div></div>' +
+      tickerMarkup(s) +
       '<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-top">' + brandMarkup() +
       '<button class="icon-btn" id="drawer-close" aria-label="Close menu">' + I.x + '</button></div>' +
       '<nav aria-label="Mobile">' + NAV.map(function (n) { return '<a href="' + n.href + '">' + n.label + '</a>'; }).join('') +
@@ -176,7 +193,15 @@
 
   function qs(name) { return new URLSearchParams(location.search).get(name); }
 
-  function init() { header(); footer(); reveal(); }
+  function init() {
+    var bar = document.getElementById('sticky-bar');
+    if (bar) {
+      var onScroll = function () {
+        bar.classList.toggle('is-stuck', window.scrollY > 8);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    } header(); footer(); reveal(); }
 
   global.Site = { icons: I, init: init, header: header, footer: footer, toast: toast, reveal: reveal, guard: guard, qs: qs, brandMarkup: brandMarkup, money: Store.util.money, esc: Store.util.esc };
   document.addEventListener('DOMContentLoaded', init);

@@ -108,8 +108,8 @@ document.addEventListener('DOMContentLoaded', function () {
       '<p class="small muted" style="margin-top:8px">Live seminars are capped per room. Online courses start the moment you finish checkout.</p>' +
       '<div style="display:grid;gap:10px;margin-top:22px" id="course-pick">' +
       courses.map(function (x) {
-        return '<label style="display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid ' + (x.id === state.courseId ? 'var(--gold)' : 'var(--rule)') + ';border-radius:var(--r-1);cursor:pointer;background:' + (x.id === state.courseId ? 'rgba(169,125,41,.05)' : 'var(--white)') + '">' +
-          '<input type="radio" name="course" value="' + x.id + '"' + (x.id === state.courseId ? ' checked' : '') + ' style="margin-top:4px;accent-color:var(--gold)">' +
+        return '<label style="display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid ' + (x.id === state.courseId ? 'var(--cobalt)' : 'var(--rule)') + ';border-radius:var(--r-1);cursor:pointer;background:' + (x.id === state.courseId ? 'rgba(30,23,230,.06)' : 'var(--white)') + '">' +
+          '<input type="radio" name="course" value="' + x.id + '"' + (x.id === state.courseId ? ' checked' : '') + ' style="margin-top:4px;accent-color:var(--cobalt)">' +
           '<span style="flex:1"><b class="small" style="display:block;font-size:14.5px">' + U.esc(x.title) + '</b>' +
           '<span class="xs muted" style="display:block;margin-top:3px">' + U.esc(x.format) + ' · ' + U.esc(x.duration) + ' · ' + S.lessonCount(x.id) + ' lessons</span></span>' +
           '<span class="serif" style="font-size:19px">' + U.money(x.price) + '</span></label>';
@@ -134,11 +134,11 @@ document.addEventListener('DOMContentLoaded', function () {
           var left = S.seatsLeft(s);
           var disabled = left <= 0;
           var sel = s.id === state.sessionId;
-          return '<label style="display:flex;gap:13px;align-items:center;padding:14px;border:1px solid ' + (sel ? 'var(--gold)' : 'var(--rule)') + ';border-radius:var(--r-1);cursor:' + (disabled ? 'not-allowed' : 'pointer') + ';background:' + (sel ? 'rgba(169,125,41,.05)' : 'var(--white)') + ';opacity:' + (disabled ? '.55' : '1') + '">' +
-            '<input type="radio" name="session" value="' + s.id + '"' + (sel ? ' checked' : '') + (disabled ? ' disabled' : '') + ' style="accent-color:var(--gold)">' +
+          return '<label style="display:flex;gap:13px;align-items:center;padding:14px;border:1px solid ' + (sel ? 'var(--cobalt)' : 'var(--rule)') + ';border-radius:var(--r-1);cursor:' + (disabled ? 'not-allowed' : 'pointer') + ';background:' + (sel ? 'rgba(30,23,230,.06)' : 'var(--white)') + ';opacity:' + (disabled ? '.55' : '1') + '">' +
+            '<input type="radio" name="session" value="' + s.id + '"' + (sel ? ' checked' : '') + (disabled ? ' disabled' : '') + ' style="accent-color:var(--cobalt)">' +
             '<span style="flex:1"><b class="small" style="display:block;font-size:14px">' + U.fmtDate(s.date, { weekday: 'long', month: 'long', day: 'numeric' }) + '</b>' +
             '<span class="xs muted">' + U.fmtTime(s.start) + ' to ' + U.fmtTime(s.end) + ' · ' + U.esc(s.city) + ' · ' + (s.format === 'online' ? 'Live webinar' : 'In person') + '</span>' +
-            (s.note ? '<span class="xs" style="display:block;color:var(--gold);margin-top:2px">' + U.esc(s.note) + '</span>' : '') + '</span>' +
+            (s.note ? '<span class="xs" style="display:block;color:var(--cobalt);margin-top:2px">' + U.esc(s.note) + '</span>' : '') + '</span>' +
             '<span class="tag ' + (disabled ? 'tag--err' : (left < 5 ? 'tag--warn' : 'tag--ok')) + '">' + (disabled ? 'Full' : left + ' left') + '</span></label>';
         }).join('') + '</div>';
     }
@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (found) {
         note.innerHTML = '<div class="form-note">' + I.info + '<span><b>Welcome back, ' + U.esc(found.name.split(' ')[0]) + '.</b> That email already has a student account. Enter its password above and this course will be added to it.</span></div>';
       } else if (em) {
-        note.innerHTML = '<div class="form-note" style="background:rgba(11,26,43,.04);border-color:var(--rule);color:var(--muted)">' + I.info + '<span>A new student account will be created with this email.</span></div>';
+        note.innerHTML = '<div class="form-note" style="background:rgba(30,23,230,.05);border-color:var(--rule);color:var(--muted)">' + I.info + '<span>A new student account will be created with this email.</span></div>';
       } else note.innerHTML = '';
     }
     document.getElementById('f-email').addEventListener('blur', checkExisting);

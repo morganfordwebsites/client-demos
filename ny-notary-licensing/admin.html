@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return !t || (s.name + s.email + (s.county || '')).toLowerCase().indexOf(t) > -1;
       }).map(function (s) {
         var ens = S.myEnrollments(s.id);
-        return '<tr><td><div style="display:flex;gap:10px;align-items:center"><span class="side-av" style="width:28px;height:28px;font-size:11px;background:var(--navy)">' + U.initials(s.name) + '</span>' +
+        return '<tr><td><div style="display:flex;gap:10px;align-items:center"><span class="side-av" style="width:28px;height:28px;font-size:11px;background:var(--cobalt);color:var(--cream)">' + U.initials(s.name) + '</span>' +
           '<div><b>' + U.esc(s.name) + '</b><div class="xs muted">' + U.esc(s.email) + '</div></div></div></td>' +
           '<td>' + U.esc(s.county || '—') + '</td>' +
           '<td>' + U.fmtDate(s.joined.slice(0, 10), { month: 'short', day: 'numeric' }) + '</td>' +

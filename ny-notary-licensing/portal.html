@@ -253,7 +253,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="card-w"><div class="card-w-head"><h2>All notifications</h2>' +
       '<button class="btn btn--outline btn--sm" id="mark-read">Mark all read</button></div><div class="card-w-body">' +
       notes.map(function (n) {
-        return '<div class="notice"><span class="notice-ico" style="' + (n.read ? 'background:rgba(11,26,43,.05);color:var(--muted)' : '') + '">' + I.bell + '</span>' +
+        return '<div class="notice"><span class="notice-ico" style="' + (n.read ? 'background:rgba(30,23,230,.05);color:var(--muted)' : '') + '">' + I.bell + '</span>' +
           '<div><b>' + U.esc(n.title) + (n.read ? '' : ' <span class="tag tag--gold" style="padding:0 6px;font-size:9.5px">New</span>') + '</b>' +
           '<p class="small muted" style="margin-top:2px;font-size:12.5px">' + U.esc(n.body) + '</p>' +
           '<span>' + U.fmtDate(n.date.slice(0, 10), { month: 'long', day: 'numeric' }) + '</span></div></div>';
