@@ -63,10 +63,10 @@
     <div class="label"><span class="kicker">Features</span></div>
     <div class="page-hero-copy">
       <h1 class="display">Everything the app does, in one place.</h1>
-      <p class="lead">The Fuel Calculator is the main event. Around it sit the Family Plan, rewards and partner offers, payments, trips and the partner portal. Here is what each part does.</p>
+      <p class="lead">The Fuel Calculator is the main event. Around it sit accounts, fuel efficiency, the Family Plan, rewards, payments, trips, stations and the partner portal. Here is what each part does.</p>
     </div>
     <div class="side">
-      <span class="kicker">Seven areas</span>
+      <span class="kicker">Eight areas</span>
       <a class="btn btn-ghost btn-sm" href="#fuel">Start with the calculator</a>
     </div>
   </div>
@@ -75,7 +75,7 @@
 <section class="sec">
   <div class="wrap feature-block" id="fuel">
     <div class="feature-copy">
-      <span class="kicker">01 / Fuel Calculator</span>
+      <span class="kicker">01 / Fuel calculator and efficiency</span>
       <h2 class="display h2">The exact cost of the fill you actually need.</h2>
       <p>This is the feature the app is built around. Pick the vehicle, set the gauge level you want to reach, and Tank Track returns the amount you will pay, cents included. Filling to 80% is as easy to price as filling to full.</p>
       <p>The calculation uses the vehicle's tank capacity and the fuel price, so the number on screen is the number at the pump. If a full tank costs $32.78, the app shows $32.78.</p>
@@ -83,6 +83,8 @@
         <li><span class="i">1</span><span><span class="t">Select the vehicle</span><span class="d">Every car in the garage keeps its own capacity and efficiency.</span></span></li>
         <li><span class="i">2</span><span><span class="t">Set the level</span><span class="d">Choose the gauge level, not only a full tank.</span></span></li>
         <li><span class="i">3</span><span><span class="t">Read the payable cost</span><span class="d">The exact amount, including cents, before you pull in.</span></span></li>
+        <li><span class="i">4</span><span><span class="t">Track efficiency</span><span class="d">Average MPG for the selected car, kept up to date.</span></span></li>
+        <li><span class="i">5</span><span><span class="t">Compare the history</span><span class="d">Past efficiency data for analysis and comparison.</span></span></li>
       </ul>
       <a class="link-arrow" href="index.html#calculator">Try the calculator
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -96,9 +98,30 @@
 </section>
 
 <section class="sec" style="background:var(--paper-2);border-block:1px solid var(--line)">
-  <div class="wrap feature-block flip" id="family">
+  <div class="wrap feature-block flip" id="accounts">
     <div class="feature-copy">
-      <span class="kicker">02 / Family Plan</span>
+      <span class="kicker">02 / Accounts and onboarding</span>
+      <h2 class="display h2">From first sign-in to the home screen.</h2>
+      <p>Drivers can create an account with email and password or continue with Google, Facebook or X. Email accounts are confirmed with a one-time code, and the same code flow recovers a forgotten password.</p>
+      <ul class="point-list">
+        <li><span class="i">1</span><span><span class="t">Social or email</span><span class="d">Google, Facebook, X, or an email address and password.</span></span></li>
+        <li><span class="i">2</span><span><span class="t">Verified once</span><span class="d">Email OTP with a resend option, remember me and password reset.</span></span></li>
+        <li><span class="i">3</span><span><span class="t">A complete profile</span><span class="d">Full name, date of birth, phone, address and an optional photo.</span></span></li>
+        <li><span class="i">4</span><span><span class="t">The car, in detail</span><span class="d">Name, model, year, tank capacity and current MPG. Add more than one.</span></span></li>
+        <li><span class="i">5</span><span><span class="t">Straight to home</span><span class="d">The app opens with the new car selected and ready to calculate.</span></span></li>
+      </ul>
+    </div>
+    <div class="feature-visual">
+      <div class="device"><div class="device-screen"><img src="assets/app/signin.webp" width="516" height="1118" alt="Sign In screen with email, password, remember me and forgot password" loading="lazy"></div></div>
+      <div class="device"><div class="device-screen"><img src="assets/app/signup.webp" width="516" height="1118" alt="Sign Up screen with email, password and confirmation fields" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap feature-block" id="family">
+    <div class="feature-copy">
+      <span class="kicker">03 / Family Plan</span>
       <h2 class="display h2">Children get the app. Parents get the view.</h2>
       <p>The Family Plan lets parents add children to their account and supervise activity while children use the regular app on their own. A child can be added at sign-up or later from the dashboard, including when a parent adopts a child after the plan is active.</p>
       <ul class="point-list">
@@ -117,10 +140,10 @@
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap feature-block" id="rewards">
+<section class="sec" style="background:var(--paper-2);border-block:1px solid var(--line)">
+  <div class="wrap feature-block flip" id="rewards">
     <div class="feature-copy">
-      <span class="kicker">03 / Rewards and promotions</span>
+      <span class="kicker">04 / Rewards and promotions</span>
       <h2 class="display h2">Points at the pump, deals from partners.</h2>
       <p>Every eligible transaction earns points. Points become a discount on a future fuel purchase, and partner stations and brands add their own offers to the same section of the app.</p>
       <ul class="point-list">
@@ -141,17 +164,18 @@
   </div>
 </section>
 
-<section class="sec" style="background:var(--paper-2);border-block:1px solid var(--line)">
-  <div class="wrap feature-block flip" id="payments">
+<section class="sec">
+  <div class="wrap feature-block" id="payments">
     <div class="feature-copy">
-      <span class="kicker">04 / Payments and wallet</span>
+      <span class="kicker">05 / Payments and wallet</span>
       <h2 class="display h2">Money that moves with the account.</h2>
-      <p>Fuel payments, transfers and requests sit in one history. A driver can send money to anyone in their connections, request a share of a fill, or top up from a linked bank account or wallet.</p>
+      <p>Fuel payments, transfers and requests sit in one history. A driver can pay at a station from the wallet, send money to a connection, request a share of a fill, or top up from a card.</p>
       <ul class="point-list">
-        <li><span class="i">1</span><span><span class="t">Send and request</span><span class="d">Between friends, family and other Tank Track users.</span></span></li>
-        <li><span class="i">2</span><span><span class="t">Fund from a bank or wallet</span><span class="d">Top up independently, without waiting for a transfer.</span></span></li>
-        <li><span class="i">3</span><span><span class="t">Parents fund children</span><span class="d">Move money into a child's account and track how it is spent.</span></span></li>
-        <li><span class="i">4</span><span><span class="t">One clear history</span><span class="d">Every station, amount and date in the same list.</span></span></li>
+        <li><span class="i">1</span><span><span class="t">Pay from the wallet</span><span class="d">At a selected station, with a digital receipt for both sides.</span></span></li>
+        <li><span class="i">2</span><span><span class="t">Send and request</span><span class="d">Between friends, family and other Tank Track users, with a note.</span></span></li>
+        <li><span class="i">3</span><span><span class="t">Top up</span><span class="d">Add funds with a credit or debit card. A $2.49 platform fee applies to each top-up.</span></span></li>
+        <li><span class="i">4</span><span><span class="t">Parents fund children</span><span class="d">Move money into a child's account and track how it is spent.</span></span></li>
+        <li><span class="i">5</span><span><span class="t">One clear history</span><span class="d">Every station, amount, status and date in the same list.</span></span></li>
       </ul>
     </div>
     <div class="feature-visual">
@@ -161,21 +185,72 @@
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap feature-block" id="trips">
+<section class="sec" style="background:var(--paper-2);border-block:1px solid var(--line)">
+  <div class="wrap feature-block flip" id="trips">
     <div class="feature-copy">
-      <span class="kicker">05 / Trips, stations and connections</span>
+      <span class="kicker">06 / Trips, stations and connections</span>
       <h2 class="display h2">The drive, the stop and the people.</h2>
-      <p>Plan a trip before it happens, keep the completed ones with their fuel cost and distance, and find a partner station on the way. Connections keep the people you split a fill with close at hand.</p>
+      <p>Plan a trip before it happens, watch the fuel burn while it runs, and find a station on the way. Connections keep the people you split a fill with close at hand.</p>
       <ul class="point-list">
-        <li><span class="i">1</span><span><span class="t">Planned and completed trips</span><span class="d">Distance, date, vehicle and fuel used in one card.</span></span></li>
-        <li><span class="i">2</span><span><span class="t">Stations on the map</span><span class="d">Set a location and see partner stations nearby.</span></span></li>
-        <li><span class="i">3</span><span><span class="t">Connections</span><span class="d">Search people, send a request and pay each other.</span></span></li>
+        <li><span class="i">1</span><span><span class="t">Plan the route</span><span class="d">Car, start and destination from Google Maps, date and a fuel reminder in gallons.</span></span></li>
+        <li><span class="i">2</span><span><span class="t">Estimate the fuel</span><span class="d">Consumption for the route, fuel needed and recommended stops.</span></span></li>
+        <li><span class="i">3</span><span><span class="t">Start and track</span><span class="d">Live location, distance and estimated fuel burn, with a low-fuel alert.</span></span></li>
+        <li><span class="i">4</span><span><span class="t">Stations and prices</span><span class="d">Nearby stations by distance, rating and fuel type. Compare prices and get directions.</span></span></li>
+        <li><span class="i">5</span><span><span class="t">Update the price paid</span><span class="d">Post what you paid, including tax, so the next driver sees it.</span></span></li>
+        <li><span class="i">6</span><span><span class="t">Connections</span><span class="d">Friend requests, profile pictures, messages, shared trips and MPG.</span></span></li>
       </ul>
     </div>
     <div class="feature-visual">
-      <div class="device"><div class="device-screen"><img src="assets/app/trips.webp" width="516" height="1118" alt="Trips screen with completed and upcoming trip cards" loading="lazy"></div></div>
-      <div class="device"><div class="device-screen"><img src="assets/app/stations.webp" width="516" height="1118" alt="Gas Stations map with a route and a Set Location button" loading="lazy"></div></div>
+      <div class="device"><div class="device-screen"><img src="assets/app/trips.webp" width="516" height="1118" alt="Trips screen with completed and upcoming trips" loading="lazy"></div></div>
+      <div class="device"><div class="device-screen"><img src="assets/app/stations.webp" width="516" height="1118" alt="Stations map with nearby fuel stations and a set location control" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label"><span class="kicker">Also in the app</span></div>
+      <div class="title"><h2 class="display h2">The small things that make it whole.</h2></div>
+      <div class="aside"><p class="small">The parts you reach for between fills.</p></div>
+    </div>
+    <div class="feat-cards">
+      <div class="feat-card">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V9M9 18V5M14 18v-6M19 18v-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <h3>Community prices</h3>
+        <p>Share what you paid at a station, see prices your network has confirmed and upvote the ones that match.</p>
+        <span class="meta">Community</span>
+      </div>
+      <div class="feat-card">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v10H8l-4 4V6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        <h3>Messages</h3>
+        <p>Chat with connections, share your MPG, a planned route or a station you recommend.</p>
+        <span class="meta">P2P</span>
+      </div>
+      <div class="feat-card">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9Z" stroke="currentColor" stroke-width="1.6"/><path d="M10 21h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <h3>Notifications</h3>
+        <p>Low fuel, app updates and promotional offers, collected in one place.</p>
+        <span class="meta">Alerts</span>
+      </div>
+      <div class="feat-card">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <h3>Settings</h3>
+        <p>Switch notifications on or off, change your password, read the policies or delete your account.</p>
+        <span class="meta">Control</span>
+      </div>
+      <div class="feat-card">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8v.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1" fill="currentColor"/></svg></span>
+        <h3>Help and support</h3>
+        <p>Help content, instructions, social links and a support chat for anything else.</p>
+        <span class="meta">Support</span>
+      </div>
+      <div class="feat-card">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 16l2-6h14l2 6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 16h14v3H5z" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="19" r="1.4" stroke="currentColor" stroke-width="1.4"/><circle cx="16.5" cy="19" r="1.4" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        <h3>Featured cars</h3>
+        <p>A curated carousel on the home screen, chosen by the admin team or pulled from an automotive API.</p>
+        <span class="meta">Home</span>
+      </div>
     </div>
   </div>
 </section>
@@ -183,8 +258,8 @@
 <section class="sec" style="background:var(--paper-2);border-block:1px solid var(--line)" id="partner">
   <div class="wrap">
     <div class="sec-head">
-      <div class="label"><span class="kicker">06 / Partner portal</span></div>
-      <div class="title"><h2 class="display h2">A dashboard for the station, not just the driver.</h2></div>
+      <div class="label"><span class="kicker">07 / Partner programme</span></div>
+      <div class="title"><h2 class="display h2">Stations, brands and their own dashboard.</h2></div>
       <div class="aside"><span class="tag red">Phase 2</span></div>
     </div>
     <div class="feature-block">
@@ -192,8 +267,9 @@
         <p>Gas stations, brands and other businesses register on the web portal. The admin team approves the account, and the partner gets a dashboard for business details, deals and performance.</p>
         <ul class="point-list">
           <li><span class="i">1</span><span><span class="t">Registration</span><span class="d">Legal entity, pumps, fuel types, hours, days, managers and payment methods.</span></span></li>
-          <li><span class="i">2</span><span><span class="t">Deals &amp; Offers</span><span class="d">Create and publish offers, or ask the admin team for help.</span></span></li>
-          <li><span class="i">3</span><span><span class="t">Analytics</span><span class="d">Daily customers, out-of-state visitors and deal redemptions.</span></span></li>
+          <li><span class="i">2</span><span><span class="t">Listing</span><span class="d">Approved stations appear with filters for distance, fuel type and availability, plus a detail page with directions.</span></span></li>
+          <li><span class="i">3</span><span><span class="t">Deals &amp; Offers</span><span class="d">Create and publish offers, or ask the admin team for help.</span></span></li>
+          <li><span class="i">4</span><span><span class="t">Analytics</span><span class="d">Daily customers, out-of-state visitors and deal redemptions.</span></span></li>
         </ul>
         <a class="link-arrow" href="partners.html">See the partner programme
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -227,10 +303,14 @@
 <section class="sec" id="subscription">
   <div class="wrap split">
     <div class="split-copy">
-      <span class="kicker">07 / Subscription</span>
+      <span class="kicker">08 / Subscription</span>
       <h2 class="display h2">Monthly, yearly, or the whole family.</h2>
       <p>One subscription covers the driver. The Family Plan covers the children as well, with no separate purchase for each child account.</p>
-      <p>Paying yearly costs less than twelve monthly payments, and the difference stays in the driver's pocket.</p>
+      <ul class="point-list">
+        <li><span class="i">1</span><span><span class="t">Yearly costs less</span><span class="d">Annual subscribers pay less than twelve monthly payments.</span></span></li>
+        <li><span class="i">2</span><span><span class="t">Manage it in the app</span><span class="d">Renew or cancel from the subscription screen.</span></span></li>
+        <li><span class="i">3</span><span><span class="t">Advanced features</span><span class="d">Included while the subscription is active.</span></span></li>
+      </ul>
       <a class="link-arrow" href="contact.html">Ask about plans
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
