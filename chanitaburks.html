@@ -191,7 +191,8 @@ h2{font-size:clamp(1.9rem,1.35rem + 2.4vw,3.1rem);letter-spacing:-.035em;line-he
 .hero-frame{position:relative;border-radius:var(--r);overflow:hidden;background:#E9E3D6}
 .hero-frame img{width:100%;height:clamp(380px,52vw,600px);object-fit:cover;object-position:52% 55%}
 .hero-frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(13,26,43,.1)}
-.hero-rule{position:absolute;inset:14px -14px -14px 14px;border:1px solid rgba(169,132,60,.45);border-radius:var(--r);pointer-events:none}
+.hero-shot{position:relative}
+.hero-rule{position:absolute;inset:-14px;border:1px solid rgba(169,132,60,.45);border-radius:var(--r);pointer-events:none}
 .hcard{
   position:absolute;left:-16px;bottom:0;width:min(300px,86%);
   background:var(--ink);color:var(--paper);border-radius:var(--r);
@@ -483,7 +484,7 @@ body.no-tags .tag-pending{display:none}
   .hero-media{order:-1;padding-bottom:36px}
   .hero-frame img{height:clamp(300px,72vw,420px)}
   .hcard{left:auto;right:-6px;bottom:0;width:min(268px,84%)}
-  .hero-rule{inset:10px -8px -8px 10px}
+  .hero-rule{inset:-9px}
   .svc-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:0}
   .step{padding:22px 0 22px 34px;border-top:0;border-left:1px solid var(--line)}
@@ -601,12 +602,14 @@ body.no-tags .tag-pending{display:none}
       </div>
 
       <div class="hero-media">
+        <div class="hero-shot">
         <span class="hero-rule" aria-hidden="true"></span>
         <figure class="hero-frame">
           <img src="https://base44.app/api/apps/6acd745400c9c4cdb14003f9/files/mp/public/6acd745400c9c4cdb14003f9/a8488a179a171be5378128808ffcad1b_hero.jpg"
                width="819" height="1024" fetchpriority="high" decoding="async"
                alt="A notary guiding a client through signing documents at a desk in a bright office">
         </figure>
+        </div>
         <div class="hcard">
           <div class="hcard-top">
             <span class="seal" aria-hidden="true">CB</span>
