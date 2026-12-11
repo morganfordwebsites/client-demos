@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glow All Enterprises — Notary &amp; Signing Service, Greensboro NC</title>
+<meta name="description" content="Glow All Enterprises is Gloria Smith Alston's notary, signing agent, and insurance practice in Greensboro, North Carolina. Evening and Sunday appointments at 2100 E Wendover Ave, Ste A2.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2358181A'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23EFD9D2' stroke-width='1.4'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23FBF5EE' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Karla:wght@400;500;700&family=Italianno&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF5EE;
+    --paper:#FFFCF8;
+    --oxblood:#58181A;
+    --oxblood-deep:#3E0F12;
+    --rose:#A63A78;
+    --blush:#EFD9D2;
+    --ink:#1E1714;
+    --muted:#6E5A52;
+    --serif:"Bodoni Moda",Georgia,"Times New Roman",serif;
+    --sans:"Karla","Helvetica Neue",Arial,sans-serif;
+    --script:"Italianno","Segoe Script",cursive;
+    --r:2px;
+    --r-lg:4px;
+    --s1:.5rem; --s2:.75rem; --s3:1rem; --s4:1.5rem; --s5:2rem; --s6:3rem; --s7:4.5rem; --s8:7rem;
+    --edge:clamp(1.25rem,5vw,5rem);
+    --hair:1px solid rgba(88,24,26,.16);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:var(--sans);font-size:1.0625rem;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.015em;margin:0}
+  p{margin:0}
+  ::selection{background:var(--blush);color:var(--oxblood-deep)}
+  :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+  .wrap{width:100%;max-width:1220px;margin:0 auto;padding-inline:var(--edge)}
+  .eyebrow{
+    font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--oxblood);
+  }
+  .num{font-family:var(--serif);font-size:.78rem;letter-spacing:.12em;color:var(--rose)}
+
+  /* ---------- concept banner ---------- */
+  .concept{
+    background:var(--oxblood-deep);color:#F3E4DE;font-size:.72rem;letter-spacing:.18em;
+    text-transform:uppercase;text-align:center;padding:.55rem 1rem;font-weight:500;
+  }
+  .concept span{color:var(--blush)}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:60;
+    background:rgba(251,245,238,.9);backdrop-filter:blur(10px);
+    border-bottom:var(--hair);
+  }
+  .head-in{display:flex;align-items:center;gap:var(--s4);min-height:76px}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-right:auto}
+  .seal{
+    width:40px;height:40px;border-radius:50%;flex:none;
+    border:1px solid rgba(88,24,26,.45);display:grid;place-items:center;
+    font-family:var(--serif);font-size:1.28rem;color:var(--oxblood);line-height:1;
+    background:radial-gradient(circle at 30% 25%,#fff,var(--cream));
+  }
+  .brand-txt{display:flex;flex-direction:column;line-height:1.1}
+  .brand-name{font-family:var(--serif);font-size:1.02rem;letter-spacing:.01em;color:var(--oxblood-deep)}
+  .brand-sub{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.22rem}
+  .nav{display:flex;gap:1.6rem;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase}
+  .nav a{text-decoration:none;color:var(--muted);padding-block:.35rem;border-bottom:1px solid transparent;transition:color .18s ease,border-color .18s ease}
+  .nav a:hover{color:var(--oxblood);border-color:var(--rose)}
+  .head-call{
+    display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;
+    background:var(--oxblood);color:#FDF4EF;padding:.72rem 1.15rem;border-radius:var(--r);
+    font-size:.84rem;font-weight:700;letter-spacing:.06em;
+    transition:transform .18s ease,background .18s ease;
+  }
+  .head-call:hover{background:var(--oxblood-deep);transform:translateY(-2px)}
+  .head-call svg{width:14px;height:14px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(58% 62% at 82% 8%,rgba(166,58,120,.16),transparent 62%),
+      radial-gradient(70% 80% at 8% 92%,rgba(88,24,26,.12),transparent 60%),
+      linear-gradient(176deg,#FFFCF8 0%,var(--cream) 46%,#F6EDE4 100%);
+    border-bottom:var(--hair);
+  }
+  .hero::after{
+    content:"NOTARY";position:absolute;z-index:-1;left:-2.5%;top:6%;
+    font-family:var(--serif);font-size:clamp(9rem,26vw,24rem);line-height:.78;
+    letter-spacing:-.03em;color:rgba(88,24,26,.055);white-space:nowrap;pointer-events:none;
+  }
+  .hero-in{
+    display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(2rem,5vw,4.5rem);
+    align-items:center;padding-block:clamp(3.5rem,8vw,7rem) clamp(3rem,6vw,5.5rem);
+  }
+  .kicker{display:flex;align-items:center;gap:.75rem;margin-bottom:var(--s4)}
+  .kicker .rule{width:42px;height:1px;background:var(--rose);display:block}
+  h1{font-size:clamp(2.9rem,6.6vw,5.5rem);color:var(--oxblood-deep);max-width:15ch}
+  h1 em{font-style:italic;color:var(--rose)}
+  .lede{margin-top:var(--s4);max-width:44ch;font-size:1.09rem;color:#3B2C27}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:var(--s5)}
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;
+    padding:.95rem 1.5rem;border-radius:var(--r);font-weight:700;font-size:.92rem;
+    letter-spacing:.03em;transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .btn-primary{background:var(--oxblood);color:#FDF4EF;border:1px solid var(--oxblood)}
+  .btn-primary:hover{background:var(--oxblood-deep);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--oxblood);border:1px solid rgba(88,24,26,.35)}
+  .btn-ghost:hover{background:rgba(88,24,26,.06);transform:translateY(-2px)}
+  .hero-note{margin-top:var(--s4);font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.35rem 1.1rem}
+  .hero-note span{display:inline-flex;align-items:center;gap:.4rem}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--rose);flex:none}
+
+  /* hcard */
+  .hcard{
+    position:relative;background:var(--paper);border:1px solid var(--blush);
+    border-radius:var(--r-lg);padding:var(--s5) var(--s5) var(--s4);
+    box-shadow:0 24px 60px -34px rgba(62,15,18,.42),0 2px 0 rgba(255,255,255,.9) inset;
+  }
+  .hcard::before{
+    content:"";position:absolute;inset:6px;border:1px solid rgba(166,58,120,.18);
+    border-radius:2px;pointer-events:none;
+  }
+  .hcard-top{display:flex;align-items:center;gap:var(--s3)}
+  .hseal{
+    width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;
+    border:1px solid rgba(88,24,26,.4);background:
+      radial-gradient(circle at 32% 26%,#fff,var(--cream));
+    font-family:var(--serif);font-size:1.85rem;color:var(--oxblood);line-height:1;
+  }
+  .hcard-script{font-family:var(--script);font-size:1.9rem;color:var(--rose);line-height:.9}
+  .hcard-name{font-family:var(--sans);font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood-deep);margin-top:.15rem}
+  .hcard-tag{font-size:.78rem;color:var(--muted);margin-top:.9rem;letter-spacing:.02em}
+  .hcard-phone{
+    display:block;font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.05rem);
+    color:var(--oxblood);text-decoration:none;letter-spacing:-.01em;margin-top:.55rem;
+  }
+  .hcard-phone:hover{color:var(--rose)}
+  .hcard-hours{border-top:var(--hair);margin-top:var(--s4);padding-top:var(--s3);display:grid;gap:.3rem;font-size:.83rem;color:#3B2C27}
+  .hcard-hours div{display:flex;justify-content:space-between;gap:1rem}
+  .hcard-hours dt{color:var(--muted)}
+  .hcard-hours b{font-weight:700}
+  .open-pill{
+    display:inline-flex;align-items:center;gap:.45rem;font-size:.7rem;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--oxblood);
+    border:1px solid rgba(88,24,26,.28);border-radius:99px;padding:.28rem .7rem;margin-top:var(--s3);
+  }
+  .open-pill .dot{background:#3F7D53}
+  .open-pill.closed .dot{background:var(--rose)}
+
+  /* ---------- strip ---------- */
+  .strip{border-bottom:var(--hair);background:var(--oxblood-deep);color:#F0DED7}
+  .strip-in{
+    display:flex;flex-wrap:wrap;gap:.5rem 2.2rem;justify-content:space-between;
+    padding-block:.85rem;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;
+  }
+  .strip-in span{display:inline-flex;align-items:center;gap:.5rem}
+  .strip-in i{width:4px;height:4px;border-radius:50%;background:var(--rose);font-style:normal}
+
+  /* ---------- sections ---------- */
+  section{padding-block:clamp(3.5rem,7vw,6.5rem)}
+  .sec-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:end;margin-bottom:clamp(2rem,4vw,3.25rem)}
+  h2{font-size:clamp(2rem,4.2vw,3.4rem);color:var(--oxblood-deep);max-width:20ch}
+  h2 em{font-style:italic;color:var(--rose)}
+  .sec-head p{color:var(--muted);max-width:46ch;font-size:1rem}
+  .practice{border-top:var(--hair)}
+  .row{
+    display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.15fr);
+    gap:clamp(1rem,3vw,2.5rem);padding-block:clamp(1.6rem,3vw,2.3rem);border-bottom:var(--hair);
+    align-items:start;
+  }
+  .row h3{font-size:clamp(1.4rem,2.5vw,1.95rem);color:var(--oxblood-deep);margin-bottom:.4rem}
+  .row .row-kicker{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:.6rem}
+  .row p{color:#3B2C27;font-size:.98rem;max-width:40ch}
+  .ticks{list-style:none;margin:0;padding:0;display:grid;gap:.42rem;font-size:.93rem;color:#3B2C27}
+  .ticks li{display:flex;gap:.6rem;align-items:baseline}
+  .ticks li::before{content:"";width:14px;height:1px;background:var(--rose);flex:none;transform:translateY(-4px)}
+
+  /* signing feature block */
+  .signing{background:linear-gradient(178deg,#F8EFE7,#FBF5EE);border-block:var(--hair)}
+  .signing-in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .signing h2{margin-bottom:var(--s3)}
+  .signing p{color:#3B2C27;max-width:48ch}
+  .ledger{
+    background:var(--paper);border:1px solid var(--blush);border-radius:var(--r-lg);
+    padding:var(--s5);box-shadow:0 22px 50px -36px rgba(62,15,18,.4);
+  }
+  .ledger h3{font-size:1.15rem;font-family:var(--sans);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--oxblood);font-size:.72rem;margin-bottom:var(--s3)}
+  .ledger dl{margin:0;display:grid;gap:.55rem}
+  .ledger div{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.55rem;border-bottom:1px dotted rgba(88,24,26,.22);font-size:.92rem}
+  .ledger div:last-child{border-bottom:0;padding-bottom:0}
+  .ledger dt{color:var(--muted)}
+  .ledger dd{margin:0;font-weight:700;color:var(--oxblood-deep);text-align:right}
+
+  /* insurance */
+  .insurance{background:var(--oxblood-deep);color:#F4E6E0}
+  .insurance .eyebrow{color:var(--blush)}
+  .insurance h2{color:#FFF8F4}
+  .insurance h2 em{color:#E9A8C6}
+  .ins-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .ins-in p{color:#E4CEC6;max-width:44ch}
+  .ins-list{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:.5rem;font-size:.95rem;color:#F0DED7}
+  .ins-list li{display:flex;gap:.65rem;align-items:baseline}
+  .ins-list li::before{content:"";width:14px;height:1px;background:#E9A8C6;flex:none;transform:translateY(-4px)}
+  .ins-card{
+    border:1px solid rgba(239,217,210,.3);border-radius:var(--r-lg);padding:var(--s5);
+    background:rgba(251,245,238,.045);
+  }
+  .ins-card .script{font-family:var(--script);font-size:2.4rem;color:#E9A8C6;line-height:1}
+  .ins-card p{color:#E4CEC6;font-size:.92rem;margin-top:.5rem}
+  .ins-card .btn{margin-top:var(--s4);background:#FBF5EE;color:var(--oxblood-deep);border:1px solid #FBF5EE}
+  .ins-card .btn:hover{background:#fff;transform:translateY(-2px)}
+
+  /* hours */
+  .hours-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .daypick{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin-top:var(--s4)}
+  .day{
+    appearance:none;border:1px solid rgba(88,24,26,.2);background:var(--paper);border-radius:var(--r);
+    padding:.85rem .2rem;cursor:pointer;font-family:var(--sans);color:var(--oxblood);
+    display:grid;gap:.28rem;justify-items:center;transition:background .16s ease,border-color .16s ease,transform .16s ease;
+  }
+  .day b{font-size:.95rem;font-weight:700;letter-spacing:.02em}
+  .day small{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .day:hover{transform:translateY(-2px);border-color:var(--rose)}
+  .day[aria-pressed="true"]{background:var(--oxblood);border-color:var(--oxblood);color:#FDF4EF}
+  .day[aria-pressed="true"] small{color:var(--blush)}
+  .day[disabled]{opacity:.55;cursor:default;transform:none}
+  .dayread{
+    margin-top:var(--s4);border-top:var(--hair);padding-top:var(--s4);
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.4rem;
+  }
+  .dayread strong{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.1rem);color:var(--oxblood-deep)}
+  .dayread span{color:var(--muted);font-size:.92rem}
+  .hours-side{background:var(--paper);border:1px solid var(--blush);border-radius:var(--r-lg);padding:var(--s5)}
+  .hours-side h3{font-size:1.05rem;font-family:var(--serif);color:var(--oxblood-deep);margin-bottom:var(--s3)}
+  .hours-side ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.94rem}
+  .hours-side li{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.45rem;border-bottom:1px dotted rgba(88,24,26,.18)}
+  .hours-side li:last-child{border:0}
+  .hours-side li span{color:var(--muted)}
+  .hours-side li b{color:var(--oxblood-deep)}
+  .hours-side p{margin-top:var(--s4);font-size:.85rem;color:var(--muted)}
+
+  /* about */
+  .about{background:linear-gradient(180deg,#FBF5EE,#F7EDE4);border-block:var(--hair)}
+  .about-in{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+  .about blockquote{
+    margin:0;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.35;
+    color:var(--oxblood-deep);border-left:2px solid var(--rose);padding-left:var(--s4);
+  }
+  .about blockquote em{font-style:italic;color:var(--rose)}
+  .about-body p+p{margin-top:var(--s3)}
+  .about-body p{color:#3B2C27;max-width:52ch}
+  .facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:var(--s4)}
+  .fact{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--oxblood);border:1px solid rgba(88,24,26,.24);border-radius:99px;padding:.34rem .8rem}
+
+  /* contact */
+  .contact-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .contact-list{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:var(--s3)}
+  .contact-list li{display:grid;grid-template-columns:78px 1fr;gap:1rem;padding-bottom:var(--s3);border-bottom:var(--hair);font-size:.97rem}
+  .contact-list li span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:.28rem}
+  .contact-list a{text-decoration:none;color:var(--oxblood);font-weight:700;border-bottom:1px solid rgba(166,58,120,.35)}
+  .contact-list a:hover{color:var(--rose)}
+  .map{margin-top:var(--s4);border:1px solid var(--blush);border-radius:var(--r-lg);overflow:hidden;background:#EFE3DA}
+  .map iframe{display:block;width:100%;height:250px;border:0}
+  .form{background:var(--paper);border:1px solid var(--blush);border-radius:var(--r-lg);padding:var(--s5)}
+  .form h3{font-size:1.35rem;color:var(--oxblood-deep);margin-bottom:.35rem}
+  .form p.hint{font-size:.86rem;color:var(--muted);margin-bottom:var(--s4)}
+  .field{display:grid;gap:.35rem;margin-bottom:var(--s3)}
+  .field label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .field input,.field textarea{
+    font-family:var(--sans);font-size:.95rem;color:var(--ink);background:#FFFDFB;
+    border:1px solid rgba(88,24,26,.24);border-radius:var(--r);padding:.7rem .8rem;width:100%;
+    transition:border-color .16s ease,box-shadow .16s ease;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(166,58,120,.12);outline:none}
+  .form .btn{width:100%;justify-content:center;margin-top:.35rem}
+  .form-note{font-size:.76rem;color:var(--muted);margin-top:var(--s3);line-height:1.5}
+
+  /* footer */
+  footer{background:var(--oxblood-deep);color:#E4CEC6;padding-block:clamp(2.5rem,5vw,4rem) 2rem}
+  .foot-in{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:clamp(1.5rem,4vw,3rem)}
+  .foot-brand .script{font-family:var(--script);font-size:2.6rem;color:#E9A8C6;line-height:.9}
+  .foot-brand .name{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#FBF5EE;margin-top:.3rem}
+  .foot-brand p{font-size:.85rem;margin-top:var(--s3);max-width:34ch;color:#D8BEB5}
+  footer h4{font-family:var(--sans);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blush);margin:0 0 var(--s3);font-weight:700}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.88rem}
+  footer a{text-decoration:none;color:#E4CEC6}
+  footer a:hover{color:#fff}
+  .foot-base{
+    margin-top:clamp(2rem,4vw,3rem);padding-top:var(--s4);border-top:1px solid rgba(239,217,210,.2);
+    display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;font-size:.75rem;color:#C6A79E;
+  }
+
+  /* sticky mobile call */
+  .callbar{display:none}
+
+  @media (max-width:960px){
+    .nav{display:none}
+    .hero-in,.signing-in,.ins-in,.hours-in,.about-in,.contact-in,.foot-in{grid-template-columns:1fr}
+    .hero::after{font-size:34vw;top:2%}
+    .sec-head{grid-template-columns:1fr;align-items:start}
+    .row{grid-template-columns:44px 1fr;row-gap:.9rem}
+    .row .ticks{grid-column:2}
+    .about blockquote{font-size:1.5rem}
+  }
+  @media (max-width:620px){
+    body{font-size:1rem}
+    .head-in{min-height:66px;gap:.75rem}
+    .brand-sub{display:none}
+    .head-call{padding:.6rem .85rem;font-size:.78rem}
+    .head-call span{display:none}
+    .hcard{padding:var(--s4)}
+    .daypick{gap:.28rem}
+    .day{padding:.7rem .1rem}
+    .day b{font-size:.85rem}
+    .day small{font-size:.52rem}
+    .contact-list li{grid-template-columns:1fr;gap:.2rem}
+    .form{padding:var(--s4)}
+    .strip-in{font-size:.64rem;letter-spacing:.12em;justify-content:flex-start}
+    .callbar{
+      display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
+      background:rgba(62,15,18,.97);backdrop-filter:blur(8px);
+      padding:.6rem .9rem;gap:.5rem;align-items:center;justify-content:space-between;
+      border-top:1px solid rgba(239,217,210,.25);
+    }
+    .callbar span{font-size:.72rem;color:#E4CEC6;letter-spacing:.1em;text-transform:uppercase}
+    .callbar a{
+      background:#FBF5EE;color:var(--oxblood-deep);text-decoration:none;font-weight:700;
+      font-size:.86rem;padding:.6rem 1rem;border-radius:var(--r);
+    }
+    footer{padding-bottom:5rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  html{scroll-behavior:smooth}
+  @media (min-width:961px){section[id]{scroll-margin-top:90px}}
+</style>
+</head>
+<body>
+
+<div class="concept">Website concept preview <span>·</span> prepared for Glow All Enterprises</div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Glow All Enterprises home">
+      <span class="seal" aria-hidden="true">A</span>
+      <span class="brand-txt">
+        <span class="brand-name">Glow All Enterprises</span>
+        <span class="brand-sub">Notary &amp; Signing Service</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Notary</a>
+      <a href="#signings">Signings</a>
+      <a href="#insurance">Insurance</a>
+      <a href="#hours">Hours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="head-call" href="tel:+13368408796">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6.6 3.5 9 8l-2 2a13 13 0 0 0 7 7l2-2 4.5 2.4a1.6 1.6 0 0 1 .7 2A17 17 0 0 1 4.6 2.8a1.6 1.6 0 0 1 2 .7Z"/></svg>
+      <span>336</span>‑840‑8796
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="kicker eyebrow"><span class="rule" aria-hidden="true"></span>Notary &amp; signing agent · Greensboro, NC</p>
+        <h1>Notary work that fits<br><em>around your day.</em></h1>
+        <p class="lede">Gloria Smith Alston notarizes, witnesses, and closes documents at her Wendover Avenue office — with evenings on Monday, Wednesday and Thursday, and Sundays from 1 to 7. Loan signings booked through title and signing companies are handled the same week they come in.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="tel:+13368408796">Call or text 336‑840‑8796</a>
+          <a class="btn btn-ghost" href="#hours">See appointment hours</a>
+        </div>
+        <p class="hero-note">
+          <span><i class="dot" aria-hidden="true"></i>2100 E Wendover Ave, Ste A2</span>
+          <span><i class="dot" aria-hidden="true"></i>Women-owned · Black-owned</span>
+        </p>
+      </div>
+
+      <aside class="hcard" aria-label="Business card">
+        <div class="hcard-top">
+          <span class="hseal" aria-hidden="true">A</span>
+          <div>
+            <div class="hcard-script">Glow All</div>
+            <div class="hcard-name">Enterprises</div>
+          </div>
+        </div>
+        <p class="hcard-tag">Notary and signing service, Greensboro</p>
+        <a class="hcard-phone" href="tel:+13368408796">336‑840‑8796</a>
+        <dl class="hcard-hours">
+          <div><dt>Mon, Wed, Thu</dt><dd><b>9 am – 9 pm</b></dd></div>
+          <div><dt>Tue, Fri</dt><dd><b>9 am – 5 pm</b></dd></div>
+          <div><dt>Sunday</dt><dd><b>1 pm – 7 pm</b></dd></div>
+          <div><dt>Saturday</dt><dd><b>Closed</b></dd></div>
+        </dl>
+        <span class="open-pill" id="openPill"><i class="dot" aria-hidden="true"></i><span id="openText">Check today’s hours</span></span>
+      </aside>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap strip-in">
+      <span><i aria-hidden="true"></i>Guilford County</span>
+      <span><i aria-hidden="true"></i>Acknowledgments &amp; jurats</span>
+      <span><i aria-hidden="true"></i>Loan signing packages</span>
+      <span><i aria-hidden="true"></i>Insurance agent</span>
+      <span><i aria-hidden="true"></i>Evening appointments</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What gets signed<br><em>at the desk.</em></h2>
+        <p>Most appointments are fifteen minutes or less. Bring every signer named on the document, a current photo ID, and the paperwork unsigned — a notary can’t notarize a signature that is already on the page.</p>
+      </div>
+
+      <div class="practice">
+        <article class="row">
+          <div class="num">01</div>
+          <div>
+            <p class="row-kicker">Notary public</p>
+            <h3>Acknowledgments and jurats</h3>
+            <p>The everyday stack: deeds, affidavits, powers of attorney, and the forms that arrive with a deadline attached.</p>
+          </div>
+          <ul class="ticks">
+            <li>Acknowledgments and jurats</li>
+            <li>Oaths and affirmations</li>
+            <li>Affidavits and sworn statements</li>
+            <li>Powers of attorney</li>
+          </ul>
+        </article>
+
+        <article class="row">
+          <div class="num">02</div>
+          <div>
+            <p class="row-kicker">Property and estates</p>
+            <h3>Real estate and estate paperwork</h3>
+            <p>Deeds, title documents, and estate forms that need a commissioned notary and a clean paper trail.</p>
+          </div>
+          <ul class="ticks">
+            <li>Deeds and title documents</li>
+            <li>Wills, estate and probate forms</li>
+            <li>Refinance and closing documents</li>
+            <li>Permission-to-travel letters</li>
+          </ul>
+        </article>
+
+        <article class="row">
+          <div class="num">03</div>
+          <div>
+            <p class="row-kicker">Personal and workplace</p>
+            <h3>The forms nobody plans for</h3>
+            <p>School forms, medical consent, HR paperwork, and letters that need a seal before Friday.</p>
+          </div>
+          <ul class="ticks">
+            <li>School and medical consent forms</li>
+            <li>Employment and HR documents</li>
+            <li>Insurance and benefits forms</li>
+            <li>Letters and personal statements</li>
+          </ul>
+        </article>
+
+        <article class="row">
+          <div class="num">04</div>
+          <div>
+            <p class="row-kicker">Before you come in</p>
+            <h3>Five minutes of prep saves the trip</h3>
+            <p>Send a photo of the document ahead of the appointment and Gloria will tell you what the signing needs.</p>
+          </div>
+          <ul class="ticks">
+            <li>Current, unexpired photo ID</li>
+            <li>Document unsigned and complete</li>
+            <li>Every signer present in person</li>
+            <li>Witnesses, if the document requires them</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="signing" id="signings">
+    <div class="wrap signing-in">
+      <div>
+        <p class="eyebrow">Signing agent</p>
+        <h2>Closing packages,<br><em>handled the same week.</em></h2>
+        <p style="margin-top:var(--s3)">As a signing agent, Gloria takes assignments from title companies, escrow officers and signing services — printing, presenting and returning the package so the file doesn’t sit waiting on a signature.</p>
+        <p style="margin-top:var(--s3)">If you are scheduling a closing in Greensboro or Guilford County, call with the package date and she will confirm availability the same day.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="tel:+13368408796">Schedule a signing</a>
+        </div>
+      </div>
+      <div class="ledger">
+        <h3>Typical signing work</h3>
+        <dl>
+          <div><dt>Purchase packages</dt><dd>Buyer &amp; seller</dd></div>
+          <div><dt>Refinance</dt><dd>Rate &amp; term</dd></div>
+          <div><dt>HELOC</dt><dd>Equity lines</dd></div>
+          <div><dt>Reverse mortgage</dt><dd>By assignment</dd></div>
+          <div><dt>Estate &amp; trust signings</dt><dd>By appointment</dd></div>
+          <div><dt>Notary-only closings</dt><dd>Same day where possible</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="insurance" id="insurance">
+    <div class="wrap ins-in">
+      <div>
+        <p class="eyebrow">Insurance</p>
+        <h2>The other half<br><em>of the business.</em></h2>
+        <p style="margin-top:var(--s3)">Gloria is a licensed insurance agent as well as a notary. That means the paperwork in front of you and the coverage behind it can be talked through in the same sitting — no second office, no second trip across town.</p>
+        <ul class="ins-list">
+          <li>Coverage questions on a policy you already hold</li>
+          <li>Reviews before a renewal or a move</li>
+          <li>Documents that need a notary and an agent’s eye</li>
+        </ul>
+      </div>
+      <div class="ins-card">
+        <div class="script">Ask Gloria</div>
+        <p>Bring the policy with the notary paperwork and leave with both questions answered.</p>
+        <a class="btn" href="tel:+13368408796">Talk it through</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Hours that go<br><em>past five o’clock.</em></h2>
+        <p>Three evenings a week and Sunday afternoons are set aside for appointments. Pick a day to see the hours.</p>
+      </div>
+      <div class="hours-in">
+        <div>
+          <div class="daypick" role="group" aria-label="Choose a day">
+            <button class="day" type="button" data-day="1" aria-pressed="false"><b>Mon</b><small>9–9</small></button>
+            <button class="day" type="button" data-day="2" aria-pressed="false"><b>Tue</b><small>9–5</small></button>
+            <button class="day" type="button" data-day="3" aria-pressed="false"><b>Wed</b><small>9–9</small></button>
+            <button class="day" type="button" data-day="4" aria-pressed="false"><b>Thu</b><small>9–9</small></button>
+            <button class="day" type="button" data-day="5" aria-pressed="false"><b>Fri</b><small>9–5</small></button>
+            <button class="day" type="button" data-day="6" aria-pressed="false"><b>Sat</b><small>Closed</small></button>
+            <button class="day" type="button" data-day="0" aria-pressed="false"><b>Sun</b><small>1–7</small></button>
+          </div>
+          <div class="dayread" aria-live="polite">
+            <strong id="dayName">Monday</strong>
+            <span id="dayHours">9:00 am – 9:00 pm</span>
+          </div>
+          <p style="margin-top:var(--s3);color:var(--muted);font-size:.9rem;max-width:46ch">Appointments are confirmed by phone or text. Walk-ins are welcome when the desk is free, but a call ahead is the surest way in.</p>
+        </div>
+        <div class="hours-side">
+          <h3>The week at a glance</h3>
+          <ul>
+            <li><span>Monday</span><b>9:00 am – 9:00 pm</b></li>
+            <li><span>Tuesday</span><b>9:00 am – 5:00 pm</b></li>
+            <li><span>Wednesday</span><b>9:00 am – 9:00 pm</b></li>
+            <li><span>Thursday</span><b>9:00 am – 9:00 pm</b></li>
+            <li><span>Friday</span><b>9:00 am – 5:00 pm</b></li>
+            <li><span>Saturday</span><b>Closed</b></li>
+            <li><span>Sunday</span><b>1:00 pm – 7:00 pm</b></li>
+          </ul>
+          <p>All times Eastern. Evening slots fill first — Monday, Wednesday and Thursday after 5 pm are usually booked two days out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap about-in">
+      <blockquote>“A signature is a promise. It deserves a notary who takes the time to get it right.”</blockquote>
+      <div class="about-body">
+        <p><strong>Gloria Smith Alston</strong> runs Glow All Enterprises from Suite A2 on East Wendover Avenue, where she works as a notary public, a signing agent, and a licensed insurance agent.</p>
+        <p>The practice is women-owned and Black-owned, and built around the hours people actually have free: early mornings, evenings, and Sunday afternoons in Greensboro and across Guilford County.</p>
+        <div class="facts">
+          <span class="fact">Notary public</span>
+          <span class="fact">Signing agent</span>
+          <span class="fact">Insurance agent</span>
+          <span class="fact">Women-owned</span>
+          <span class="fact">Black-owned</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Find the office<br><em>on Wendover.</em></h2>
+        <p>Suite A2 sits on the east side of Greensboro, a short drive from the Wendover Avenue interchange. Call before you come and the document can be reviewed over the phone.</p>
+      </div>
+      <div class="contact-in">
+        <div>
+          <ul class="contact-list">
+            <li><span>Address</span><div>2100 E Wendover Ave, Ste A2<br>Greensboro, NC 27405</div></li>
+            <li><span>Phone</span><div><a href="tel:+13368408796">336‑840‑8796</a></div></li>
+            <li><span>Hours</span><div>Mon, Wed, Thu 9–9 · Tue, Fri 9–5<br>Sun 1–7 · Closed Saturday</div></li>
+            <li><span>Services</span><div>Notary public · Signing agent · Insurance</div></li>
+          </ul>
+          <div class="map">
+            <iframe title="Map showing 2100 E Wendover Ave, Greensboro, NC" loading="lazy"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-79.7679%2C36.0818%2C-79.7479%2C36.0918&amp;layer=mapnik&amp;marker=36.086831%2C-79.7579714"></iframe>
+          </div>
+        </div>
+
+        <form class="form" id="previewForm" novalidate>
+          <h3>Request an appointment</h3>
+          <p class="hint">Three lines is enough: what the document is, when you need it, and how to reach you.</p>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="336 ...">
+          </div>
+          <div class="field">
+            <label for="f-note">What needs signing?</label>
+            <textarea id="f-note" name="note" rows="3" placeholder="Deed, power of attorney, closing package…"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send request</button>
+          <p class="form-note" id="formNote">This form is part of a design preview and does not send yet. For a real appointment, call or text <a href="tel:+13368408796" style="color:var(--oxblood);font-weight:700">336‑840‑8796</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <div class="script">Glow All</div>
+      <div class="name">Enterprises</div>
+      <p>Notary and signing service on East Wendover Avenue, Greensboro, North Carolina.</p>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li>2100 E Wendover Ave, Ste A2</li>
+        <li>Greensboro, NC 27405</li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Glow+All+Enterprises+2100+E+Wendover+Ave+Greensboro+NC" target="_blank" rel="noopener">Open in Google Maps</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+13368408796">336‑840‑8796</a></li>
+        <li>Mon, Wed, Thu 9–9</li>
+        <li>Tue, Fri 9–5 · Sun 1–7</li>
+        <li>Closed Saturday</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© <span id="year">2026</span> Glow All Enterprises, LLC · Greensboro, NC</span>
+    <span>Website concept preview</span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <span>Notary · Greensboro</span>
+  <a href="tel:+13368408796">Call 336‑840‑8796</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- real hours, Eastern ---------- */
+  var HOURS = {
+    0:{open:13*60, close:19*60, label:"Sunday"},
+    1:{open:9*60,  close:21*60, label:"Monday"},
+    2:{open:9*60,  close:17*60, label:"Tuesday"},
+    3:{open:9*60,  close:21*60, label:"Wednesday"},
+    4:{open:9*60,  close:21*60, label:"Thursday"},
+    5:{open:9*60,  close:17*60, label:"Friday"},
+    6:null
+  };
+
+  function fmt(m){
+    var h = Math.floor(m/60), mm = m%60;
+    var ap = h >= 12 ? "pm" : "am";
+    var hh = h % 12; if (hh === 0) hh = 12;
+    return hh + (mm ? ":" + (mm<10?"0"+mm:mm) : ":00") + " " + ap;
+  }
+
+  function easternNow(){
+    try{
+      var parts = new Intl.DateTimeFormat("en-US",{
+        timeZone:"America/New_York", hour12:false,
+        weekday:"short", hour:"2-digit", minute:"2-digit"
+      }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function(p){ o[p.type] = p.value; });
+      var map = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+      var d = map[o.weekday];
+      var mins = (parseInt(o.hour,10) % 24) * 60 + parseInt(o.minute,10);
+      return {day:d, mins:mins};
+    }catch(e){ return null; }
+  }
+
+  /* ---------- open / closed pill ---------- */
+  var pill = document.getElementById("openPill");
+  var pillText = document.getElementById("openText");
+  var now = easternNow();
+  if (now && pill && pillText){
+    var today = HOURS[now.day];
+    if (today && now.mins >= today.open && now.mins < today.close){
+      pillText.textContent = "Open now until " + fmt(today.close);
+    } else {
+      pill.classList.add("closed");
+      var nextDay = now.day, nextLabel = "", hops = 0;
+      if (today && now.mins < today.open){
+        nextLabel = "today at " + fmt(today.open);
+      } else {
+        do { nextDay = (nextDay + 1) % 7; hops++; } while (!HOURS[nextDay] && hops < 7);
+        nextLabel = HOURS[nextDay] ? HOURS[nextDay].label + " at " + fmt(HOURS[nextDay].open) : "soon";
+      }
+      pillText.textContent = "Closed · opens " + nextLabel;
+    }
+  }
+
+  /* ---------- day picker ---------- */
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".day"));
+  var dayName = document.getElementById("dayName");
+  var dayHours = document.getElementById("dayHours");
+
+  function select(btn){
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    var d = parseInt(btn.getAttribute("data-day"), 10);
+    var h = HOURS[d];
+    dayName.textContent = h ? h.label : "Saturday";
+    dayHours.textContent = h ? fmt(h.open) + " – " + fmt(h.close) : "Closed — call to arrange another day";
+  }
+
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){ select(btn); });
+  });
+
+  var startDay = now ? now.day : 1;
+  var startBtn = buttons.filter(function(b){ return parseInt(b.getAttribute("data-day"),10) === startDay; })[0] || buttons[0];
+  if (startBtn) select(startBtn);
+
+  /* ---------- preview form ---------- */
+  var form = document.getElementById("previewForm");
+  var note = document.getElementById("formNote");
+  if (form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = document.getElementById("f-name").value.trim();
+      note.innerHTML = name
+        ? "Thanks, " + name.replace(/[<>]/g,"") + " — this is a design preview, so nothing was sent. Call or text <a href=\"tel:+13368408796\" style=\"color:var(--oxblood);font-weight:700\">336‑840‑8796</a> to book the real appointment."
+        : "Add a name and a phone number, or just call or text <a href=\"tel:+13368408796\" style=\"color:var(--oxblood);font-weight:700\">336‑840‑8796</a> — this preview form doesn’t send.";
+    });
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
