@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glow All Enterprises | Notary, Signing Agent &amp; Insurance in Greensboro, NC</title>
-<meta name="description" content="Glow All Enterprises is a notary public, loan signing agent, and licensed insurance agent in Greensboro, North Carolina. Evening and Sunday appointments at 2100 E Wendover Ave, Ste A2. Call or text 336-840-8796.">
+<title>DMV Signing in Five Minutes | Glow All Enterprises, Greensboro NC</title>
+<meta name="description" content="DMV titles and vehicle paperwork notarized in about five minutes, plus loan signings and insurance, at 2100 E Wendover Ave, Ste A2 in Greensboro, North Carolina. Evenings and Sundays. Call or text 336-840-8796.">
 <meta name="theme-color" content="#0A0608">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Glow All Enterprises | Notary &amp; Signing Agent, Greensboro NC">
-<meta property="og:description" content="Notary public, loan signing agent, and licensed insurance agent on East Wendover Avenue. Evenings, Sundays, and same-day appointments by phone.">
+<meta property="og:title" content="Skip the line. Five minutes. Signed. | Glow All Enterprises">
+<meta property="og:description" content="DMV titles notarized in about five minutes on East Wendover Avenue. Loan signings and insurance from the same desk. Evenings and Sundays.">
 <meta property="og:image" content="https://morganfordwebsites.github.io/client-demos/glow-all-logo.png">
 <meta property="og:image:alt" content="Glow All Enterprises logo">
 <link rel="icon" type="image/png" sizes="64x64" href="glow-all-favicon.png">
@@ -165,6 +165,45 @@
   .svc-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem}
   .tag{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lilac-dim);border:1px solid var(--line);padding:.25rem .5rem;border-radius:2px}
   .svc-meta{font-size:.76rem;color:var(--lilac-dim);text-align:right;white-space:nowrap;padding-top:.35rem;letter-spacing:.04em}
+  .svc-featured{background:linear-gradient(90deg,rgba(110,28,95,.26),rgba(110,28,95,0) 72%);padding-inline:1.1rem;box-shadow:inset 2px 0 0 var(--lilac)}
+  .svc-flag{font-family:var(--sans);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#0B060A;background:var(--lilac);padding:.16rem .42rem;border-radius:2px;vertical-align:.18em;margin-left:.5rem;white-space:nowrap}
+
+  /* DMV highlight band */
+  .hero-flag{
+    display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+    color:var(--lilac);border:1px solid rgba(199,155,192,.42);border-radius:999px;
+    padding:.4rem .8rem;margin-bottom:1.1rem;transition:background .18s,border-color .18s;
+  }
+  .hero-flag:hover{background:rgba(199,155,192,.12);border-color:var(--lilac)}
+  .hero-flag .dot{width:6px;height:6px;border-radius:50%;background:var(--lilac);box-shadow:0 0 0 3px rgba(199,155,192,.18)}
+  .dmv{
+    background:
+      radial-gradient(115% 130% at 84% 4%,rgba(110,28,95,.5),transparent 60%),
+      linear-gradient(180deg,#1B0714 0%,#0B060A 100%);
+    border-block:1px solid var(--line-2);
+    padding-block:clamp(2.8rem,6vw,4.6rem);
+  }
+  .dmv-in{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(1.8rem,4vw,3.4rem);align-items:center}
+  .dmv-flag{
+    display:inline-block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+    color:#0B060A;background:var(--lilac);padding:.32rem .6rem;border-radius:2px;
+  }
+  .dmv h2{font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.02;letter-spacing:-.035em;margin-top:1rem}
+  .dmv h2 em{color:var(--lilac);font-style:italic}
+  .dmv-lede{color:#DBCBD5;margin-top:1.1rem;font-size:1.02rem;max-width:52ch}
+  .dmv-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.3rem}
+  .dmv-card{background:rgba(250,243,247,.045);border:1px solid var(--line-2);border-radius:var(--r);padding:clamp(1.1rem,2.4vw,1.6rem)}
+  .dmv-steps{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:1rem;counter-reset:d}
+  .dmv-steps li{position:relative;padding-left:2.1rem;counter-increment:d}
+  .dmv-steps li::before{
+    content:counter(d);position:absolute;left:0;top:.05rem;width:1.45rem;height:1.45rem;border-radius:50%;
+    display:grid;place-items:center;font-size:.7rem;font-weight:700;color:var(--lilac);
+    border:1px solid rgba(199,155,192,.4);
+  }
+  .dmv-steps b{display:block;font-size:.95rem;color:var(--paper);font-weight:600}
+  .dmv-steps span{display:block;font-size:.85rem;color:var(--muted);margin-top:.2rem;line-height:1.5}
+  .dmv-note{font-size:.76rem;color:var(--lilac-dim);margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
 
   /* two column panels */
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,2.6rem);align-items:start}
@@ -334,7 +373,8 @@
     }
     .nav::-webkit-scrollbar{display:none}
     .nav a{white-space:nowrap;padding-block:.2rem}
-    .hero-in,.sec-head,.duo,.ins-in,.book-in,.hours-in,.contact-in,.foot-in{grid-template-columns:1fr}
+    .hero-in,.sec-head,.duo,.ins-in,.book-in,.hours-in,.contact-in,.foot-in,.dmv-in{grid-template-columns:1fr}
+    .nav{gap:1.25rem}
     .sec-head{gap:var(--s3)}
     .svc{grid-template-columns:auto 1fr;gap:.9rem 1rem}
     .svc-meta{grid-column:2;text-align:left;padding-top:0}
@@ -395,6 +435,7 @@
       </span>
     </a>
     <nav class="nav" aria-label="Primary">
+      <a href="#dmv">DMV</a>
       <a href="#notary">Notary</a>
       <a href="#signings">Signings</a>
       <a href="#insurance">Insurance</a>
@@ -414,6 +455,7 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div>
+        <a class="hero-flag" href="#dmv"><span class="dot" aria-hidden="true"></span>DMV signing &middot; five minutes, signed</a>
         <p class="eyebrow"><span class="rule" aria-hidden="true"></span>Greensboro, North Carolina</p>
         <h1>
           <span>Notarized, signed,</span>
@@ -458,6 +500,36 @@
     </div>
   </div>
 
+  <section class="dmv" id="dmv">
+    <div class="wrap dmv-in">
+      <div>
+        <span class="dmv-flag">Featured service &middot; DMV signing</span>
+        <h2>Skip the line.<br><em>Five minutes. Signed.</em></h2>
+        <p class="dmv-lede">North Carolina will not move a car title until the seller's signature has been notarized. Bring the title, a photo ID, and whoever has to sign, and the notary block gets done at the desk instead of in a queue. The form is checked before the seal goes on, so the license plate agency is not sending you home over a missing stamp.</p>
+        <div class="dmv-chips">
+          <span class="tag">Title transfers</span>
+          <span class="tag">MVR-2 corrections</span>
+          <span class="tag">Power of attorney (MVR-63)</span>
+          <span class="tag">Bill of sale &amp; odometer</span>
+          <span class="tag">Lien releases</span>
+        </div>
+        <div class="hero-cta" style="margin-top:1.7rem">
+          <a class="btn btn-primary" href="#book">Book a DMV signing</a>
+          <a class="btn btn-ghost" href="tel:+13368408796">Call 336-840-8796</a>
+        </div>
+      </div>
+      <aside class="dmv-card" aria-label="How a DMV signing runs">
+        <p class="eyebrow" style="margin:0">Five minutes, start to seal</p>
+        <ol class="dmv-steps">
+          <li><b>Bring the title and your ID.</b><span>Both signers if the title is changing hands, and nothing signed in advance.</span></li>
+          <li><b>The form gets read first.</b><span>No mark-outs on an MVR-2, no blank fields. Problems are caught before the seal.</span></li>
+          <li><b>Signature, notary block, copy.</b><span>Witnessed and stamped in front of you, with a copy for your file.</span></li>
+        </ol>
+        <p class="dmv-note">Evenings and Sundays by appointment. Walk in when the desk is free.</p>
+      </aside>
+    </div>
+  </section>
+
   <section class="sec" id="notary">
     <div class="wrap">
       <div class="sec-head">
@@ -469,8 +541,18 @@
       </div>
 
       <div class="svc-list">
-        <article class="svc">
+        <article class="svc svc-featured">
           <div class="svc-n">01</div>
+          <div>
+            <h3>DMV titles and vehicle paperwork<span class="svc-flag">Featured</span></h3>
+            <p>Title transfers, MVR-2 corrections, and the power of attorney a dealership asks for. North Carolina requires the seller's signature on the title to be notarized before ownership moves, and once the right people are at the desk it takes about five minutes.</p>
+            <div class="svc-tags"><span class="tag">Title transfer</span><span class="tag">MVR-2</span><span class="tag">MVR-63</span><span class="tag">Odometer</span></div>
+          </div>
+          <div class="svc-meta">About five minutes</div>
+        </article>
+
+        <article class="svc">
+          <div class="svc-n">02</div>
           <div>
             <h3>Acknowledgments and jurats</h3>
             <p>The everyday work: a signature witnessed and certified so a bank, a court, or a title company will accept the document. Bring the full document, not just the page that needs a stamp.</p>
@@ -480,7 +562,7 @@
         </article>
 
         <article class="svc">
-          <div class="svc-n">02</div>
+          <div class="svc-n">03</div>
           <div>
             <h3>Real estate and closing paperwork</h3>
             <p>Deeds, deeds of trust, closing statements, and seller packages. Every signer on the document has to be present with photo ID, and the notary has to be able to tell that each one signed willingly.</p>
@@ -490,7 +572,7 @@
         </article>
 
         <article class="svc">
-          <div class="svc-n">03</div>
+          <div class="svc-n">04</div>
           <div>
             <h3>Estate and probate documents</h3>
             <p>Wills, powers of attorney, living wills, and estate affidavits. North Carolina has witness requirements on some of these, so call ahead and the appointment can be set up with the right number of witnesses in the room.</p>
@@ -500,7 +582,7 @@
         </article>
 
         <article class="svc">
-          <div class="svc-n">04</div>
+          <div class="svc-n">05</div>
           <div>
             <h3>Personal, school, and travel forms</h3>
             <p>Medical release forms, permission slips, minor travel consent letters, employment and I-9 paperwork, and the odd form a bank or insurer mailed that nobody can quite name. If it needs a notary, it can be done at the desk.</p>
@@ -510,7 +592,7 @@
         </article>
 
         <article class="svc">
-          <div class="svc-n">05</div>
+          <div class="svc-n">06</div>
           <div>
             <h3>Insurance paperwork that needs a stamp</h3>
             <p>Beneficiary changes, annuity forms, life policy affidavits, and claim statements that arrive with a notary block attached. This is where the two halves of the business meet: the form gets notarized and the coverage question gets answered in the same sitting.</p>
@@ -691,6 +773,7 @@
               <div class="field">
                 <label for="bService">What is it for</label>
                 <select id="bService" name="service">
+                  <option>DMV title or vehicle paperwork</option>
                   <option>Acknowledgment or jurat</option>
                   <option>Real estate or closing paperwork</option>
                   <option>Will, power of attorney, or estate document</option>
@@ -814,6 +897,10 @@
           <p>Walk-ins are welcome when the desk is free, but an appointment takes priority and guarantees the time. Evenings and Sundays are almost always by appointment, so book a slot or call ahead on those days.</p>
         </details>
         <details>
+          <summary>Can you notarize a car title for a DMV transfer?</summary>
+          <p>Yes, and it is the appointment that fills fastest. North Carolina needs the seller's signature on the title notarized before the buyer can register the vehicle, so both signers come in with photo ID and the unsigned title. It takes about five minutes. If the title needs a correction on an MVR-2, ask when booking, because that form cannot have any mark-outs.</p>
+        </details>
+        <details>
           <summary>What does a notarization cost?</summary>
           <p>North Carolina caps what a notary may charge for each notarial act, and any travel is agreed before the appointment rather than added afterward. Call 336-840-8796 for the current fee so there are no surprises at the desk.</p>
         </details>
@@ -875,6 +962,7 @@
         <div class="field">
           <label for="mTopic">What is it about</label>
           <select id="mTopic">
+            <option>DMV signing</option>
             <option>Notary appointment</option>
             <option>Loan signing assignment</option>
             <option>Insurance quote</option>
@@ -904,6 +992,7 @@
     <div class="foot-col">
       <h4>Services</h4>
       <ul>
+        <li><a href="#dmv">DMV signing</a></li>
         <li><a href="#notary">Notary public</a></li>
         <li><a href="#signings">Loan signings</a></li>
         <li><a href="#insurance">Insurance</a></li>
