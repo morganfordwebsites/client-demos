@@ -151,10 +151,22 @@
   .today-note{font-size:.72rem;color:var(--lilac-dim);letter-spacing:.04em;margin-top:var(--s2);text-align:center}
 
   /* strip */
-  .strip{background:var(--purple-900);border-block:1px solid var(--line)}
-  .strip-in{display:flex;gap:2.2rem;flex-wrap:wrap;justify-content:center;padding-block:.9rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lilac-dim)}
-  .strip-in span{display:inline-flex;align-items:center;gap:.6rem}
-  .strip-in span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--plum)}
+  .strip{background:var(--purple-900);border-block:1px solid var(--line);overflow:hidden;position:relative}
+  .marquee{overflow:hidden;padding-block:.95rem;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .marquee-track{display:flex;width:max-content;animation:marquee 46s linear infinite;will-change:transform}
+  .strip:hover .marquee-track,.strip:focus-within .marquee-track{animation-play-state:paused}
+  .marquee-group{display:flex;flex-shrink:0}
+  .marquee-group span{display:inline-flex;align-items:center;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lilac-dim);white-space:nowrap}
+  .marquee-group span::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--plum);margin:0 2.2rem;flex:none}
+  @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  @media (prefers-reduced-motion:reduce){
+    .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
+    .marquee::-webkit-scrollbar{display:none}
+    .marquee-track{animation:none}
+    .marquee-group[aria-hidden="true"]{display:none}
+  }
 
   /* service rows */
   .svc-list{border-top:1px solid var(--line)}
@@ -419,9 +431,6 @@
     .day small{display:none}
     .bform .row2,.form .row2{grid-template-columns:1fr}
     .contact-list li{grid-template-columns:1fr;gap:.2rem}
-    .strip-in{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:1.4rem;padding-block:.7rem;scrollbar-width:none;-ms-overflow-style:none}
-    .strip-in::-webkit-scrollbar{display:none}
-    .strip-in span{white-space:nowrap}
     .concept .wrap{font-size:.6rem;letter-spacing:.12em}
     .concept .wrap span:last-child{display:none}
     .callbar{
@@ -514,13 +523,12 @@
     </div>
   </section>
 
-  <div class="strip">
-    <div class="wrap strip-in">
-      <span>DMV titles in five minutes</span>
-      <span>Notary public</span>
-      <span>Loan signings</span>
-      <span>Insurance agent</span>
-      <span>Evenings &amp; Sundays</span>
+  <div class="strip" aria-label="Credentials and hours">
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>DMV titles in five minutes</span><span>Notary public</span><span>Loan signing agent</span><span>Licensed insurance agent</span><span>Evening appointments</span><span>Sunday hours</span><span>Wendover Avenue office</span></div>
+        <div class="marquee-group" aria-hidden="true"><span>DMV titles in five minutes</span><span>Notary public</span><span>Loan signing agent</span><span>Licensed insurance agent</span><span>Evening appointments</span><span>Sunday hours</span><span>Wendover Avenue office</span></div>
+      </div>
     </div>
   </div>
 
