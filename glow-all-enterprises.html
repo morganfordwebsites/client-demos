@@ -396,7 +396,9 @@
     .day small{display:none}
     .bform .row2,.form .row2{grid-template-columns:1fr}
     .contact-list li{grid-template-columns:1fr;gap:.2rem}
-    .strip-in{justify-content:flex-start;gap:1.2rem}
+    .strip-in{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:1.4rem;padding-block:.7rem;scrollbar-width:none;-ms-overflow-style:none}
+    .strip-in::-webkit-scrollbar{display:none}
+    .strip-in span{white-space:nowrap}
     .concept .wrap{font-size:.6rem;letter-spacing:.12em}
     .concept .wrap span:last-child{display:none}
     .callbar{
