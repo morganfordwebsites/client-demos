@@ -168,13 +168,14 @@
 
   /* photo pair */
   .shots{padding-block:clamp(2.2rem,4.4vw,3.2rem)}
-  .shots-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.9rem,2vw,1.5rem)}
-  .shot{position:relative;overflow:hidden;border:1px solid var(--line-2);border-radius:var(--r);background:#120A10;margin:0}
-  .shot img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(.35) contrast(1.04) brightness(1) saturate(.92)}
-  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(168deg,rgba(80,12,71,.18),rgba(8,5,7,.34));pointer-events:none}
-  .shot figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1.1rem 1.2rem .95rem;background:linear-gradient(to top,rgba(6,4,6,.92) 20%,rgba(6,4,6,0))}
+  .shots-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,1.8rem);align-items:start}
+  .shot{margin:0}
+  .shot-frame{position:relative;overflow:hidden;border:1px solid var(--line-2);border-radius:var(--r);background:#120A10}
+  .shot-frame img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;filter:grayscale(.35) contrast(1.04) saturate(.92)}
+  .shot-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(168deg,rgba(80,12,71,.16),rgba(8,5,7,.3));pointer-events:none}
+  .shot figcaption{padding:.9rem .15rem 0}
   .shot figcaption b{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lilac);font-weight:600}
-  .shot figcaption span{display:block;margin-top:.35rem;font-family:var(--display);font-style:italic;font-size:1rem;color:#F0E3EC;line-height:1.35}
+  .shot figcaption span{display:block;margin-top:.35rem;font-family:var(--display);font-style:italic;font-size:1rem;color:#E4D4DE;line-height:1.35}
 
   /* pricing */
   .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.6rem);margin-top:var(--s4)}
@@ -556,11 +557,11 @@
   <section class="shots" id="shots" aria-label="Notary and insurance at work">
     <div class="wrap shots-in">
       <figure class="shot">
-        <img src="glow-all-notary.jpg" alt="A notary seal press, fountain pen and reading glasses on a document" width="1200" height="800" loading="lazy">
+        <div class="shot-frame"><img src="glow-all-notary.jpg" alt="A notary seal press, fountain pen and reading glasses on a document" width="1200" height="800" loading="lazy"></div>
         <figcaption><b>Notary</b><span>The seal goes on at the desk, in front of the signer.</span></figcaption>
       </figure>
       <figure class="shot">
-        <img src="glow-all-insurance.jpg" alt="A model house, car keys and a tied policy folder on a desk" width="1200" height="800" loading="lazy">
+        <div class="shot-frame"><img src="glow-all-insurance.jpg" alt="A model house, car keys and a tied policy folder on a desk" width="1200" height="800" loading="lazy"></div>
         <figcaption><b>Insurance</b><span>Home, auto and business cover, reviewed at the same table.</span></figcaption>
       </figure>
     </div>
