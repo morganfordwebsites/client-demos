@@ -99,8 +99,10 @@
     flex:none;display:grid;place-items:center;background:#F7F1F5;
     border-radius:4px;padding:5px 7px;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 0 0 1px rgba(80,12,71,.10);
   }
-  .brand-plate img{display:block;height:34px;width:auto}
-  .foot-brand .brand-plate img{height:46px}
+  .brand-plate img{display:block;height:30px;width:auto}
+  .brand-plate--lg{padding:10px 12px;border-radius:5px}
+  .brand-plate--lg img{height:74px}
+  .foot-lockup{margin-right:0}
   .brand-txt{display:flex;flex-direction:column;line-height:1.12}
   .brand-name{font-family:var(--display);font-size:1.06rem;letter-spacing:-.01em}
   .brand-sub{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lilac-dim);margin-top:.28rem}
@@ -355,6 +357,8 @@
     .bform .row2,.form .row2{grid-template-columns:1fr}
     .contact-list li{grid-template-columns:1fr;gap:.2rem}
     .strip-in{justify-content:flex-start;gap:1.2rem}
+    .concept .wrap{font-size:.6rem;letter-spacing:.12em}
+    .concept .wrap span:last-child{display:none}
     .callbar{
       display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
       background:rgba(21,8,17,.97);backdrop-filter:blur(10px);
@@ -384,7 +388,7 @@
 <header class="site-head">
   <div class="wrap head-in">
     <a class="brand" href="#top" aria-label="Glow All Enterprises, home">
-<span class="brand-plate"><img src="glow-all-logo.png" alt="Glow All Enterprises" width="258" height="301" loading="eager"></span>
+<span class="brand-plate"><img src="glow-all-monogram.png" alt="" width="192" height="227" loading="eager"></span>
       <span class="brand-txt">
         <span class="brand-name">Glow All Enterprises</span>
         <span class="brand-sub">Notary &middot; Signing Agent &middot; Insurance</span>
@@ -892,12 +896,8 @@
 <footer>
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <a class="brand" href="#top" aria-label="Glow All Enterprises, home">
-  <span class="brand-plate"><img src="glow-all-logo.png" alt="Glow All Enterprises" width="258" height="301" loading="eager"></span>
-        <span class="brand-txt">
-          <span class="brand-name">Glow All Enterprises</span>
-          <span class="brand-sub">Notary &middot; Signing Agent &middot; Insurance</span>
-        </span>
+      <a class="brand foot-lockup" href="#top" aria-label="Glow All Enterprises, home">
+        <span class="brand-plate brand-plate--lg"><img src="glow-all-logo.png" alt="Glow All Enterprises" width="258" height="301" loading="lazy"></span>
       </a>
       <p>A notary public, loan signing agent, and licensed insurance agent working out of Suite A2 on East Wendover Avenue in Greensboro, North Carolina.</p>
     </div>
