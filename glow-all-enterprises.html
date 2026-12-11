@@ -39,7 +39,9 @@
     --s1:.5rem;--s2:.85rem;--s3:1.25rem;--s4:1.9rem;--s5:2.8rem;--s6:4rem;--s7:5.5rem;
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:112px;scroll-behavior:smooth}
+  @media(max-width:620px){html{scroll-padding-top:96px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{
     margin:0;background:var(--ink);color:var(--paper);
     font-family:var(--sans);font-size:1.02rem;line-height:1.65;
