@@ -149,3 +149,24 @@
     });
   }
 })();
+
+/* product viewer: drag to rotate */
+document.querySelectorAll('[data-viewer]').forEach(function (v) {
+  var down = false, sx = 0, sy = 0;
+  v.addEventListener('pointerdown', function (e) {
+    down = true; sx = e.clientX; sy = e.clientY;
+    v.classList.add('is-dragging');
+    if (v.setPointerCapture) { try { v.setPointerCapture(e.pointerId); } catch (err) {} }
+  });
+  v.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var ry = Math.max(-20, Math.min(20, (e.clientX - sx) / 12));
+    var rx = Math.max(-12, Math.min(12, -(e.clientY - sy) / 18));
+    v.style.setProperty('--ry', ry + 'deg');
+    v.style.setProperty('--rx', rx + 'deg');
+  });
+  function end() { down = false; v.classList.remove('is-dragging'); }
+  v.addEventListener('pointerup', end);
+  v.addEventListener('pointercancel', end);
+  v.addEventListener('pointerleave', end);
+});
