@@ -1,14 +1,39 @@
-/* Hero video lightbox: click the blurred photo or the play chip. */
+/* Hero media lightbox.
+   Shows the still photograph. If glow-all-signing.mp4 is present and playable,
+   the lightbox switches to the video automatically (no markup change needed). */
 (function () {
   "use strict";
   var modal = document.getElementById("vidModal");
   if (!modal) return;
 
+  var box = modal.querySelector(".vid-box");
   var video = document.getElementById("vidPlayer");
   var openers = document.querySelectorAll("[data-video-open]");
   var closers = modal.querySelectorAll("[data-video-close]");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lastFocus = null;
+  var canPlay = false;
+
+  function enableVideo() {
+    if (canPlay) return;
+    canPlay = true;
+    if (box) box.classList.add("can-play");
+    if (!modal.hidden && video && !reduce) {
+      var started = video.play();
+      if (started && started.catch) started.catch(function () {});
+    }
+  }
+
+  if (video) {
+    video.addEventListener("canplay", enableVideo);
+    var source = video.querySelector("source");
+    if (source) {
+      source.addEventListener("error", function () {
+        canPlay = false;
+        if (box) box.classList.remove("can-play");
+      });
+    }
+  }
 
   function openModal(event) {
     lastFocus = event.currentTarget;
@@ -16,7 +41,7 @@
     document.body.classList.add("vid-open");
     var closeBtn = modal.querySelector(".vid-x");
     if (closeBtn) closeBtn.focus();
-    if (video && !reduce) {
+    if (video && canPlay && !reduce) {
       var started = video.play();
       if (started && started.catch) started.catch(function () {});
     }
