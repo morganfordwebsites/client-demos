@@ -95,7 +95,10 @@ em{font-style:italic;color:var(--purple-2)}
 .vid-backdrop{position:absolute;inset:0;background:rgba(16,9,12,.88);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:0;padding:0;cursor:pointer}
 .vid-box{position:relative;z-index:1;width:min(960px,100%);background:#1C1015;border-radius:14px;
   padding:.6rem .6rem 0;border:1px solid rgba(201,167,221,.26);box-shadow:0 40px 90px -40px #000}
-.vid-box video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2A1A21;border-radius:10px}
+.vid-box video{display:none;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2A1A21;border-radius:10px}
+.vid-box.can-play video{display:block}
+.vid-still{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#2A1A21}
+.vid-box.can-play .vid-still{display:none}
 .vid-cap{color:#E6D8C6;font-size:.82rem;line-height:1.5;margin:.7rem .5rem .85rem}
 .vid-x{position:absolute;top:-15px;right:-15px;width:38px;height:38px;border-radius:50%;
   border:1px solid rgba(201,167,221,.42);background:#2A1A21;color:#F7EFE0;font-size:1.15rem;line-height:1;
