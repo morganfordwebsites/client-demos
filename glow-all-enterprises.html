@@ -40,17 +40,21 @@
 <main>
 
   <section class="hero">
+    <button class="hero-media" type="button" data-video-open aria-label="Play a short video of a notary and a client signing a document">
+      <img src="glow-all-office-light.jpg" alt="" width="1200" height="800">
+    </button>
     <div class="wrap hero-in">
-      <div>
-        <span class="open-pill" id="openPill"><i></i><span id="openText">Checking hours</span></span>
-        <h1>Notarized<br><em>and covered.</em></h1>
-        <p class="lede">A notary public and licensed insurance agent in Greensboro. One desk, one visit, evenings and Sundays.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="glow-all-book.html">Book a time</a>
-          <a class="btn btn-ghost" href="tel:+13368408796">Call 336-840-8796</a>
-        </div>
+      <span class="open-pill" id="openPill"><i></i><span id="openText">Checking hours</span></span>
+      <h1>Notarized<br><em>and covered.</em></h1>
+      <p class="lede">A notary public and licensed insurance agent in Greensboro. One desk, one visit, evenings and Sundays.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="glow-all-book.html">Book a time</a>
+        <a class="btn btn-ghost" href="tel:+13368408796">Call 336-840-8796</a>
       </div>
-      <div class="photo"><img src="glow-all-office-light.jpg" alt="A bright, welcoming office with a light wood desk and a plant" width="1200" height="800"></div>
+      <button class="hero-play" type="button" data-video-open>
+        <span class="pip" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l8 5-8 5z"/></svg></span>
+        Watch a signing <small>0:08</small>
+      </button>
     </div>
   </section>
 
@@ -124,6 +128,18 @@
       </div>
     </div>
   </section>
+
+  <div class="vid" id="vidModal" hidden>
+    <button class="vid-backdrop" type="button" data-video-close aria-label="Close video"></button>
+    <div class="vid-box" role="dialog" aria-modal="true" aria-label="A notary and a client signing a document">
+      <button class="vid-x" type="button" data-video-close aria-label="Close">&times;</button>
+      <video id="vidPlayer" controls playsinline preload="metadata" poster="glow-all-signing-poster.jpg">
+        <source src="glow-all-signing.mp4" type="video/mp4">
+      </video>
+      <p class="vid-cap">A notary and a client signing a document at the desk on East Wendover Avenue.</p>
+    </div>
+  </div>
+  <script src="glow-all-video.js" defer></script>
 </main>
 <footer>
   <div class="wrap foot-in">
