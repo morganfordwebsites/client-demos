@@ -1,6 +1,8 @@
-/* Styles Notary NYC — interactions */
+/* Styles Notary NYC — interactions (v2) */
 (function () {
   "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- mobile nav ---------- */
   var toggle = document.querySelector(".nav-toggle");
@@ -19,7 +21,6 @@
   }
 
   /* ---------- reveal on scroll ---------- */
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var items = document.querySelectorAll(".rv");
   if (reduce || !("IntersectionObserver" in window)) {
     items.forEach(function (el) { el.classList.add("in"); });
@@ -31,48 +32,69 @@
           io.unobserve(en.target);
         }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
     items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- ticker drifts with scroll (no endless loop) ---------- */
+  var track = document.querySelector("[data-ticker]");
+  if (track && !reduce) {
+    var shift = 0, raf = null;
+    var update = function () {
+      raf = null;
+      track.style.transform = "translate3d(" + (-shift).toFixed(1) + "px,0,0)";
+    };
+    var onScroll = function () {
+      var max = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+      shift = Math.min(max, window.scrollY * 0.42);
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   /* ---------- hours helpers (America/New_York, 10:00–22:00 daily) ---------- */
   var OPEN_H = 10, CLOSE_H = 22;
-  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-  function nyParts() {
+  function nyNow() {
     var fmt = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/New_York",
-      weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
     });
     var out = {};
     fmt.formatToParts(new Date()).forEach(function (p) { out[p.type] = p.value; });
-    return { hour: parseInt(out.hour, 10) % 24, minute: parseInt(out.minute, 10), weekday: out.weekday };
-  }
-
-  function fmtHour(h) {
-    var suffix = h >= 12 ? "PM" : "AM";
-    var base = h % 12 === 0 ? 12 : h % 12;
-    return base + " " + suffix;
+    return { h: parseInt(out.hour, 10) % 24, m: parseInt(out.minute, 10), s: parseInt(out.second, 10) };
   }
 
   var live = document.querySelector("[data-live-status]");
-  if (live) {
-    var t = nyParts();
-    var mins = t.hour * 60 + t.minute;
-    var isOpen = mins >= OPEN_H * 60 && mins < CLOSE_H * 60;
-    if (isOpen) {
+  function paintStatus() {
+    if (!live) return;
+    var t = nyNow();
+    var mins = t.h * 60 + t.m;
+    if (mins >= OPEN_H * 60 && mins < CLOSE_H * 60) {
       live.innerHTML = '<span class="live-dot" aria-hidden="true"></span>Open now &middot; until 10 PM';
     } else {
-      var label = mins < OPEN_H * 60 ? "Opens today at 10 AM" : "Closed &middot; opens 10 AM";
-      live.innerHTML = '<span class="live-dot closed" aria-hidden="true"></span>' + label;
+      live.innerHTML = '<span class="live-dot closed" aria-hidden="true"></span>' +
+        (mins < OPEN_H * 60 ? "Opens today &middot; 10 AM" : "Closed &middot; opens 10 AM");
     }
   }
+
+  var clock = document.querySelector("[data-clock]");
+  function paintClock() {
+    if (!clock) return;
+    var t = nyNow();
+    var suffix = t.h >= 12 ? "PM" : "AM";
+    var base = t.h % 12 === 0 ? 12 : t.h % 12;
+    var mm = (t.m < 10 ? "0" : "") + t.m;
+    clock.textContent = base + ":" + mm + " " + suffix;
+  }
+  paintStatus(); paintClock();
+  if (live || clock) { setInterval(function () { paintStatus(); paintClock(); }, 30000); }
 
   /* highlight today's row in any hours table */
   var todayIdx = new Date().toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "long" });
   document.querySelectorAll("[data-hours] tr").forEach(function (tr) {
-    var d = tr.getAttribute("data-day");
-    if (d === todayIdx) tr.classList.add("is-today");
+    if (tr.getAttribute("data-day") === todayIdx) tr.classList.add("is-today");
   });
 
   /* ---------- appointment picker ---------- */
@@ -80,15 +102,13 @@
   if (booker) {
     var dayWrap = booker.querySelector("[data-days]");
     var slotWrap = booker.querySelector("[data-slots]");
-    var out = booker.querySelector("[data-out]");
+    var out = booker.querySelector("[data-out]") || document.querySelector("[data-out]");
     var picked = { day: null, slot: null };
 
-    // next 7 calendar days in New York
-    var nyNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+    var ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
     var days = [];
     for (var i = 0; i < 7; i++) {
-      var d = new Date(nyNow.getFullYear(), nyNow.getMonth(), nyNow.getDate() + i);
-      days.push(d);
+      days.push(new Date(ny.getFullYear(), ny.getMonth(), ny.getDate() + i));
     }
 
     function renderDays() {
@@ -112,7 +132,7 @@
       });
     }
 
-    var SLOT_MIN = 30, START = 10 * 60, END = 21 * 60 + 30; // 10:00 AM – 9:30 PM
+    var SLOT_MIN = 30, START = 10 * 60, END = 21 * 60 + 30;
     function slotLabel(m) {
       var h = Math.floor(m / 60), mm = m % 60;
       var suffix = h >= 12 ? "PM" : "AM";
@@ -123,7 +143,7 @@
     function renderSlots() {
       slotWrap.innerHTML = "";
       if (picked.day === null) {
-        slotWrap.innerHTML = '<p class="small">Pick a day to see times.</p>';
+        slotWrap.innerHTML = '<p class="small">Pick a day to see the hours the desk is open.</p>';
         return;
       }
       var groups = [
@@ -132,14 +152,14 @@
         { name: "Evening", from: 17 * 60, to: END }
       ];
       var isToday = picked.day === 0;
-      var nowMin = nyNow.getHours() * 60 + nyNow.getMinutes();
+      var nowMin = ny.getHours() * 60 + ny.getMinutes();
 
       groups.forEach(function (g) {
         var grid = document.createElement("div");
         grid.className = "slots";
         var count = 0;
         for (var m = g.from; m <= g.to; m += SLOT_MIN) {
-          if (isToday && m <= nowMin + 45) continue; // keep a little lead time
+          if (isToday && m <= nowMin + 45) continue;
           var b = document.createElement("button");
           b.type = "button";
           b.className = "slot";
@@ -169,15 +189,18 @@
 
     function renderOut() {
       if (picked.day === null || picked.slot === null) {
-        out.innerHTML = '<p class="small">Choose a day and a time, and this card fills in. Nothing is sent anywhere &mdash; this is a concept preview.</p>';
+        out.innerHTML = '<p class="mono" style="color:rgba(241,234,218,.55)">Your request</p>' +
+          '<p class="picked">Nothing chosen yet</p>' +
+          '<p class="small">Choose a day and a time and this card fills in. Nothing is sent anywhere &mdash; this is a concept preview.</p>';
         return;
       }
       var d = days[picked.day];
       var dateStr = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
       out.innerHTML =
-        '<p class="picked">' + dateStr + " at " + slotLabel(picked.slot) + "</p>" +
-        '<p class="small">Requested for 321 St Nicholas Ave. Call to confirm the slot &mdash; a call is the only booking method at this address.</p>' +
-        '<a class="btn btn-primary" href="tel:+16462178833">Call to confirm &middot; (646) 217-8833</a>';
+        '<p class="mono" style="color:rgba(241,234,218,.55)">Your request</p>' +
+        '<p class="picked">' + dateStr + "<br>" + slotLabel(picked.slot) + "</p>" +
+        '<p class="small">Requested for 321 St Nicholas Ave. Call to confirm the slot &mdash; a phone call is the only booking method at this address.</p>' +
+        '<a class="btn btn-brass" href="tel:+16462178833">Call to confirm &middot; (646) 217-8833</a>';
     }
 
     renderDays();
@@ -197,6 +220,31 @@
         ok.focus();
       }
       form.querySelectorAll("input,textarea,button").forEach(function (el) { el.disabled = true; });
+    });
+  }
+
+
+  /* ---------- scroll progress ---------- */
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.body.appendChild(bar);
+  var onProg = function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + "%";
+  };
+  window.addEventListener("scroll", onProg, { passive: true });
+  onProg();
+
+  /* ---------- magnetic primary buttons ---------- */
+  if (!reduce && window.matchMedia("(hover:hover)").matches) {
+    document.querySelectorAll(".btn-brass").forEach(function (b) {
+      b.addEventListener("mousemove", function (e) {
+        var r = b.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        b.style.transform = "translate(" + (dx * 6).toFixed(1) + "px," + (dy * 5 - 1).toFixed(1) + "px)";
+      });
+      b.addEventListener("mouseleave", function () { b.style.transform = ""; });
     });
   }
 

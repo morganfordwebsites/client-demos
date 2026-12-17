@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="6" fill="#07271A"/>
-  <circle cx="32" cy="32" r="21" fill="none" stroke="#B8862F" stroke-width="2.4"/>
-  <circle cx="32" cy="32" r="16" fill="none" stroke="#F6F3EB" stroke-width="1" stroke-dasharray="1.6 3"/>
-  <path d="M32 25.5c3.4 0 5.4 2.2 5.4 5.1 0 3.4-2.8 5.2-5.4 5.2v3.4" fill="none" stroke="#F6F3EB" stroke-width="2.6" stroke-linecap="round"/>
-  <circle cx="32" cy="43.4" r="1.9" fill="#B8862F"/>
+  <rect width="64" height="64" rx="6" fill="#08150E"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#C6A15B" stroke-width="1.5"/>
+  <text x="32" y="39" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#F1EADA" text-anchor="middle">SN</text>
 </svg>
