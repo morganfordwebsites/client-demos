@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://morganfordwebsites.github.io/client-demos/johnvolpe/sitemap.xml
