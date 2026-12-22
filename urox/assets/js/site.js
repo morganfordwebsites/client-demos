@@ -170,3 +170,62 @@ document.querySelectorAll('[data-viewer]').forEach(function (v) {
   v.addEventListener('pointercancel', end);
   v.addEventListener('pointerleave', end);
 });
+
+/* ---- motion layer: stagger, counters, parallax ---- */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  /* stagger reveals among siblings */
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) {
+      return c.classList && c.classList.contains('reveal');
+    });
+    var i = sibs.indexOf(el);
+    if (i > 0) el.style.transitionDelay = Math.min(i * 90, 360) + 'ms';
+  });
+
+  /* counters */
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, target = parseInt(el.getAttribute('data-count'), 10) || 0, t0 = null;
+        function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / 1100, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (c) { cio.observe(c); });
+  }
+
+  /* parallax on scene imagery */
+  var pxs = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  if (pxs.length) {
+    var ticking = false;
+    function frame() {
+      ticking = false;
+      var vh = window.innerHeight;
+      pxs.forEach(function (img) {
+        var host = img.parentElement;
+        if (!host) return;
+        var r = host.getBoundingClientRect();
+        if (r.bottom < -240 || r.top > vh + 240) return;
+        var speed = parseFloat(img.getAttribute('data-parallax')) || 0.1;
+        var mid = r.top + r.height / 2 - vh / 2;
+        var shift = Math.max(-1, Math.min(1, mid / (vh / 2))) * speed * 100;
+        img.style.transform = 'translate3d(0,' + shift.toFixed(2) + 'px,0) scale(1.08)';
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    frame();
+  }
+})();
