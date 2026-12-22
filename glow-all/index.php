@@ -108,6 +108,6 @@ require __DIR__ . '/inc/head.php';
       <p class="vid-cap">A notary and a client signing a document at the desk on East Wendover Avenue.</p>
     </div>
   </div>
-  <script src="glow-all-video.js" defer></script>
+  <script src="glow-all-video.js?v=<?= e(BIZ_ASSET_VERSION) ?>" defer></script>
 
 <?php require __DIR__ . '/inc/foot.php'; ?>
