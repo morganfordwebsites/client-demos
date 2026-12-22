@@ -91,9 +91,7 @@ h1 .l3 i em{font-style:normal;color:var(--tomato)}
 .hmeta{display:flex;flex-direction:column;gap:7px;text-align:right;color:var(--mut);white-space:nowrap}
 .hmeta b{color:var(--ink);font-weight:500}
 .hscroll{position:absolute;left:var(--pad);bottom:18px;z-index:4;display:flex;align-items:center;gap:10px;color:var(--mut)}
-.hscroll .bar{width:46px;height:1px;background:var(--line);position:relative;overflow:hidden}
-.hscroll .bar::after{content:'';position:absolute;inset:0;background:var(--tomato);transform-origin:left;animation:sweep 2.4s var(--ease) infinite}
-@keyframes sweep{0%{transform:scaleX(0)}55%{transform:scaleX(1)}100%{transform:scaleX(1) translateX(100%)}}
+.hscroll .bar{width:46px;height:1px;background:var(--tomato);opacity:.55}
 
 /* ---------- section furniture ---------- */
 .sec{position:relative;padding:clamp(56px,9vw,120px) 0}
@@ -521,7 +519,7 @@ footer .faddr{font-size:13.5px;color:#B8AE9E;line-height:1.7}
     var h = document.documentElement.scrollHeight - window.innerHeight;
     prog.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
   }
-  window.addEventListener('scroll', function(){ onScroll(); checkReveals(); }, {passive:true});
+  window.addEventListener('scroll', function(){ onScroll(); checkReveals(); frameRail(); }, {passive:true});
   window.addEventListener('resize', checkReveals);
   onScroll();
 
@@ -563,36 +561,39 @@ footer .faddr{font-size:13.5px;color:#B8AE9E;line-height:1.7}
   }
   checkReveals();
 
-  /* horizontal chapters */
+  /* horizontal chapters: scroll-driven, no idle loop */
   var stage = document.getElementById('jstage'), track = document.getElementById('jtrack'),
-      fill = document.getElementById('jfill'), cur = document.getElementById('jcur'),
-      cards = [].slice.call(track.children);
-  var pin = document.querySelector('.jpin');
+      fill = document.getElementById('jfill'), cur = document.getElementById('jcur');
   var narrow = window.matchMedia('(max-width:1000px)');
+  var travel = 0, stageTop = 0, stageH = 0, lastP = -1;
 
-  function setPinned(){
-    if(narrow.matches || rm){ stage.style.height = ''; track.style.transform = ''; return; }
-    var travel = track.scrollWidth - window.innerWidth + 40;
-    stage.style.height = Math.max(window.innerHeight, travel * 1.05 + window.innerHeight * 0.2) + 'px';
-  }
-
-  function frame(){
-    if(!narrow.matches && !rm){
-      var r = stage.getBoundingClientRect();
-      var total = stage.offsetHeight - window.innerHeight;
-      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-      var travel = Math.max(0, track.scrollWidth - window.innerWidth + 40);
-      track.style.transform = 'translate3d(' + (-p * travel) + 'px,0,0)';
-      fill.style.width = (p * 100) + '%';
-      var idx = Math.min(11, Math.floor(p * 12));
-      var n = String(idx + 1);
-      cur.textContent = n.length < 2 ? '0' + n : n;
+  function measureRail(){
+    if(narrow.matches || rm){
+      stage.style.height = ''; track.style.transform = ''; travel = 0; return;
     }
+    travel = Math.max(0, track.scrollWidth - window.innerWidth + 40);
+    stage.style.height = Math.max(window.innerHeight, travel * 1.05 + window.innerHeight * 0.2) + 'px';
+    stageTop = stage.getBoundingClientRect().top + (window.scrollY || window.pageYOffset);
+    stageH = stage.offsetHeight;
+    lastP = -1;
   }
-  function loop(){ frame(); requestAnimationFrame(loop); }
-  setPinned();
-  if(!rm) requestAnimationFrame(loop);
-  window.addEventListener('resize', function(){ setPinned(); frame(); });
+
+  function frameRail(){
+    if(!travel) return;
+    var y = window.scrollY || window.pageYOffset;
+    var p = Math.min(1, Math.max(0, (y - stageTop) / Math.max(1, stageH - window.innerHeight)));
+    if(Math.abs(p - lastP) < 0.0004) return;
+    lastP = p;
+    track.style.transform = 'translate3d(' + (-p * travel) + 'px,0,0)';
+    fill.style.width = (p * 100) + '%';
+    var n = String(Math.min(12, Math.floor(p * 12) + 1));
+    cur.textContent = n.length < 2 ? '0' + n : n;
+  }
+
+  measureRail();
+  frameRail();
+  window.addEventListener('resize', function(){ measureRail(); frameRail(); });
+  window.addEventListener('load', function(){ measureRail(); frameRail(); });
 
   /* chips */
   [].slice.call(document.querySelectorAll('.chip')).forEach(function(c){
