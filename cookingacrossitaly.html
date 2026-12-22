@@ -161,10 +161,12 @@ h2.sh em{font-style:italic;color:var(--tomato)}
 .jpmeta span.rule{flex:1;height:1px;background:var(--lined);max-width:110px}
 .jpanel p{font-size:clamp(14px,1.06vw,16px);line-height:1.62;color:#C6BCAC;max-width:34ch;min-height:6.2em}
 .jpnest{display:flex;align-items:center;gap:10px;margin-top:clamp(14px,2.2vh,24px)}
-.jpnest button{width:36px;height:36px;border:1px solid var(--lined);background:none;color:var(--bone);font-size:14px;cursor:pointer;transition:background .35s,border-color .35s,color .35s}
+.jpnest button{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--lined);background:none;color:var(--bone);font-size:15px;line-height:1;cursor:pointer;transition:background .35s,border-color .35s,color .35s,opacity .35s}
+.jpnest button:disabled{opacity:.28;cursor:default;pointer-events:none}
+.jpnest button:active:not(:disabled){transform:translateY(1px)}
 .jpnest button:hover{background:#E4644B;border-color:#E4644B;color:#17140F}
 .jpnest span{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mutd)}
-.jpanel.swap{animation:pswap .6s var(--ease)}
+.jptext.swap{animation:pswap .55s var(--ease)}
 @keyframes pswap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .jindex{display:flex;flex-direction:column;border-top:1px solid var(--lined)}
 .jindex .ititle{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--mutd);padding:7px 0 8px}
@@ -462,10 +464,12 @@ h1 span i{animation:rise 1.15s var(--ease) both, settle 1.8s var(--ease) both}
           <button class="jreset" id="jreset">Whole route</button>
         </div>
         <div class="jpanel" id="jpanel">
+          <div class="jptext" id="jptext">
           <div class="jpnum" id="jpnum">01</div>
           <h3 id="jpname">Lucca</h3>
           <div class="jpmeta" id="jpmeta"><span>Tuscany</span><span class="rule"></span></div>
           <p id="jpnote"></p>
+          </div>
           <div class="jpnest">
             <button id="jprev" aria-label="Previous stop">&#8592;</button>
             <button id="jnext" aria-label="Next stop">&#8594;</button>
@@ -739,7 +743,8 @@ h1 span i{animation:rise 1.15s var(--ease) both, settle 1.8s var(--ease) both}
     var jpanel=document.getElementById('jpanel'), jnum=document.getElementById('jpnum'),
         jname=document.getElementById('jpname'), jmeta=document.getElementById('jpmeta'),
         jnote=document.getElementById('jpnote'), jcur=document.getElementById('jcur'),
-        jindex=document.getElementById('jindex');
+        jindex=document.getElementById('jindex'), jptext=document.getElementById('jptext'),
+        jprevEl=document.getElementById('jprev'), jnextEl=document.getElementById('jnext');
     var pins=[], rows=[], jcurIdx=-1;
 
     STOPS.forEach(function(st,i){
@@ -826,15 +831,21 @@ h1 span i{animation:rise 1.15s var(--ease) both, settle 1.8s var(--ease) both}
       pins.forEach(function(p,j){ p.g.classList.toggle('on', j===i); });
       rows.forEach(function(r,j){ r.classList.toggle('on', j===i); });
       iroute.style.strokeDashoffset=(LEN*(1-FRAC[i]))+'px';
-      jpanel.classList.remove('swap'); void jpanel.offsetWidth; jpanel.classList.add('swap');
+      jptext.classList.remove('swap'); void jptext.offsetWidth; jptext.classList.add('swap');
     }
     function go(i){
-      i=Math.max(0,Math.min(11,i));
+      var n=STOPS.length;
+      i=((i%n)+n)%n;
       if(i===jcurIdx) return;
       jcurIdx=i; setStop(i); tweenTo(STOPS[i].vb);
     }
-    document.getElementById('jprev').addEventListener('click',function(){ go(jcurIdx-1); });
-    document.getElementById('jnext').addEventListener('click',function(){ go(jcurIdx+1); });
+    jprevEl.addEventListener('click',function(){ go(jcurIdx-1); });
+    jnextEl.addEventListener('click',function(){ go(jcurIdx+1); });
+    document.addEventListener('keydown',function(e){
+      if(e.target && /input|textarea/i.test(e.target.tagName)) return;
+      if(e.key==='ArrowRight') go(jcurIdx+1);
+      if(e.key==='ArrowLeft') go(jcurIdx-1);
+    });
     var jreset=document.getElementById('jreset');
     if(jreset) jreset.addEventListener('click',function(){ tweenTo(OVERVIEW); });
 
