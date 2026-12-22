@@ -29,3 +29,6 @@ function e(?string $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
+
+/** Bump this when CSS or JS changes, so browsers fetch the new file. */
+const BIZ_ASSET_VERSION = '20261222';
