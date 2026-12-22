@@ -103,7 +103,7 @@ h1 .l3 i em{font-style:normal;color:var(--tomato)}
 
 /* ---------- ribbon of regions ---------- */
 .ribbon{background:var(--bone);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(9px,1.3vw,16px) 0}
-.rrow{overflow:hidden;white-space:nowrap}
+.rrow{overflow:hidden;white-space:nowrap;contain:paint}
 .rrow.alt{margin-top:clamp(1px,.3vw,5px)}
 .rtrack{display:inline-block;white-space:nowrap;animation:mq 46s linear infinite;will-change:transform}
 .rrow.alt .rtrack{animation-direction:reverse;animation-duration:56s}
@@ -778,11 +778,10 @@ h1 span i{animation:rise 1.15s var(--ease) both, settle 1.8s var(--ease) both}
       return best;
     });
 
-    var vbCur=OVERVIEW.slice(), vbFrom=OVERVIEW.slice(), vbTo=OVERVIEW.slice(), rafId=null, t0=0;
+    var vbCur=OVERVIEW.slice(), vbFrom=OVERVIEW.slice(), vbTo=OVERVIEW.slice(), rafId=null, t0=0, mapW=600;
     function applyVB(vb){
       imap.setAttribute('viewBox', vb.map(function(n){ return n.toFixed(1); }).join(' '));
-      var cw = imap.clientWidth || 600;
-      var k = vb[2] / cw;
+      var k = vb[2] / (mapW || 600);
       pins.forEach(function(p){
         p.dot.setAttribute('r',(4.4*k).toFixed(2));
         p.ring.setAttribute('r',(9.5*k).toFixed(2));
@@ -796,9 +795,15 @@ h1 span i{animation:rise 1.15s var(--ease) both, settle 1.8s var(--ease) both}
       applyVB(vbCur);
       if(pr<1){ rafId=requestAnimationFrame(tick); } else { rafId=null; }
     }
+    var vbTimer=null;
     function tweenTo(vb){
       vbFrom=vbCur.slice(); vbTo=vb.slice(); t0=performance.now();
       if(!rafId) rafId=requestAnimationFrame(tick);
+      clearTimeout(vbTimer);
+      vbTimer=setTimeout(function(){
+        if(rafId){ cancelAnimationFrame(rafId); rafId=null; }
+        vbCur=vbTo.slice(); applyVB(vbCur);
+      },1000);
     }
     function setStop(i,continuous){
       var st=STOPS[i];
@@ -836,11 +841,12 @@ h1 span i{animation:rise 1.15s var(--ease) both, settle 1.8s var(--ease) both}
     document.getElementById('jprev').addEventListener('click',function(){ go(jcurIdx-1); });
     document.getElementById('jnext').addEventListener('click',function(){ go(jcurIdx+1); });
 
+    mapW = imap.clientWidth || 600;
     applyVB(OVERVIEW);
     jcurIdx=0; setStop(0,false);
     window.addEventListener('scroll', onScrollJourney, {passive:true});
-    window.addEventListener('resize', function(){ applyVB(vbCur); onScrollJourney(); });
-    window.addEventListener('load', function(){ applyVB(vbCur); onScrollJourney(); });
+    window.addEventListener('resize', function(){ mapW = imap.clientWidth || 600; applyVB(vbCur); onScrollJourney(); });
+    window.addEventListener('load', function(){ mapW = imap.clientWidth || 600; applyVB(vbCur); onScrollJourney(); });
     onScrollJourney();
   }
 
