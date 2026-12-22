@@ -1,0 +1,20 @@
+# Glow All Enterprises - PHP site
+DirectoryIndex index.php
+
+# Serve the .php pages when an old .html link is followed
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^glow-all-enterprises\.html$ index.php [R=301,L]
+  RewriteRule ^glow-all-notary\.html$ notary.php [R=301,L]
+  RewriteRule ^glow-all-insurance\.html$ insurance.php [R=301,L]
+  RewriteRule ^glow-all-pricing\.html$ pricing.php [R=301,L]
+  RewriteRule ^glow-all-book\.html$ book.php [R=301,L]
+</IfModule>
+
+# Cache the stylesheet and photos for a week
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 7 days"
+  ExpiresByType image/png "access plus 7 days"
+</IfModule>
