@@ -118,8 +118,8 @@ h1.hero-h .l2{display:block;font-style:italic;color:var(--rose)}
   padding:15px 26px;border-radius:var(--r);font-size:14px;font-weight:600;letter-spacing:.01em;
   transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease),color .22s var(--ease);
 }
-.btn-solid{background:var(--ink);color:var(--paper);box-shadow:0 10px 26px rgba(38,34,30,.16)}
-.btn-solid:hover{background:var(--rose-deep);transform:translateY(-3px);box-shadow:0 16px 34px rgba(152,66,75,.28)}
+.btn-solid{background:#A94851;color:#FFF8F2;box-shadow:0 10px 26px rgba(152,66,75,.22)}
+.btn-solid:hover{background:#8F3A42;transform:translateY(-3px);box-shadow:0 16px 34px rgba(152,66,75,.3)}
 .btn-line{border:1px solid var(--line);color:var(--ink)}
 .btn-line:hover{border-color:var(--ink);transform:translateY(-3px)}
 .btn .arw{transition:transform .3s var(--ease)}
@@ -130,15 +130,15 @@ h1.hero-h .l2{display:block;font-style:italic;color:var(--rose)}
 .hmeta .star{color:var(--rose);letter-spacing:.08em}
 
 /* collage */
-.collage{position:relative;margin-bottom:34px;min-width:0}
+.collage{position:relative;margin-bottom:24px;min-width:0}
 .collage-main{
   position:relative;overflow:hidden;border-radius:var(--r);
-  aspect-ratio:4/5;box-shadow:0 26px 60px rgba(38,34,30,.14);
+  height:min(58vh,600px);box-shadow:0 26px 60px rgba(38,34,30,.14);
 }
-.collage-main img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);will-change:transform}
+.collage-main img{width:100%;height:100%;object-fit:cover;object-position:center 45%;transform:scale(1.03);will-change:transform}
 .collage-main::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,34,30,.16) 0%,transparent 34%,rgba(38,34,30,.30) 100%)}
 .collage-cover{
-  position:absolute;left:-30px;bottom:-26px;width:36%;
+  position:absolute;left:-30px;bottom:-24px;width:33%;
   transform:rotate(-4deg);transform-origin:bottom left;
   box-shadow:0 20px 44px rgba(38,34,30,.30);
   border-radius:1px;overflow:hidden;transition:transform .5s var(--ease);
@@ -149,7 +149,7 @@ h1.hero-h .l2{display:block;font-style:italic;color:var(--rose)}
   border:4px solid var(--paper);box-shadow:0 10px 26px rgba(38,34,30,.20);object-fit:cover;
 }
 .hcard{
-  position:absolute;right:-14px;bottom:-26px;width:57%;
+  position:absolute;right:-14px;bottom:18px;width:56%;
   background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
   padding:15px 17px 13px;box-shadow:0 18px 40px rgba(38,34,30,.14);
 }
@@ -434,7 +434,8 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
   .hgrid,.agrid,.rgrid,.bgrid,.cgrid,.sec-head{grid-template-columns:1fr}
   .hgrid{gap:44px}
   .collage{margin-bottom:44px;max-width:520px}
-  .rpanel{position:static;min-height:0;order:-1;margin-bottom:18px}
+  .rpanel{position:static;min-height:0;margin:0 0 16px;padding:20px 20px 14px;background:rgba(251,246,238,.94);border:1px solid var(--line);border-radius:var(--r)}
+  .rp-place{font-size:clamp(30px,9vw,40px)}
   .bcover-wrap{max-width:340px;margin-inline:auto}
   .book .bgrid{gap:40px}
   .fgrid{grid-template-columns:1fr 1fr}
@@ -450,15 +451,16 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
   h1.hero-h{font-size:clamp(42px,11.5vw,64px)}
   .hero .wm{font-size:150px;top:2%}
   .collage{max-width:100%;margin-bottom:56px}
-  .collage-cover{left:-12px;width:40%;bottom:-20px}
+  .collage-main{height:min(54vh,430px)}
+  .collage-cover{left:-12px;width:38%;bottom:-18px}
   .collage-ava{width:72px;height:72px;top:-14px;right:10px}
-  .hcard{position:relative;right:auto;bottom:auto;margin:52px 0 0 26%;width:74%;padding:14px 16px 12px}
+  .hcard{position:relative;right:auto;bottom:auto;margin:46px 0 0 20%;width:80%;padding:14px 16px 12px}
   .hcard a.hc-tel{font-size:23px}
   .hcard .hc-foot{font-size:10.5px;flex-wrap:wrap}
   .hmeta{gap:8px 18px}
-  .mosaic{grid-template-columns:repeat(6,1fr)}
-  .t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 6;aspect-ratio:4/3;margin-top:0}
-  .t2,.t4{aspect-ratio:3/4}
+  .mosaic{grid-template-columns:repeat(2,1fr);gap:10px}
+  .t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 1;aspect-ratio:1/1;margin-top:0}
+  .t1,.t6{grid-column:span 2;aspect-ratio:4/3}
   .hitem{grid-template-columns:52px 1fr;gap:14px}
   .cline{grid-template-columns:1fr;gap:3px}
   .specs{grid-template-columns:1fr 1fr}
@@ -517,7 +519,7 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
           <div><b>Cookbook</b> Tablo, 2020</div>
           <div><b>162</b> pages</div>
           <div><b>12</b> regions of Italy</div>
-          <div><span class="star">★★★★★</span> 4.9 on Amazon</div>
+          <div><span class="star">★</span> 4.9 on Amazon · 28 ratings</div>
         </div>
       </div>
 
@@ -564,7 +566,7 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
             <div class="fact rv"><div class="fn">01</div><div class="ft"><b>Seven salons and day spas</b>, built, developed and owned over forty-some years.</div></div>
             <div class="fact rv"><div class="fn">02</div><div class="ft"><b>Grandma Toste's cannoli</b>, a family recipe in use since 1940, made and distributed in Chicagoland.</div></div>
             <div class="fact rv"><div class="fn">03</div><div class="ft"><b>Twelve regions of Italy</b>, cooked in their own kitchens with the chefs and instructors who live there.</div></div>
-            <div class="fact rv"><div class="fn">04</div><div class="ft"><b>Cooking Across Italy</b>, published by Tablo in December 2020, 162 pages, maps and colour photographs.</div></div>
+            <div class="fact rv"><div class="fn">04</div><div class="ft"><b>Cooking Across Italy</b>, published by Tablo in December 2020: 162 pages, with photographs from the classes and the places.</div></div>
           </div>
         </div>
       </div>
@@ -579,7 +581,7 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
           <div class="eyebrow label rv"><span class="bar"></span>The journey</div>
           <h2 class="rv">From Lucca<br>to the island of <em>Sicily</em>.</h2>
         </div>
-        <p class="rv">Twelve places, and a cooking class in each one. Meet the locals, the chefs and the instructors, and take home the recipe they actually cook at home. Pick a place to see where its chapter begins.</p>
+        <p class="rv">Twelve places, and a cooking class in each one. Meet the locals, the chefs and the instructors, and their favourite recipes from their own places. Pick a place to see where its chapter begins.</p>
       </div>
 
       <div class="rgrid">
@@ -627,7 +629,7 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
         <div class="bk-eyebrow label rv"><span class="bar"></span>The cookbook</div>
         <h2 class="rv">Cooking Across Italy:<br><em>Cooking Italian Simply</em><br>for Family and Friends</h2>
         <div class="sub rv">Lucrezia Toste O'Brien · Tablo, 2020</div>
-        <p class="bp rv">Not just a cookbook, a travelogue or a memoir — it's about food, fun and friends. Every chapter opens with the region it came from, then the recipes: antipasti and breads, entrées and meat dishes, soups, stews and sauces, salads and desserts. Maps, colour photographs of the classes, the dishes and the people met along the way.</p>
+        <p class="bp rv">Not just a cookbook, a travelogue or a memoir — it's about food, fun and friends. Each chapter takes a region, then the recipes: antipasti and breads, entrées and meat dishes, soups, stews and sauces, salads and desserts. Colour photographs of the classes, the dishes and the people met along the way.</p>
         <div class="specs rv">
           <div class="spec"><div class="sv" data-count="162">162</div><div class="sl">Pages</div></div>
           <div class="spec"><div class="sv" data-count="12">12</div><div class="sl">Regions</div></div>
@@ -639,7 +641,7 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
         </blockquote>
         <div class="ctas rv">
           <a class="btn btn-solid" href="https://www.amazon.com/Cooking-Across-Italy-Lucrezia-OBrien/dp/1649694385" target="_blank" rel="noopener">Buy the book on Amazon <svg class="arw" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a class="btn btn-line" href="mailto:lou@lucreziaobrien.com?subject=Signed%20copy%20of%20Cooking%20Across%20Italy">Ask about a signed copy</a>
+          <a class="btn btn-line" href="mailto:lou@lucreziaobrien.com?subject=Cooking%20Across%20Italy">Write to Lucrezia</a>
         </div>
         <div class="bnote rv">Hardcover, ISBN 978-1649694386 · Also stocked through Barnes &amp; Noble and other booksellers.</div>
       </div>
@@ -661,7 +663,7 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
         <figure class="tile t2 rv"><img src="cookingacrossitaly-assets/fritters.jpg" alt="A plate of golden fried fritters" width="760" height="1014"><figcaption>Fritters <i>02</i></figcaption></figure>
         <figure class="tile t3 rv"><img src="cookingacrossitaly-assets/zucchini.jpg" alt="A plate of sliced grilled zucchini" width="680" height="504"><figcaption>Grilled zucchini <i>03</i></figcaption></figure>
         <figure class="tile t4 rv"><img src="cookingacrossitaly-assets/peaches.jpg" alt="A dessert plate with peaches on pastry" width="540" height="405"><figcaption>Peaches <i>04</i></figcaption></figure>
-        <figure class="tile t5 rv"><img src="cookingacrossitaly-assets/pastry.jpg" alt="A round pastry dusted with powdered sugar" width="505" height="378"><figcaption>From the dessert chapter <i>05</i></figcaption></figure>
+        <figure class="tile t5 rv"><img src="cookingacrossitaly-assets/pastry.jpg" alt="A round pastry dusted with powdered sugar" width="505" height="378"><figcaption>Pastry, dusted <i>05</i></figcaption></figure>
         <figure class="tile t6 rv"><img src="cookingacrossitaly-assets/fruit.jpg" alt="A pineapple filled with fruit salad" width="560" height="747"><figcaption>Fruit, cut for the table <i>06</i></figcaption></figure>
       </div>
     </div>
@@ -710,12 +712,12 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
           <div class="eyebrow label rv"><span class="bar"></span>Come cook</div>
           <h2 class="rv">A class,<br>or a seat at the <em>table</em>.</h2>
         </div>
-        <p class="rv">Cooking classes, the journeys through Italy that the book came from, and the cookbook itself. Tell us which one you're after and Lucrezia will call you back.</p>
+        <p class="rv">Cooking classes, the journeys through Italy that the book came from, and the cookbook itself. Tell her which one you are after.</p>
       </div>
 
       <div class="cgrid">
         <div class="cinfo">
-          <p class="rv">Classes are kept small and hands-on, in the Italian way: a few dishes, good ingredients, and enough time to sit down and eat what you made. If you're planning a group, a celebration or a trip, call and we'll work out the rest.</p>
+          <p class="rv">For a group, a celebration or a trip of your own, call and she will work out the details with you. The phone and email are hers, and she answers them.</p>
           <div class="clist rv">
             <div class="cline"><span class="ck">Call</span><span class="cv"><a href="tel:+16302630088">+1 630 263-0088</a></span></div>
             <div class="cline"><span class="ck">Email</span><span class="cv"><a href="mailto:lou@lucreziaobrien.com">lou@lucreziaobrien.com</a></span></div>
@@ -727,7 +729,7 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
 
         <form class="form rv" id="cform" novalidate>
           <h3>Ask about a class</h3>
-          <p class="fsub">Three lines is all it takes. Lucrezia answers these herself.</p>
+          <p class="fsub">Three lines is all it takes. Classes, journeys, or the cookbook.</p>
           <div class="chips" role="group" aria-label="What are you interested in?">
             <button type="button" class="chip" aria-pressed="true">A cooking class</button>
             <button type="button" class="chip" aria-pressed="false">A journey to Italy</button>
@@ -879,11 +881,23 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
     elFill.style.width = (Number(d.n)/12*100).toFixed(1) + '%';
   }
 
+  var rgrid = document.querySelector('.rgrid');
+  var rpanel = document.querySelector('.rpanel');
+  var mqNarrow = window.matchMedia('(max-width:1000px)');
+
+  function placePanel(i){
+    if(!mqNarrow.matches){ if(rpanel.parentNode !== rgrid) rgrid.appendChild(rpanel); return; }
+    var row = rows[i];
+    if(row.nextElementSibling !== rpanel) row.parentNode.insertBefore(rpanel, row.nextElementSibling);
+  }
+  mqNarrow.addEventListener ? mqNarrow.addEventListener('change', function(){ placePanel(current); }) : null;
+
   function select(i, instant){
     if(i === current && !instant) return;
     if(busy && !instant) return;
     rows.forEach(function(r, k){ r.setAttribute('aria-selected', k===i ? 'true' : 'false'); });
     current = i;
+    placePanel(i);
     if(instant || rm){ paint(rows[i]); return; }
     busy = true;
     inner.classList.remove('in'); inner.classList.add('out');
@@ -893,6 +907,8 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
       busy = false;
     }, 190);
   }
+
+  placePanel(current);
 
   rows.forEach(function(row, i){
     row.addEventListener('mouseenter', function(){ select(i); });
