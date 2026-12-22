@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23C33A22'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' fill='%23F2EDE4' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bone:#F2EDE4; --bone2:#E7DFD1; --bone3:#DCD2C1;
@@ -17,7 +17,7 @@
   --tomato:#C33A22; --olive:#5A6B3B;
   --mut:#6E6558; --mutd:#A79C8B;
   --line:rgba(23,20,15,.16); --lined:rgba(242,237,228,.16);
-  --disp:'Bodoni Moda',Georgia,serif;
+  --disp:'Fraunces',Georgia,serif;
   --text:'Archivo',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.19,1,.22,1);
@@ -30,7 +30,7 @@ img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
-.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.02em;line-height:.92}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.02em;line-height:.92;font-variation-settings:'opsz' 96,'wght' 400,'SOFT' 30,'WONK' 1}
 .wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
 
 /* top progress */
@@ -67,7 +67,7 @@ nav a:hover{border-bottom-color:var(--tomato)}
 .hinner{position:relative;z-index:3;width:100%}
 .hlabel{display:flex;align-items:center;gap:12px;color:var(--mut);margin-bottom:clamp(14px,2.4vh,28px)}
 .hlabel .dot{width:5px;height:5px;background:var(--tomato);border-radius:50%;flex:0 0 5px}
-h1{font-family:var(--disp);font-weight:400;font-size:clamp(52px,11.3vw,166px);line-height:1.1;letter-spacing:-.035em;margin-bottom:clamp(14px,2.4vh,26px)}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(50px,10.8vw,158px);line-height:1.1;letter-spacing:-.028em;margin-bottom:clamp(14px,2.4vh,26px);font-variation-settings:'opsz' 120,'wght' 400,'SOFT' 30,'WONK' 1}
 h1 span{display:block;overflow:hidden;height:1.1em}
 h1 span + span{margin-top:-.26em}
 h1 span i{display:block;font-style:normal;line-height:1.1;animation:rise 1.15s var(--ease) both}
@@ -100,7 +100,7 @@ h1 .l3 i em{font-style:normal;color:var(--tomato)}
 .sidx .rule{flex:1;height:1px;background:var(--line)}
 .dark .sidx{color:var(--mutd)}
 .dark .sidx .rule{background:var(--lined)}
-h2.sh{font-family:var(--disp);font-weight:400;font-size:clamp(34px,5.6vw,74px);line-height:.94;letter-spacing:-.03em;max-width:18ch}
+h2.sh{font-family:var(--disp);font-weight:400;font-size:clamp(32px,5.3vw,70px);line-height:.98;letter-spacing:-.022em;max-width:19ch;font-variation-settings:'opsz' 96,'wght' 400,'SOFT' 30,'WONK' 1}
 h2.sh em{font-style:italic;color:var(--tomato)}
 
 /* reveal */
@@ -114,7 +114,7 @@ h2.sh em{font-style:italic;color:var(--tomato)}
 .jstage{position:relative}
 .jpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4vh,48px) 0}
 .jhead{padding:0 var(--pad);margin-bottom:clamp(18px,3vh,34px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.jhead h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.4vw,60px);line-height:.96;letter-spacing:-.03em}
+.jhead h2{font-family:var(--disp);font-weight:400;font-size:clamp(28px,4.2vw,58px);line-height:1;letter-spacing:-.02em;font-variation-settings:'opsz' 96,'wght' 400,'SOFT' 30,'WONK' 1}
 .jhead h2 em{font-style:italic;color:#E4644B}
 .jcount{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--mutd)}
 .jcount b{color:var(--bone);font-weight:500}
@@ -272,6 +272,69 @@ footer .faddr{font-size:13.5px;color:#B8AE9E;line-height:1.7}
   html{scroll-behavior:auto}
   h1 span i{transform:none}
   .rv{opacity:1;transform:none}
+}
+/* ---------- motion layer ---------- */
+/* the display face settles as it rises: optical size, weight and softness all move */
+@keyframes settle{
+  from{font-variation-settings:'opsz' 144,'wght' 260,'SOFT' 100,'WONK' 0}
+  to{font-variation-settings:'opsz' 120,'wght' 400,'SOFT' 30,'WONK' 1}
+}
+h1 span i{animation:rise 1.15s var(--ease) both, settle 1.8s var(--ease) both}
+
+/* words lift into place */
+.w{display:inline-block;overflow:hidden;padding:.02em .06em .18em;margin:-.02em -.06em -.18em;vertical-align:bottom}
+.wi{display:inline-block;transform:translateY(112%);transition:transform 1.05s var(--ease);transition-delay:calc(var(--i,0) * .055s)}
+.sw.in .wi{transform:none}
+
+/* the hairline under each section index draws itself */
+.sidx .rule{transform-origin:left center;transform:scaleX(0);transition:transform 1.2s var(--ease) .15s}
+.sidx.in .rule{transform:scaleX(1)}
+
+/* hero photograph drifts against the scroll */
+.hphoto img{transform:scale(1.06) translate3d(0,var(--py,0px),0);will-change:transform}
+.hphoto .cap{opacity:0;transform:translateY(6px);animation:fadein .9s var(--ease) 1.2s forwards}
+@keyframes fadein{to{opacity:1;transform:none}}
+
+/* progress dot */
+#prog::after{content:'';position:absolute;right:-2px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--tomato);box-shadow:0 0 0 3px rgba(195,58,34,.16)}
+
+/* arrow buttons */
+.btn svg{transition:transform .45s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.btn-fill::before{content:'';position:absolute;inset:0;background:#9E2E1A;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);z-index:0}
+.btn-fill:hover::before{transform:scaleX(1)}
+.btn-fill{position:relative;overflow:hidden}
+.btn-fill > *{position:relative;z-index:1}
+
+/* journey cards */
+.card{transition:transform .55s var(--ease),border-color .55s var(--ease),background .55s var(--ease)}
+.card:hover{transform:translateY(-7px)}
+.card.on{border-color:rgba(228,100,75,.55)}
+.card.on .cn{color:#E4644B}
+.card.ph img{transition:transform 1.2s var(--ease)}
+.card.ph:hover img{transform:scale(1.05)}
+
+/* the book leans toward the pointer */
+.bcover{transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.bcover.live{transition:transform .12s linear}
+.bcover .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 62%);opacity:0;transition:opacity .4s}
+.bcover.live .sheen{opacity:1}
+
+/* staggered lists */
+.stag > *{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--n,0) * .045s)}
+.stag.in > *{opacity:1;transform:none}
+
+@media (max-width:760px){
+  .shot figcaption{opacity:1;transform:none}
+  .hphoto img{transform:scale(1.02) translate3d(0,var(--py,0px),0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .wi{transform:none!important}
+  .w{overflow:visible}
+  .sidx .rule{transform:none!important}
+  .stag > *{opacity:1!important;transform:none!important}
+  .hphoto img{transform:none!important}
+  .hphoto .cap{opacity:1;transform:none;animation:none}
 }
 </style>
 </head>
@@ -512,12 +575,16 @@ footer .faddr{font-size:13.5px;color:#B8AE9E;line-height:1.7}
   var specs = document.querySelector('.specs'), counted = false;
 
   /* header + progress */
-  var hdr = document.getElementById('hdr'), prog = document.getElementById('prog');
+  var hdr = document.getElementById('hdr'), prog = document.getElementById('prog'),
+      heroImg = document.querySelector('.hphoto img');
   function onScroll(){
     var y = window.scrollY || window.pageYOffset;
     hdr.classList.toggle('solid', y > 60);
     var h = document.documentElement.scrollHeight - window.innerHeight;
     prog.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
+    if(heroImg && !rm && y < window.innerHeight * 1.5){
+      heroImg.style.setProperty('--py', (y * 0.07).toFixed(1) + 'px');
+    }
   }
   window.addEventListener('scroll', function(){ onScroll(); checkReveals(); frameRail(); }, {passive:true});
   window.addEventListener('resize', checkReveals);
@@ -527,8 +594,59 @@ footer .faddr{font-size:13.5px;color:#B8AE9E;line-height:1.7}
   var hero = document.getElementById('hero');
   hero.classList.add('in');
 
+  /* staggered lists */
+  [].slice.call(document.querySelectorAll('.fcol ul, .facts')).forEach(function(p){
+    p.classList.add('stag', 'rv');
+    [].forEach.call(p.children, function(c, i){ c.style.setProperty('--n', i); });
+  });
+
+  /* display headings: one word at a time, italics and line breaks kept */
+  function splitWords(el){
+    var raw = el.innerHTML.replace(/<br\s*\/?>/gi, ' \u0001 ');
+    var items = [], re = /<em>([\s\S]*?)<\/em>/g, last = 0, m;
+    function push(txt, em){
+      txt.split(/\s+/).forEach(function(w){
+        if(!w) return;
+        if(w.indexOf('\u0001') === 0 || w === '\u0001'){ items.push({br: true}); return; }
+        items.push({txt: w.replace(/\u0001/g, ''), em: em});
+      });
+    }
+    while((m = re.exec(raw))){
+      if(m.index > last) push(raw.slice(last, m.index), false);
+      push(m[1], true);
+      last = m.index + m[0].length;
+    }
+    if(last < raw.length) push(raw.slice(last), false);
+    if(items.length < 2) return;
+    var n = 0;
+    el.innerHTML = items.map(function(it){
+      if(it.br) return '<br>';
+      var inner = it.em ? '<em>' + it.txt + '</em>' : it.txt;
+      return '<span class="w"><span class="wi" style="--i:' + (n++) + '">' + inner + '</span></span>';
+    }).join(' ');
+    el.classList.add('sw');
+  }
+  [].slice.call(document.querySelectorAll('h2')).forEach(splitWords);
+  [].slice.call(document.querySelectorAll('.sidx')).forEach(function(el){ el.classList.add('sw'); });
+
+  /* the book leans toward the pointer */
+  var bc = document.querySelector('.bcover');
+  if(bc && !rm && window.matchMedia('(hover:hover)').matches){
+    var sheen = document.createElement('div'); sheen.className = 'sheen'; bc.appendChild(sheen);
+    bc.addEventListener('pointermove', function(e){
+      var r = bc.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - .5;
+      var py = (e.clientY - r.top) / r.height - .5;
+      bc.classList.add('live');
+      bc.style.transform = 'rotate(-3deg) rotateY(' + (px * 10).toFixed(2) + 'deg) rotateX(' + (-py * 8).toFixed(2) + 'deg)';
+    });
+    bc.addEventListener('pointerleave', function(){
+      bc.classList.remove('live'); bc.style.transform = '';
+    });
+  }
+
   /* reveals: deterministic viewport check */
-  var rvs = [].slice.call(document.querySelectorAll('.rv, .wipe'));
+  var rvs = [].slice.call(document.querySelectorAll('.rv, .wipe, .sw'));
   function inView(el, ratio){
     var r = el.getBoundingClientRect();
     return r.top < window.innerHeight * (ratio || .92) && r.bottom > 0;
@@ -565,6 +683,7 @@ footer .faddr{font-size:13.5px;color:#B8AE9E;line-height:1.7}
   var stage = document.getElementById('jstage'), track = document.getElementById('jtrack'),
       fill = document.getElementById('jfill'), cur = document.getElementById('jcur');
   var narrow = window.matchMedia('(max-width:1000px)');
+  var cards = [].slice.call(track ? track.children : []);
   var travel = 0, stageTop = 0, stageH = 0, lastP = -1;
 
   function measureRail(){
@@ -586,8 +705,10 @@ footer .faddr{font-size:13.5px;color:#B8AE9E;line-height:1.7}
     lastP = p;
     track.style.transform = 'translate3d(' + (-p * travel) + 'px,0,0)';
     fill.style.width = (p * 100) + '%';
-    var n = String(Math.min(12, Math.floor(p * 12) + 1));
+    var idx = Math.min(11, Math.floor(p * 12));
+    var n = String(idx + 1);
     cur.textContent = n.length < 2 ? '0' + n : n;
+    cards.forEach(function(c, i){ c.classList.toggle('on', i === idx || i === idx + 1); });
   }
 
   measureRail();
