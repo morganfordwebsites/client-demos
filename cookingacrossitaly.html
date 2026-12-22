@@ -171,19 +171,19 @@ blockquote+cite{display:block;font-family:var(--mono);font-size:9.5px;letter-spa
 
 /* ---------- TABLE ---------- */
 .table{background:var(--bone2);padding:clamp(56px,9vw,120px) 0}
-.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px);margin-top:clamp(24px,3.6vw,42px)}
+.sheet{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:clamp(180px,21vw,300px) clamp(150px,17.5vw,250px);gap:clamp(9px,1.1vw,16px);margin-top:clamp(24px,3.6vw,42px)}
 .shot{position:relative;overflow:hidden;background:var(--bone3)}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s var(--ease)}
 .shot:hover img{transform:scale(1.045)}
 .shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 14px 12px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#F7F2E8;background:linear-gradient(transparent,rgba(23,20,15,.82));opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .shot:hover figcaption{opacity:1;transform:none}
 .shot figcaption i{font-style:normal;opacity:.6}
-.s1{grid-row:span 2;aspect-ratio:3/4}
-.s2{aspect-ratio:4/3}
-.s3{aspect-ratio:4/3}
-.s4{aspect-ratio:1/1}
-.s5{aspect-ratio:1/1}
-.s6{grid-column:span 2;aspect-ratio:16/9}
+.s1{grid-column:span 5}
+.s2{grid-column:span 4}
+.s3{grid-column:span 3}
+.s4{grid-column:span 3}
+.s5{grid-column:span 4}
+.s6{grid-column:span 5}
 
 /* ---------- CLASSES ---------- */
 .classes{background:var(--ink);color:var(--bone);padding:clamp(56px,9vw,120px) 0}
@@ -249,9 +249,10 @@ footer .faddr{font-size:13.5px;color:#B8AE9E;line-height:1.7}
   .specs{grid-template-columns:1fr 1fr}
   .spec+.spec{border-left:0}
   .spec:nth-child(2n){padding-left:14px;border-left:1px solid var(--lined)}
-  .sheet{grid-template-columns:repeat(2,1fr);gap:10px}
-  .s1{grid-row:span 1;aspect-ratio:4/5}
-  .s6{grid-column:span 2;aspect-ratio:4/3}
+  .sheet{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:auto;gap:10px}
+  .shot{aspect-ratio:1/1}
+  .s1,.s2,.s3,.s4,.s5,.s6{grid-column:span 1}
+  .shot figcaption{opacity:1;transform:none}
   .hport .cap{display:none}
   .mcta{display:flex}
   footer{padding-bottom:88px}
@@ -265,7 +266,7 @@ footer .faddr{font-size:13.5px;color:#B8AE9E;line-height:1.7}
   .brand b{font-size:15px}
   .tel{padding:8px 10px;font-size:10px}
   .sheet{grid-template-columns:1fr}
-  .s6{grid-column:span 1}
+  .s6{grid-column:span 1;aspect-ratio:4/5}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
