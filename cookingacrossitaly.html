@@ -140,10 +140,10 @@ h2.sh em{font-style:italic;color:var(--tomato)}
 .jgrid{display:grid;grid-template-columns:1.1fr .84fr .68fr;gap:clamp(18px,2.6vw,44px);padding:0 var(--pad);align-items:start}
 .jmapcol{display:flex;flex-direction:column;gap:2px}
 .jmapwrap{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(300px,48vh,470px)}
-#imap{width:100%;height:100%;display:block;overflow:visible}
-.itland{fill:rgba(242,237,228,.05);stroke:rgba(242,237,228,.3);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.itroute{fill:none;stroke:#E4644B;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.85;transition:stroke-dashoffset 1.15s var(--ease)}
-.ipin{cursor:pointer}
+#imap{width:100%;height:100%;display:block;overflow:hidden;touch-action:manipulation}
+.itland{fill:rgba(242,237,228,.05);stroke:rgba(242,237,228,.3);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}
+.itroute{fill:none;stroke:#E4644B;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.85;transition:stroke-dashoffset 1.15s var(--ease);pointer-events:none}
+.ipin{cursor:pointer;pointer-events:auto}
 .ipin .dot{fill:#8A8071;transition:fill .4s var(--ease)}
 .ipin .ring{fill:none;stroke:#E4644B;stroke-width:1;opacity:0;vector-effect:non-scaling-stroke;transition:opacity .4s var(--ease)}
 .ipin .pn{fill:#17140F;font-family:var(--mono);font-weight:500;opacity:0}
