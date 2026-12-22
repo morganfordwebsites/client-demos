@@ -111,6 +111,7 @@ h1 .l3 i em{font-style:normal;color:var(--tomato)}
 .rrow.alt b{color:var(--tomato)}
 .rtrack i{font-style:normal;color:var(--tomato);font-size:clamp(10px,1.1vw,16px);vertical-align:.9em;padding:0 .1em}
 .rrow.alt i{color:var(--ink);opacity:.4}
+.ribbon.idle .rtrack{animation-play-state:paused}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- section furniture ---------- */
@@ -848,6 +849,14 @@ h1 span i{animation:rise 1.15s var(--ease) both, settle 1.8s var(--ease) both}
     window.addEventListener('resize', function(){ mapW = imap.clientWidth || 600; applyVB(vbCur); onScrollJourney(); });
     window.addEventListener('load', function(){ mapW = imap.clientWidth || 600; applyVB(vbCur); onScrollJourney(); });
     onScrollJourney();
+  }
+
+  /* pause the marquee when it is off screen */
+  var rib=document.querySelector('.ribbon');
+  if(rib && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ rib.classList.toggle('idle', !e.isIntersecting); });
+    },{rootMargin:'240px'}).observe(rib);
   }
 
   /* chips */
