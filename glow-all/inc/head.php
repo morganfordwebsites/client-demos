@@ -29,12 +29,12 @@ $nav = [
 <meta property="og:title" content="<?= e($page_title) ?>">
 <meta property="og:description" content="<?= e($page_desc) ?>">
 <meta property="og:image" content="<?= e(BIZ_SITE) ?>/glow-all-logo.png">
-<link rel="icon" type="image/png" sizes="64x64" href="glow-all-favicon.png">
-<link rel="apple-touch-icon" href="glow-all-touch.png">
+<link rel="icon" type="image/png" sizes="64x64" href="glow-all-favicon.png?v=<?= e(BIZ_ASSET_VERSION) ?>">
+<link rel="apple-touch-icon" href="glow-all-touch.png?v=<?= e(BIZ_ASSET_VERSION) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="glow-all.css">
+<link rel="stylesheet" href="glow-all.css?v=<?= e(BIZ_ASSET_VERSION) ?>">
 </head>
 <body>
 <header class="site-head">
