@@ -3,500 +3,295 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cooking Across Italy — Lucrezia Toste O'Brien · Cooking classes in Naperville &amp; journeys through Italy</title>
+<title>Cooking Across Italy · Lucrezia Toste O'Brien · Naperville, Illinois</title>
 <meta name="description" content="Cooking Across Italy, by Lucrezia Toste O'Brien. Cooking classes, culinary journeys through twelve regions of Italy, and the cookbook: Cooking Italian Simply for Family and Friends. Naperville, Illinois. Call +1 630 263-0088.">
-<meta name="theme-color" content="#FBF6EE">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23B4555D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23FBF6EE' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#17140F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23C33A22'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' fill='%23F2EDE4' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FBF6EE; --paper2:#F3E9DA; --paper3:#EDE0CD;
-  --ink:#26221E; --soft:#6A6057;
-  --rose:#B4555D; --rose-deep:#98424B;
-  --olive:#5D6B45;
-  --line:rgba(38,34,30,.14);
-  --line-soft:rgba(38,34,30,.08);
-  --r:2px;
-  --s1:14px; --s2:24px; --s3:40px; --s4:64px; --s5:96px; --s6:140px;
-  --t-label:11px;
-  --ease:cubic-bezier(.22,.61,.36,1);
+  --bone:#F2EDE4; --bone2:#E7DFD1; --bone3:#DCD2C1;
+  --ink:#17140F; --ink2:#201C16;
+  --tomato:#C33A22; --olive:#5A6B3B;
+  --mut:#6E6558; --mutd:#A79C8B;
+  --line:rgba(23,20,15,.16); --lined:rgba(242,237,228,.16);
+  --disp:'Bodoni Moda',Georgia,serif;
+  --text:'Archivo',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --pad:clamp(20px,5vw,72px);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  font-family:'Instrument Sans',system-ui,sans-serif;
-  background:var(--paper); color:var(--ink);
-  font-size:17px; line-height:1.62; letter-spacing:-.005em;
-  -webkit-font-smoothing:antialiased; overflow-x:hidden;
-}
-img{display:block;max-width:100%;height:auto}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--text);background:var(--bone);color:var(--ink);font-size:16.5px;line-height:1.66;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:rgba(180,85,93,.22)}
-.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
-.label{font-size:var(--t-label);letter-spacing:.22em;text-transform:uppercase;font-weight:600}
-.rule{height:1px;background:var(--line);border:0}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.02em;line-height:.92}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
 
-/* ---------- banner ---------- */
-.banner{
-  background:var(--ink); color:#F3E9DA; text-align:center;
-  font-size:11px; letter-spacing:.2em; text-transform:uppercase;
-  padding:10px 16px; font-weight:500;
-}
-.banner b{color:#fff;font-weight:600}
-.banner .dot{opacity:.4;margin:0 8px}
+/* top progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--tomato);z-index:120;pointer-events:none}
 
-/* ---------- header ---------- */
-header{
-  position:sticky; top:0; z-index:80;
-  background:rgba(251,246,238,.86);
-  backdrop-filter:blur(14px) saturate(1.2);
-  border-bottom:1px solid transparent;
-  transition:border-color .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
-}
-header.stuck{border-bottom-color:var(--line);box-shadow:0 1px 24px rgba(38,34,30,.05)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 0;transition:padding .3s var(--ease)}
-header.stuck .nav{padding:11px 0}
-.brand{display:flex;flex-direction:column;line-height:1.15}
-.brand .bn{font-family:'Instrument Serif',serif;font-size:23px;letter-spacing:-.015em}
-.brand .bs{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:3px}
-.navlinks{display:flex;gap:30px;align-items:center}
-.navlinks a{
-  font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:500;color:var(--soft);
-  position:relative;padding:4px 0;transition:color .2s var(--ease);
-}
-.navlinks a::after{
-  content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rose);
-  transform:scaleX(0);transform-origin:left;transition:transform .32s var(--ease);
-}
-.navlinks a:hover{color:var(--ink)}
-.navlinks a:hover::after{transform:scaleX(1)}
-.navtel{
-  display:inline-flex;align-items:center;gap:9px;
-  border:1px solid var(--ink); border-radius:var(--r);
-  padding:10px 16px; font-size:13px; font-weight:600; letter-spacing:.01em;
-  transition:background .22s var(--ease),color .22s var(--ease),transform .22s var(--ease);
-}
-.navtel:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
-.navtel svg{width:14px;height:14px}
+/* rail */
+.rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:60;display:none}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(23,20,15,.42)}
+@media(min-width:1280px){.rail{display:block}}
 
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;padding:clamp(30px,4.2vw,50px) 0 clamp(40px,4.4vw,54px)}
-.hero::before{
-  content:'';position:absolute;inset:0;
-  background:
-    radial-gradient(760px 520px at 88% 4%, rgba(180,85,93,.10), transparent 62%),
-    radial-gradient(620px 460px at 2% 92%, rgba(93,107,69,.10), transparent 60%),
-    linear-gradient(178deg,var(--paper) 30%,var(--paper2) 100%);
-  z-index:0;
-}
-.hero .wm{
-  position:absolute; z-index:0; top:-4%; left:-2%;
-  font-family:'Instrument Serif',serif; font-style:italic;
-  font-size:clamp(180px,30vw,420px); line-height:.72; letter-spacing:-.04em;
-  color:transparent; -webkit-text-stroke:1px rgba(38,34,30,.075);
-  pointer-events:none; user-select:none; white-space:nowrap;
-  will-change:transform;
-}
-.hgrid{position:relative;z-index:2;display:grid;min-width:0;grid-template-columns:1.12fr .88fr;gap:clamp(30px,4.4vw,64px);align-items:center}
-.kicker{display:flex;align-items:center;gap:12px;color:var(--rose-deep);margin-bottom:clamp(18px,2.4vw,26px)}
-.kicker .bar{width:34px;height:1px;background:var(--rose);opacity:.6}
-h1.hero-h{
-  font-family:'Instrument Serif',serif;font-weight:400;
-  font-size:clamp(44px,7.6vw,100px); line-height:.9; letter-spacing:-.032em;
-  margin-bottom:clamp(20px,2.6vw,30px);
-}
-h1.hero-h .l2{display:block;font-style:italic;color:var(--rose)}
-.hlede{font-size:clamp(16px,1.35vw,18.5px);color:#3D372F;max-width:50ch;line-height:1.66;margin-bottom:clamp(26px,3vw,36px)}
-.hlede em{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.12em}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:15px 26px;border-radius:var(--r);font-size:14px;font-weight:600;letter-spacing:.01em;
-  transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease),color .22s var(--ease);
-}
-.btn-solid{background:#A94851;color:#FFF8F2;box-shadow:0 10px 26px rgba(152,66,75,.22)}
-.btn-solid:hover{background:#8F3A42;transform:translateY(-3px);box-shadow:0 16px 34px rgba(152,66,75,.3)}
-.btn-line{border:1px solid var(--line);color:var(--ink)}
-.btn-line:hover{border-color:var(--ink);transform:translateY(-3px)}
-.btn .arw{transition:transform .3s var(--ease)}
-.btn:hover .arw{transform:translateX(4px)}
-.hmeta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:clamp(26px,3.4vw,40px);padding-top:20px;border-top:1px solid var(--line)}
-.hmeta div{display:flex;align-items:baseline;gap:8px;font-size:12.5px;color:var(--soft);letter-spacing:.02em}
-.hmeta b{color:var(--ink);font-weight:600}
-.hmeta .star{color:var(--rose);letter-spacing:.08em}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s var(--ease),border-color .4s var(--ease),padding .4s var(--ease);border-bottom:1px solid transparent;padding:16px 0}
+header.solid{background:rgba(242,237,228,.94);backdrop-filter:blur(14px);border-bottom-color:var(--line);padding:10px 0}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand b{font-family:var(--disp);font-size:17px;font-weight:500;letter-spacing:-.01em}
+.brand i{font-family:var(--mono);font-size:9px;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+nav{display:flex;gap:clamp(14px,2.4vw,34px)}
+nav a{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+nav a:hover{border-bottom-color:var(--tomato)}
+.tel{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;display:flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:9px 14px;transition:background .3s,color .3s}
+.tel:hover{background:var(--ink);color:var(--bone)}
+.tel svg{width:12px;height:12px}
+@media(max-width:900px){nav{display:none}.brand i{display:none}}
 
-/* collage */
-.collage{position:relative;margin-bottom:24px;min-width:0}
-.collage-main{
-  position:relative;overflow:hidden;border-radius:var(--r);
-  height:min(58vh,600px);box-shadow:0 26px 60px rgba(38,34,30,.14);
-}
-.collage-main img{width:100%;height:100%;object-fit:cover;object-position:center 45%;transform:scale(1.03);will-change:transform}
-.collage-main::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,34,30,.16) 0%,transparent 34%,rgba(38,34,30,.30) 100%)}
-.collage-cover{
-  position:absolute;left:-30px;bottom:-24px;width:33%;
-  transform:rotate(-4deg);transform-origin:bottom left;
-  box-shadow:0 20px 44px rgba(38,34,30,.30);
-  border-radius:1px;overflow:hidden;transition:transform .5s var(--ease);
-}
-.collage-cover:hover{transform:rotate(-1.5deg) translateY(-6px)}
-.collage-ava{
-  position:absolute;top:-18px;right:18px;width:98px;height:98px;border-radius:50%;
-  border:4px solid var(--paper);box-shadow:0 10px 26px rgba(38,34,30,.20);object-fit:cover;
-}
-.hcard{
-  position:absolute;right:-14px;bottom:18px;width:56%;
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-  padding:15px 17px 13px;box-shadow:0 18px 40px rgba(38,34,30,.14);
-}
-.hcard .hc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:9px}
-.hcard .hc-name{font-family:'Instrument Serif',serif;font-size:16.5px;line-height:1.12}
-.hcard .hc-tag{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:3px}
-.hcard .hc-badge{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-deep);border:1px solid rgba(180,85,93,.4);border-radius:999px;padding:3px 8px;white-space:nowrap}
-.hcard a.hc-tel{
-  display:flex;align-items:center;gap:10px;
-  font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:-.01em;
-  padding:8px 0 7px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
-  transition:color .2s var(--ease)
-}
-.hcard a.hc-tel:hover{color:var(--rose-deep)}
-.hcard a.hc-tel svg{width:16px;height:16px;flex:0 0 16px;color:var(--rose)}
-.hcard .hc-foot{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--soft);margin-top:8px;letter-spacing:.02em}
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;padding:clamp(96px,13vh,150px) 0 clamp(28px,4vh,44px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(120% 80% at 88% 0%,rgba(195,58,34,.06),transparent 60%);pointer-events:none}
+.hphoto{position:absolute;top:0;right:0;width:38vw;height:82%;overflow:hidden;z-index:1}
+.hphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.04);filter:saturate(.92) contrast(1.04)}
+.hphoto::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bone) 0%,rgba(242,237,228,.35) 16%,transparent 42%)}
+.hphoto .cap{position:absolute;right:12px;bottom:12px;color:rgba(255,255,255,.72);z-index:2;font-size:9px}
+.hinner{position:relative;z-index:3;width:100%}
+.hlabel{display:flex;align-items:center;gap:12px;color:var(--mut);margin-bottom:clamp(14px,2.4vh,28px)}
+.hlabel .dot{width:5px;height:5px;background:var(--tomato);border-radius:50%;flex:0 0 5px}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(56px,12.6vw,182px);line-height:1.1;letter-spacing:-.035em;margin-bottom:clamp(18px,3.2vh,34px)}
+h1 span{display:block;overflow:hidden;height:1.1em}
+h1 span + span{margin-top:-.26em}
+h1 span i{display:block;font-style:normal;line-height:1.1;transform:translateY(104%);transition:transform 1.15s var(--ease)}
+.hero.in h1 span i{transform:none}
+h1 .l2{padding-left:.09em}
+h1 .l2 i{font-style:italic}
+h1 .l3{padding-left:.2em}
+h1 .l3 i em{font-style:normal;color:var(--tomato)}
+.hfoot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,60px);align-items:end;border-top:1px solid var(--line);padding-top:clamp(16px,2.4vh,26px);max-width:min(100%,820px)}
+.hlede{font-size:clamp(15px,1.2vw,17.5px);line-height:1.62;color:#3A342B;max-width:46ch}
+.hcta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:14px 20px;border:1px solid var(--ink);transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.btn:hover{background:var(--ink);color:var(--bone);transform:translateY(-2px)}
+.btn-fill{background:var(--tomato);border-color:var(--tomato);color:#FBF6EE}
+.btn-fill:hover{background:#9E2E1A;border-color:#9E2E1A;color:#FBF6EE}
+.tlink{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .3s}
+.tlink:hover{border-bottom-color:var(--tomato)}
+.hmeta{display:flex;flex-direction:column;gap:7px;text-align:right;color:var(--mut);white-space:nowrap}
+.hmeta b{color:var(--ink);font-weight:500}
+.hscroll{position:absolute;left:var(--pad);bottom:18px;z-index:4;display:flex;align-items:center;gap:10px;color:var(--mut)}
+.hscroll .bar{width:46px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.hscroll .bar::after{content:'';position:absolute;inset:0;background:var(--tomato);transform-origin:left;animation:sweep 2.4s var(--ease) infinite}
+@keyframes sweep{0%{transform:scaleX(0)}55%{transform:scaleX(1)}100%{transform:scaleX(1) translateX(100%)}}
 
-/* hero entrance */
-.ha{opacity:0;transform:translateY(22px)}
-.loaded .ha{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
-.loaded .ha.d1{transition-delay:.05s}
-.loaded .ha.d2{transition-delay:.14s}
-.loaded .ha.d3{transition-delay:.24s}
-.loaded .ha.d4{transition-delay:.34s}
-.loaded .ha.d5{transition-delay:.44s}
-.collage .cl{opacity:0;transform:translateY(28px) scale(.98)}
-.loaded .collage .cl{opacity:1;transform:none;transition:opacity .9s var(--ease),transform 1s var(--ease)}
-.loaded .collage .cl.c1{transition-delay:.18s}
-.loaded .collage .cl.c2{transition-delay:.42s}
-.loaded .collage .cl.c3{transition-delay:.52s}
-.loaded .collage .cl.c4{transition-delay:.62s}
-.loaded .collage-cover.cl.c2{transform:rotate(-4deg)}
-.loaded .collage-cover.cl.c2:hover{transform:rotate(-1.5deg) translateY(-6px)}
+/* ---------- section furniture ---------- */
+.sec{position:relative;padding:clamp(56px,9vw,120px) 0}
+.sidx{display:flex;align-items:baseline;gap:14px;color:var(--mut);margin-bottom:clamp(18px,3vw,30px)}
+.sidx b{color:var(--tomato);font-weight:500}
+.sidx .rule{flex:1;height:1px;background:var(--line)}
+.dark .sidx{color:var(--mutd)}
+.dark .sidx .rule{background:var(--lined)}
+h2.sh{font-family:var(--disp);font-weight:400;font-size:clamp(34px,5.6vw,74px);line-height:.94;letter-spacing:-.03em;max-width:18ch}
+h2.sh em{font-style:italic;color:var(--tomato)}
 
-/* ---------- reveal on scroll ---------- */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .75s var(--ease),transform .85s var(--ease)}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
+.wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.15s var(--ease)}
+.wipe.in{clip-path:inset(0 0 0 0)}
 
-/* ---------- sections ---------- */
-section{position:relative}
-.sec{padding:clamp(56px,8vw,124px) 0}
-.sec-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
-.sec-head h2{
-  font-family:'Instrument Serif',serif;font-weight:400;
-  font-size:clamp(33px,4.7vw,58px);line-height:.98;letter-spacing:-.028em;
-}
-.sec-head h2 em{font-style:italic;color:var(--rose)}
-.sec-head p{color:var(--soft);font-size:16px;line-height:1.7;max-width:46ch}
-.eyebrow{color:var(--rose-deep);margin-bottom:16px;display:flex;align-items:center;gap:11px}
-.eyebrow .bar{width:26px;height:1px;background:var(--rose);opacity:.55}
+/* ---------- JOURNEY ---------- */
+.journey{background:var(--ink);color:var(--bone);position:relative}
+.jstage{position:relative}
+.jpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4vh,48px) 0}
+.jhead{padding:0 var(--pad);margin-bottom:clamp(18px,3vh,34px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.jhead h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.4vw,60px);line-height:.96;letter-spacing:-.03em}
+.jhead h2 em{font-style:italic;color:#E4644B}
+.jcount{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--mutd)}
+.jcount b{color:var(--bone);font-weight:500}
+.jtrack{display:flex;gap:clamp(18px,2.4vw,36px);padding:0 var(--pad);will-change:transform}
+.card{flex:0 0 auto;width:clamp(250px,25vw,330px);border-top:1px solid var(--lined);padding-top:18px;display:flex;flex-direction:column;min-height:clamp(210px,30vh,270px)}
+.card .cn{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:#E4644B;margin-bottom:auto}
+.card h3{font-family:var(--disp);font-size:clamp(30px,3.2vw,44px);font-weight:400;line-height:1;letter-spacing:-.02em;margin:14px 0 6px}
+.card .cm{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mutd);margin-bottom:12px}
+.card p{font-size:13.5px;line-height:1.55;color:#C6BCAC}
+.card.ph{border-top-color:transparent;padding-top:0;width:clamp(230px,23vw,300px)}
+.card.ph figure{position:relative;height:100%;min-height:clamp(210px,30vh,270px);overflow:hidden}
+.card.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card.ph:hover img{transform:scale(1.05)}
+.card.ph figcaption{position:absolute;left:0;bottom:0;right:0;padding:14px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#F2EDE4;background:linear-gradient(transparent,rgba(23,20,15,.8))}
+.jbar{margin:clamp(20px,3.4vh,34px) var(--pad) 0;height:1px;background:var(--lined);position:relative}
+.jbar span{position:absolute;left:0;top:0;height:1px;width:0;background:#E4644B}
+.jhint{margin:12px var(--pad) 0;display:flex;justify-content:space-between;color:var(--mutd)}
 
-/* about */
-.about{background:var(--paper)}
-.agrid{display:grid;grid-template-columns:.82fr 1.18fr;min-width:0;gap:clamp(28px,5vw,72px);align-items:start}
-.aport{position:relative}
-.aport img{width:100%;border-radius:var(--r);box-shadow:0 20px 50px rgba(38,34,30,.14)}
-.aport .acap{
-  position:absolute;left:0;bottom:-1px;right:0;padding:34px 20px 16px;
-  background:linear-gradient(transparent,rgba(38,34,30,.72));color:#F7EFE3;
-  font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-radius:0 0 var(--r) var(--r);
-}
-.abody p{font-size:17.5px;line-height:1.72;color:#3D372F;margin-bottom:18px;max-width:56ch}
-.abody p:first-of-type::first-letter{
-  font-family:'Instrument Serif',serif;font-size:62px;line-height:.8;float:left;
-  padding:6px 10px 0 0;color:var(--rose);
-}
-.facts{margin-top:32px;border-top:1px solid var(--line)}
-.fact{
-  display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:baseline;
-  padding:18px 0;border-bottom:1px solid var(--line);
-  transition:background .3s var(--ease);
-}
-.fact .fn{font-size:11px;letter-spacing:.14em;color:var(--rose);font-weight:600;padding-top:5px}
-.fact .ft{font-size:15.5px;line-height:1.55;color:#3D372F}
-.fact .ft b{font-weight:600;color:var(--ink)}
-.fact:hover{background:rgba(180,85,93,.035)}
+/* ---------- BOOK ---------- */
+.book{background:var(--ink);color:var(--bone);padding:clamp(64px,10vw,140px) 0}
+.bgrid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(32px,6vw,90px);align-items:center}
+.bcover{position:relative;transform:rotate(-3deg)}
+.bcover img{width:100%;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.bcover::after{content:'';position:absolute;inset:0;box-shadow:inset -14px 0 26px -14px rgba(0,0,0,.5)}
+.book h2{font-family:var(--disp);font-size:clamp(32px,4.4vw,60px);font-weight:400;line-height:.98;letter-spacing:-.03em;margin-bottom:20px}
+.book h2 em{font-style:italic;color:#E4644B}
+.book .bl{font-size:15.5px;color:#C6BCAC;max-width:46ch;margin-bottom:clamp(22px,3vw,34px)}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--lined);border-bottom:1px solid var(--lined);margin-bottom:clamp(24px,3.4vw,38px)}
+.spec{padding:16px 14px 16px 0}
+.spec+.spec{padding-left:14px;border-left:1px solid var(--lined)}
+.spec .v{font-family:var(--disp);font-size:clamp(24px,2.6vw,34px);line-height:1;letter-spacing:-.02em}
+.spec .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mutd);margin-top:7px}
+blockquote{font-family:var(--disp);font-style:italic;font-size:clamp(19px,2.1vw,27px);line-height:1.34;color:#EDE5D8;max-width:34ch;margin-bottom:12px}
+blockquote+cite{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mutd);font-style:normal;margin-bottom:clamp(22px,3vw,32px)}
+.book .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.book .btn{border-color:rgba(242,237,228,.4);color:var(--bone)}
+.book .btn:hover{background:var(--bone);color:var(--ink)}
+.book .btn-fill{background:var(--tomato);border-color:var(--tomato);color:#FBF6EE}
+.book .btn-fill:hover{background:#9E2E1A;border-color:#9E2E1A;color:#FBF6EE}
 
-/* ---------- regions ---------- */
-.regions{background:var(--paper2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
-.rgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:start}
-.rlist{border-top:1px solid var(--line)}
-.rrow{
-  display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;
-  width:100%;text-align:left;padding:15px 6px 15px 0;
-  border-bottom:1px solid var(--line);position:relative;
-  transition:padding-left .3s var(--ease),background .3s var(--ease);
-}
-.rrow::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--rose);
-  transform:scaleY(0);transform-origin:center;transition:transform .32s var(--ease);
-}
-.rrow .rn{font-size:11px;letter-spacing:.12em;color:#9C9184;font-weight:600;transition:color .3s var(--ease)}
-.rrow .rp{font-family:'Instrument Serif',serif;font-size:clamp(21px,2.2vw,27px);line-height:1.1;transition:transform .3s var(--ease),color .3s var(--ease)}
-.rrow .ra{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#9C9184;transition:color .3s var(--ease)}
-.rrow:hover,.rrow:focus-visible{padding-left:12px;background:rgba(251,246,238,.7);outline:none}
-.rrow:hover::before,.rrow:focus-visible::before,.rrow[aria-selected="true"]::before{transform:scaleY(1)}
-.rrow[aria-selected="true"]{padding-left:12px;background:rgba(251,246,238,.85)}
-.rrow[aria-selected="true"] .rn{color:var(--rose-deep)}
-.rrow[aria-selected="true"] .rp{color:var(--rose-deep)}
-.rrow:hover .rp{transform:translateX(2px)}
-.rpanel{
-  position:sticky;top:96px;
-  border:1px solid var(--line);border-radius:var(--r);
-  background:var(--paper);padding:clamp(24px,3vw,38px);
-  box-shadow:0 18px 44px rgba(38,34,30,.07);
-  overflow:hidden;min-height:340px;display:flex;flex-direction:column;
-}
-.rpanel::after{
-  content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
-  background:radial-gradient(circle,rgba(180,85,93,.10),transparent 70%);pointer-events:none;
-}
-.rp-inner{transition:opacity .26s var(--ease),transform .26s var(--ease)}
-.rp-inner.out{opacity:0;transform:translateY(-10px)}
-.rp-inner.in{opacity:1;transform:none}
-.rp-kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose-deep);font-weight:600;margin-bottom:auto}
-.rp-place{
-  font-family:'Instrument Serif',serif;font-style:italic;
-  font-size:clamp(40px,5vw,64px);line-height:.92;letter-spacing:-.03em;margin:26px 0 12px;
-}
-.rp-area{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
-.rp-note{font-size:15.5px;line-height:1.62;color:#3D372F;border-top:1px solid var(--line);padding-top:16px;max-width:34ch}
-.rp-bar{display:flex;align-items:center;gap:12px;margin-top:22px}
-.rp-bar .track{flex:1;height:1px;background:var(--line);position:relative}
-.rp-bar .fill{position:absolute;left:0;top:0;height:1px;background:var(--rose);transition:width .4s var(--ease)}
-.rp-bar .cnt{font-size:11px;letter-spacing:.14em;color:var(--soft)}
+/* ---------- HER ---------- */
+.her{background:var(--bone);padding:clamp(56px,9vw,120px) 0}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,70px)}
+.hport{position:relative}
+.hport img{width:100%;filter:contrast(1.03)}
+.hport .cap{position:absolute;left:-34px;bottom:22px;transform:rotate(-90deg);transform-origin:left bottom;font-family:var(--mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.hcopy p{font-size:16.5px;line-height:1.72;color:#332E26;margin-bottom:16px}
+.hcopy p:first-of-type::first-letter{font-family:var(--disp);font-size:64px;line-height:.78;float:left;padding:6px 10px 0 0;color:var(--tomato)}
+.facts{margin-top:clamp(26px,3.4vw,38px);border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.fact .n{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--tomato)}
+.fact .t{font-size:14.5px;line-height:1.55;color:#3A342B}
+.fact .t b{font-weight:600}
 
-/* ---------- book ---------- */
-.book{background:var(--ink);color:#F2E9DC;overflow:hidden;position:relative}
-.book::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(700px 480px at 82% 8%, rgba(180,85,93,.16), transparent 62%),
-             radial-gradient(600px 420px at 0% 100%, rgba(93,107,69,.18), transparent 60%);
-  pointer-events:none;
-}
-.book .wrap{position:relative;z-index:2}
-.bgrid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(32px,5vw,80px);align-items:center}
-.bcover-wrap{position:relative;perspective:1200px}
-.bcover{
-  position:relative;border-radius:1px;overflow:hidden;
-  box-shadow:0 40px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);
-  transform:rotateY(-6deg) rotate(-1.5deg);transform-origin:center;
-  will-change:transform;
-}
-.bcover img{width:100%}
-.bk-eyebrow{color:#E8A9AE;margin-bottom:18px;display:flex;align-items:center;gap:11px}
-.bk-eyebrow .bar{width:26px;height:1px;background:#E8A9AE;opacity:.7}
-.book h2{
-  font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,4.1vw,50px);
-  line-height:1.02;letter-spacing:-.025em;margin-bottom:10px;
-}
-.book h2 em{font-style:italic;color:#E8A9AE}
-.book .sub{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#B7AB9C;margin-bottom:24px}
-.book p.bp{font-size:16.5px;line-height:1.72;color:#D8CDBE;max-width:52ch;margin-bottom:26px}
-.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(242,233,220,.16);border:1px solid rgba(242,233,220,.16);margin-bottom:26px}
-.spec{background:var(--ink);padding:18px 16px}
-.spec .sv{font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,34px);line-height:1;color:#FBF6EE}
-.spec .sl{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#A79B8C;margin-top:8px}
-.quote{border-left:2px solid rgba(232,169,174,.5);padding:4px 0 4px 20px;margin-bottom:26px}
-.quote p{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(19px,2.2vw,23px);line-height:1.42;color:#F0E6D8}
-.quote cite{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#A79B8C;margin-top:12px}
-.book .btn-solid{background:#F2E9DC;color:var(--ink)}
-.book .btn-solid:hover{background:#E8A9AE;color:var(--ink)}
-.book .btn-line{border-color:rgba(242,233,220,.3);color:#F2E9DC}
-.book .btn-line:hover{border-color:#F2E9DC}
-.bnote{font-size:12px;color:#A79B8C;margin-top:18px;letter-spacing:.02em}
+/* ---------- TABLE ---------- */
+.table{background:var(--bone2);padding:clamp(56px,9vw,120px) 0}
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px);margin-top:clamp(24px,3.6vw,42px)}
+.shot{position:relative;overflow:hidden;background:var(--bone3)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s var(--ease)}
+.shot:hover img{transform:scale(1.045)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 14px 12px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#F7F2E8;background:linear-gradient(transparent,rgba(23,20,15,.82));opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.shot:hover figcaption{opacity:1;transform:none}
+.shot figcaption i{font-style:normal;opacity:.6}
+.s1{grid-row:span 2;aspect-ratio:3/4}
+.s2{aspect-ratio:4/3}
+.s3{aspect-ratio:4/3}
+.s4{aspect-ratio:1/1}
+.s5{aspect-ratio:1/1}
+.s6{grid-column:span 2;aspect-ratio:16/9}
 
-/* ---------- recipes ---------- */
-.recipes{background:var(--paper)}
-.mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.4vw,18px)}
-.tile{position:relative;overflow:hidden;border-radius:var(--r);background:var(--paper3)}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .5s var(--ease)}
-.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(38,34,30,.66));opacity:.85;transition:opacity .4s var(--ease)}
-.tile:hover img{transform:scale(1.055)}
-.tile:hover::after{opacity:1}
-.tile figcaption{
-  position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#FBF6EE;
-  font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;
-  display:flex;align-items:baseline;gap:9px;
-}
-.tile figcaption i{font-family:'Instrument Serif',serif;font-style:normal;font-size:14px;letter-spacing:0;opacity:.65}
-.t1{grid-column:span 5;aspect-ratio:5/4}
-.t2{grid-column:span 4;aspect-ratio:4/5;margin-top:clamp(18px,3vw,40px)}
-.t3{grid-column:span 3;aspect-ratio:3/4}
-.t4{grid-column:span 3;aspect-ratio:3/4;margin-top:clamp(-30px,-2vw,0px)}
-.t5{grid-column:span 4;aspect-ratio:4/3}
-.t6{grid-column:span 5;aspect-ratio:5/4;margin-top:clamp(-24px,-1.6vw,0px)}
-
-/* ---------- heritage ---------- */
-.heritage{background:var(--paper2);border-top:1px solid var(--line-soft)}
-.hlist{border-top:1px solid var(--line)}
-.hitem{
-  display:grid;grid-template-columns:76px 1fr;gap:clamp(16px,3vw,44px);
-  padding:clamp(22px,3vw,32px) 0;border-bottom:1px solid var(--line);
-  align-items:start;
-}
-.hitem .hn{
-  font-family:'Instrument Serif',serif;font-size:clamp(24px,2.6vw,32px);line-height:1;
-  color:var(--rose);opacity:.55;transition:opacity .35s var(--ease),transform .35s var(--ease);
-}
-.hitem:hover .hn{opacity:1;transform:translateY(-2px)}
-.hitem h3{font-size:clamp(17px,1.7vw,20px);font-weight:600;margin-bottom:7px;letter-spacing:-.01em}
-.hitem p{font-size:15.5px;line-height:1.66;color:#4A4238;max-width:62ch}
-.hitem .hy{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
-
-/* ---------- classes ---------- */
-.classes{background:var(--paper)}
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:start}
-.cinfo p{font-size:17px;line-height:1.72;color:#3D372F;margin-bottom:20px;max-width:46ch}
-.clist{margin-top:8px;border-top:1px solid var(--line)}
-.cline{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.cline .ck{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
-.cline .cv{font-size:15.5px;line-height:1.5}
-.cline .cv a{border-bottom:1px solid rgba(180,85,93,.4);transition:border-color .2s,color .2s}
-.cline .cv a:hover{color:var(--rose-deep);border-bottom-color:var(--rose-deep)}
-.form{border:1px solid var(--line);border-radius:var(--r);background:var(--paper2);padding:clamp(24px,3vw,34px)}
-.form h3{font-family:'Instrument Serif',serif;font-size:26px;font-weight:400;margin-bottom:6px}
-.form .fsub{font-size:13.5px;color:var(--soft);margin-bottom:22px}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:7px;font-weight:600}
-.field input,.field textarea{
-  width:100%;font:inherit;font-size:15px;color:var(--ink);
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-  padding:12px 14px;transition:border-color .22s var(--ease),box-shadow .22s var(--ease);
-}
-.field input:focus,.field textarea:focus{
-  outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(180,85,93,.13)
-}
-.field textarea{resize:vertical;min-height:96px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chip{
-  border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:12.5px;
-  color:var(--soft);background:var(--paper);transition:all .22s var(--ease)
-}
-.chip:hover{border-color:var(--rose);color:var(--rose-deep)}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.form .btn-solid{width:100%;justify-content:center;margin-top:4px}
-.fnote{font-size:11.5px;line-height:1.6;color:var(--soft);margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.fmsg{
-  display:none;margin-top:14px;padding:14px 16px;border:1px solid rgba(180,85,93,.4);
-  background:rgba(180,85,93,.07);border-radius:var(--r);font-size:13.5px;line-height:1.6
-}
+/* ---------- CLASSES ---------- */
+.classes{background:var(--ink);color:var(--bone);padding:clamp(56px,9vw,120px) 0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px)}
+.classes h2{font-family:var(--disp);font-size:clamp(34px,5vw,66px);line-height:.96;letter-spacing:-.03em;margin-bottom:18px}
+.classes h2 em{font-style:italic;color:#E4644B}
+.classes p.cl{font-size:15.5px;color:#C6BCAC;max-width:42ch;margin-bottom:clamp(22px,3vw,32px)}
+.cline{display:grid;grid-template-columns:82px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--lined);align-items:baseline}
+.cline:first-of-type{border-top:1px solid var(--lined)}
+.cline .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mutd)}
+.cline a,.cline span.v{font-size:16px;color:var(--bone);transition:color .3s}
+.cline a:hover{color:#E4644B}
+.form{background:var(--bone);color:var(--ink);padding:clamp(22px,3vw,34px)}
+.form .fh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.form .fh b{font-family:var(--disp);font-size:20px;font-weight:500;letter-spacing:-.01em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:8px 11px;transition:background .25s,color .25s,border-color .25s}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.fld input,.fld textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;font-family:var(--text);font-size:15px;color:var(--ink);transition:border-color .3s}
+.fld input:focus,.fld textarea:focus{outline:0;border-bottom-color:var(--tomato)}
+.fld textarea{resize:vertical;min-height:66px}
+.form .btn{width:100%;justify-content:center;background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.form .btn:hover{background:var(--tomato);border-color:var(--tomato)}
+.fnote{font-size:12px;line-height:1.55;color:var(--mut);margin-top:14px}
+.fmsg{display:none;margin-top:14px;padding:12px 14px;border-left:2px solid var(--tomato);background:rgba(195,58,34,.06);font-size:13px;line-height:1.55}
 .fmsg.on{display:block}
+.fmsg a{border-bottom:1px solid var(--tomato);color:var(--tomato)}
 
-/* ---------- map / footer ---------- */
-footer{background:var(--ink);color:#D8CDBE;padding:clamp(48px,6vw,80px) 0 0}
-.fgrid{display:grid;grid-template-columns:1.4fr .9fr .9fr;gap:clamp(28px,4vw,56px);padding-bottom:clamp(36px,5vw,56px)}
-.fbrand{font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,34px);line-height:1.05;color:#FBF6EE;margin-bottom:14px}
-.fbrand span{display:block;font-family:'Instrument Sans',sans-serif;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#A79B8C;margin-top:10px}
-footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
-.fcol h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8E8274;margin-bottom:16px;font-weight:600}
-.fcol ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-.fcol a,.fcol span{font-size:14px;color:#D8CDBE;transition:color .2s var(--ease)}
-.fcol a:hover{color:#E8A9AE}
-.socials{display:flex;gap:10px;margin-top:18px}
-.socials a{
-  width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(242,233,220,.18);
-  border-radius:var(--r);transition:all .24s var(--ease)
-}
-.socials a:hover{border-color:#E8A9AE;color:#E8A9AE;transform:translateY(-2px)}
-.socials svg{width:16px;height:16px}
-.mapwrap{border-top:1px solid rgba(242,233,220,.14);position:relative}
-.mapwrap iframe{display:block;width:100%;height:260px;border:0;filter:grayscale(.35) contrast(1.05)}
-.fbottom{
-  border-top:1px solid rgba(242,233,220,.14);display:flex;justify-content:space-between;
-  gap:16px;flex-wrap:wrap;padding:18px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8E8274
-}
-.fbottom a:hover{color:#E8A9AE}
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:var(--bone);border-top:1px solid var(--lined);padding:clamp(44px,6vw,72px) 0 26px}
+.fgrid{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr;gap:clamp(24px,4vw,54px);padding-bottom:clamp(30px,4vw,50px);border-bottom:1px solid var(--lined)}
+footer .fbrand{font-family:var(--disp);font-size:clamp(24px,2.6vw,34px);line-height:1.04;letter-spacing:-.02em;margin-bottom:14px}
+footer .faddr{font-size:13.5px;color:#B8AE9E;line-height:1.7}
+.fcol h4{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mutd);margin-bottom:12px;font-weight:400}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.fcol a,.fcol span{font-size:13.5px;color:#D7CEBE;transition:color .3s}
+.fcol a:hover{color:#E4644B}
+.fbot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:20px;color:var(--mutd)}
+.fbot a:hover{color:#E4644B}
+.mapwrap{filter:grayscale(1) invert(.92) contrast(.9);opacity:.85}
+.mapwrap iframe{display:block;width:100%;height:190px;border:0}
 
 /* sticky mobile cta */
-.mcta{
-  display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;
-  background:rgba(251,246,238,.96);backdrop-filter:blur(12px);
-  border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  gap:10px;
-}
-.mcta a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:var(--r);font-size:13.5px;font-weight:600}
-.mcta .m1{background:var(--ink);color:var(--paper)}
-.mcta .m2{border:1px solid var(--line);color:var(--ink)}
+.mcta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:110;background:rgba(23,20,15,.96);backdrop-filter:blur(12px);border-top:1px solid var(--lined);padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:8px}
+.mcta a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(242,237,228,.3);color:var(--bone)}
+.mcta a.f{background:var(--tomato);border-color:var(--tomato)}
 
 /* ---------- responsive ---------- */
-@media (max-width:1000px){
-  .hgrid,.agrid,.rgrid,.bgrid,.cgrid,.sec-head{grid-template-columns:1fr}
-  .hgrid{gap:44px}
-  .collage{margin-bottom:44px;max-width:520px}
-  .rpanel{position:static;min-height:0;margin:0 0 16px;padding:20px 20px 14px;background:rgba(251,246,238,.94);border:1px solid var(--line);border-radius:var(--r)}
-  .rp-place{font-size:clamp(30px,9vw,40px)}
-  .bcover-wrap{max-width:340px;margin-inline:auto}
-  .book .bgrid{gap:40px}
-  .fgrid{grid-template-columns:1fr 1fr}
-  .fgrid > div:first-child{grid-column:1/-1}
-}
-@media (max-width:760px){
-  body{font-size:16px}
-  .wrap{width:min(1200px,100% - 32px)}
-  .navlinks{display:none}
-  .brand .bn{font-size:20px}
-  .navtel{padding:9px 13px;font-size:12.5px}
-  .hero{padding-top:28px}
-  h1.hero-h{font-size:clamp(42px,11.5vw,64px)}
-  .hero .wm{font-size:150px;top:2%}
-  .collage{max-width:100%;margin-bottom:56px}
-  .collage-main{height:min(54vh,430px)}
-  .collage-cover{left:-12px;width:38%;bottom:-18px}
-  .collage-ava{width:72px;height:72px;top:-14px;right:10px}
-  .hcard{position:relative;right:auto;bottom:auto;margin:46px 0 0 20%;width:80%;padding:14px 16px 12px}
-  .hcard a.hc-tel{font-size:23px}
-  .hcard .hc-foot{font-size:10.5px;flex-wrap:wrap}
-  .hmeta{gap:8px 18px}
-  .mosaic{grid-template-columns:repeat(2,1fr);gap:10px}
-  .t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 1;aspect-ratio:1/1;margin-top:0}
-  .t1,.t6{grid-column:span 2;aspect-ratio:4/3}
-  .hitem{grid-template-columns:52px 1fr;gap:14px}
-  .cline{grid-template-columns:1fr;gap:3px}
+@media(max-width:1000px){
+  .bgrid,.hgrid,.cgrid,.fgrid{grid-template-columns:1fr}
+  .hphoto{width:100%;height:56%;top:auto;bottom:0;opacity:.9}
+  .hphoto::after{background:linear-gradient(180deg,var(--bone) 0%,rgba(242,237,228,.55) 26%,transparent 60%)}
+  .hero{min-height:auto;padding-top:clamp(90px,16vh,130px);padding-bottom:0}
+  .hinner{padding-bottom:clamp(28px,6vh,48px)}
+  h1{font-size:clamp(52px,15vw,110px)}
+  .hfoot{grid-template-columns:1fr;gap:18px;max-width:100%}
+  .hmeta{text-align:left;flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+  .hscroll{display:none}
+  .hero .hphoto{position:relative;width:100%;height:clamp(240px,42vh,380px);margin-top:22px}
+  .hero .hphoto::after{background:linear-gradient(180deg,var(--bone) 0%,rgba(242,237,228,.4) 22%,transparent 55%)}
   .specs{grid-template-columns:1fr 1fr}
+  .spec+.spec{border-left:0}
+  .spec:nth-child(2n){padding-left:14px;border-left:1px solid var(--lined)}
+  .sheet{grid-template-columns:repeat(2,1fr);gap:10px}
+  .s1{grid-row:span 1;aspect-ratio:4/5}
+  .s6{grid-column:span 2;aspect-ratio:4/3}
+  .hport .cap{display:none}
   .mcta{display:flex}
-  footer{padding-bottom:74px}
-  .fact{grid-template-columns:38px 1fr;gap:12px}
+  footer{padding-bottom:88px}
+  .jpin{position:static;height:auto;padding:0 0 40px}
+  .jtrack{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:14px}
+  .card{scroll-snap-align:start;width:78vw}
+  .card.ph{width:64vw}
+  .jbar,.jhint{display:none}
+}
+@media(max-width:560px){
+  .brand b{font-size:15px}
+  .tel{padding:8px 10px;font-size:10px}
+  .sheet{grid-template-columns:1fr}
+  .s6{grid-column:span 1}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
-  .ha,.rv,.collage .cl{opacity:1!important;transform:none!important}
-  .collage-cover,.loaded .collage-cover.cl.c2{transform:none!important}
-  .bcover{transform:none!important}
+  h1 span i{transform:none}
+  .rv{opacity:1;transform:none}
+  .wipe{clip-path:none}
 }
-:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="banner">Website concept preview<span class="dot">·</span><b>Cooking Across Italy</b><span class="dot">·</span>Naperville, Illinois</div>
+<div id="prog"></div>
+<div class="rail"><span>Lucrezia Toste O'Brien · Naperville, Illinois</span></div>
 
 <header id="hdr">
-  <div class="wrap nav">
-    <a href="#top" class="brand" aria-label="Cooking Across Italy, home">
-      <span class="bn">Cooking Across Italy</span>
-      <span class="bs">Lucrezia Toste O'Brien</span>
-    </a>
-    <nav class="navlinks" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#regions">Twelve regions</a>
+  <div class="wrap hrow">
+    <a class="brand" href="#top"><b>Cooking Across Italy</b><i>Lucrezia Toste O'Brien</i></a>
+    <nav>
+      <a href="#journey">The journey</a>
       <a href="#book">The book</a>
-      <a href="#kitchen">From her kitchen</a>
+      <a href="#her">Her</a>
+      <a href="#table">The table</a>
       <a href="#classes">Classes</a>
     </nav>
-    <a class="navtel" href="tel:+16302630088">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-      630 263-0088
+    <a class="tel" href="tel:+16302630088">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z"/></svg>
+      630 263 0088
     </a>
   </div>
 </header>
@@ -504,245 +299,165 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="wm" id="wm" aria-hidden="true">Italia</div>
-    <div class="wrap hgrid">
-      <div class="hcopy">
-        <div class="kicker label ha d1"><span class="bar"></span>Woman-owned · Naperville, Illinois</div>
-        <h1 class="hero-h ha d2">Twelve regions,<span class="l2">one long table.</span></h1>
-        <p class="hlede ha d3">I'm Lucrezia Toste O'Brien. I cook the way my mother and father did, in their kitchens and bakeries, and I spent years collecting the recipes, the chefs and the markets of Italy. <em>Cooking Across Italy</em> is that journey, written down for family and friends.</p>
-        <div class="ctas ha d4">
-          <a class="btn btn-solid" href="#classes">Book a cooking class <svg class="arw" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-line" href="#book">Inside the cookbook</a>
-        </div>
-        <div class="hmeta ha d5">
-          <div><b>Cookbook</b> Tablo, 2020</div>
-          <div><b>162</b> pages</div>
-          <div><b>12</b> regions of Italy</div>
-          <div><span class="star">★</span> 4.9 on Amazon · 28 ratings</div>
-        </div>
-      </div>
-
-      <div class="collage">
-        <figure class="collage-main cl c1">
-          <img src="cookingacrossitaly-assets/buffet.jpg" alt="A long table of dishes set out under a canopy at one of Lucrezia's cooking classes" width="501" height="627">
-        </figure>
-        <img class="collage-ava cl c3" src="cookingacrossitaly-assets/lucrezia.jpg" alt="Lucrezia Toste O'Brien" width="300" height="258">
-        <a class="collage-cover cl c2" href="#book" aria-label="Cooking Across Italy, the cookbook">
-          <img src="cookingacrossitaly-assets/cover.jpg" alt="Cover of Cooking Across Italy: Cooking Italian Simply for Family and Friends" width="462" height="570">
-        </a>
-        <aside class="hcard cl c4">
-          <div class="hc-top">
-            <div>
-              <div class="hc-name">Lucrezia Toste O'Brien</div>
-              <div class="hc-tag">Cooking Across Italy</div>
-            </div>
-            <span class="hc-badge">Classes</span>
-          </div>
-          <a class="hc-tel" href="tel:+16302630088">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-            +1 630 263-0088
-          </a>
-          <div class="hc-foot"><span>Naperville, IL</span><span>Bonita Springs, FL</span></div>
-        </aside>
-      </div>
+  <section class="hero" id="hero">
+    <div class="hphoto wipe">
+      <img src="cookingacrossitaly-assets/buffet.jpg" alt="A long table of dishes set out under a canopy">
+      <span class="cap mono">The table, set</span>
     </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="sec about" id="about">
-    <div class="wrap">
-      <div class="agrid">
-        <div class="aport rv">
-          <img src="cookingacrossitaly-assets/portrait.jpg" alt="Portrait of Lucrezia Toste O'Brien" width="900" height="776">
-          <div class="acap">Lucrezia Toste O'Brien</div>
-        </div>
-        <div class="abody">
-          <div class="eyebrow label rv"><span class="bar"></span>About Lucrezia</div>
-          <h2 class="serif rv" style="font-size:clamp(31px,4.4vw,54px);line-height:.99;letter-spacing:-.028em;margin-bottom:24px">A lifetime in kitchens,<br><em style="color:var(--rose)">then twelve regions.</em></h2>
-          <p class="rv">Before the book there were four decades of building things with her hands. Lucrezia spent more than forty years establishing, developing and owning seven hair salons and day spas. When she retired, she went back to the family kitchen and started making <b>Grandma Toste cannoli desserts</b> — a filling her family has used since 1940 — and distributed them around Chicagoland until the pandemic closed that door.</p>
-          <p class="rv">So she opened another one. The food she grew up around came from her father's work in bakeries and restaurants and her mother's cooking and baking, and the Italy she travelled through gave it somewhere to go. Twelve regions, a cooking class in each town, and the people who taught her. She lives between Naperville, Illinois and Bonita Springs, Florida with her husband David, and when she isn't cooking she's golfing, playing bridge or studying Italian.</p>
-          <div class="facts">
-            <div class="fact rv"><div class="fn">01</div><div class="ft"><b>Seven salons and day spas</b>, built, developed and owned over forty-some years.</div></div>
-            <div class="fact rv"><div class="fn">02</div><div class="ft"><b>Grandma Toste's cannoli</b>, a family recipe in use since 1940, made and distributed in Chicagoland.</div></div>
-            <div class="fact rv"><div class="fn">03</div><div class="ft"><b>Twelve regions of Italy</b>, cooked in their own kitchens with the chefs and instructors who live there.</div></div>
-            <div class="fact rv"><div class="fn">04</div><div class="ft"><b>Cooking Across Italy</b>, published by Tablo in December 2020: 162 pages, with photographs from the classes and the places.</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REGIONS -->
-  <section class="sec regions" id="regions">
-    <div class="wrap">
-      <div class="sec-head">
+    <div class="hinner wrap">
+      <p class="hlabel mono"><span class="dot"></span> Woman-owned · Naperville, Illinois</p>
+      <h1>
+        <span class="l1"><i>Cooking</i></span>
+        <span class="l2"><i>Across</i></span>
+        <span class="l3"><i>Italy<em>.</em></i></span>
+      </h1>
+      <div class="hfoot">
         <div>
-          <div class="eyebrow label rv"><span class="bar"></span>The journey</div>
-          <h2 class="rv">From Lucca<br>to the island of <em>Sicily</em>.</h2>
+          <p class="hlede">Twelve regions, a cooking class in each town, and a book that came out of the trip. Lucrezia Toste O'Brien cooks the way her mother did, and she'll teach you the same.</p>
+          <div class="hcta">
+            <a class="btn btn-fill" href="#classes">Book a cooking class</a>
+            <a class="tlink" href="#book">Inside the cookbook</a>
+          </div>
         </div>
-        <p class="rv">Twelve places, and a cooking class in each one. Meet the locals, the chefs and the instructors, and their favourite recipes from their own places. Pick a place to see where its chapter begins.</p>
+        <div class="hmeta mono">
+          <span><b>162</b> pages</span>
+          <span><b>12</b> regions</span>
+          <span><b>4.9</b> on Amazon</span>
+        </div>
       </div>
+    </div>
+    <div class="hscroll mono"><span class="bar"></span> Scroll</div>
+  </section>
 
-      <div class="rgrid">
-        <div class="rlist" id="rlist" role="tablist" aria-label="The twelve regions">
-          <button class="rrow" role="tab" aria-selected="true" data-place="Lucca" data-area="Tuscany" data-note="Where the tour begins. Puccini's hometown, and an area known for hearty, simple fare and fresh ingredients." data-n="01"><span class="rn">01</span><span class="rp">Lucca</span><span class="ra">Tuscany</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Le Marche" data-area="Le Marche" data-note="The hills of Le Marche, and a kitchen table somewhere in them." data-n="02"><span class="rn">02</span><span class="rp">Le Marche</span><span class="ra">Le Marche</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Rome" data-area="Lazio" data-note="A food walking tour through the city, fork in hand." data-n="03"><span class="rn">03</span><span class="rp">Rome</span><span class="ra">Lazio</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Ischia" data-area="Bay of Naples" data-note="A class in town, with the locals, the chefs and their own recipes." data-n="04"><span class="rn">04</span><span class="rp">Ischia</span><span class="ra">Bay of Naples</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Positano" data-area="Amalfi Coast" data-note="A class in town, with the locals, the chefs and their own recipes." data-n="05"><span class="rn">05</span><span class="rp">Positano</span><span class="ra">Amalfi Coast</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Praiano" data-area="Amalfi Coast" data-note="A class in town, with the locals, the chefs and their own recipes." data-n="06"><span class="rn">06</span><span class="rp">Praiano</span><span class="ra">Amalfi Coast</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Sorrento" data-area="Amalfi Coast" data-note="A class in town, with the locals, the chefs and their own recipes." data-n="07"><span class="rn">07</span><span class="rp">Sorrento</span><span class="ra">Amalfi Coast</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Puglia" data-area="The heel of Italy" data-note="A class in town, with the locals, the chefs and their own recipes." data-n="08"><span class="rn">08</span><span class="rp">Puglia</span><span class="ra">The heel</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Tropea" data-area="Calabria" data-note="A class in town, with the locals, the chefs and their own recipes." data-n="09"><span class="rn">09</span><span class="rp">Tropea</span><span class="ra">Calabria</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Palermo" data-area="Sicily" data-note="The energy of a Sicilian food market, and the cooking that comes out of it." data-n="10"><span class="rn">10</span><span class="rp">Palermo</span><span class="ra">Sicily</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Taormina" data-area="Sicily" data-note="A class in town, with the locals, the chefs and their own recipes." data-n="11"><span class="rn">11</span><span class="rp">Taormina</span><span class="ra">Sicily</span></button>
-          <button class="rrow" role="tab" aria-selected="false" data-place="Catania" data-area="Sicily" data-note="A class in town, with the locals, the chefs and their own recipes." data-n="12"><span class="rn">12</span><span class="rp">Catania</span><span class="ra">Sicily</span></button>
-        </div>
-
-        <div class="rpanel" aria-live="polite">
-          <div class="rp-inner in" id="rpInner">
-            <div class="rp-kicker">Chapter 01 · the book</div>
-            <div class="rp-place" id="rpPlace">Lucca</div>
-            <div class="rp-area" id="rpArea">Tuscany</div>
-            <p class="rp-note" id="rpNote">Where the tour begins. Puccini's hometown, and an area known for hearty, simple fare and fresh ingredients.</p>
+  <!-- JOURNEY -->
+  <section class="journey" id="journey">
+    <div class="jstage" id="jstage">
+      <div class="jpin">
+        <div class="jhead">
+          <div>
+            <div class="sidx mono" style="margin-bottom:14px"><b>02</b> The journey <span class="rule"></span></div>
+            <h2>Twelve regions.<br><em>One long table.</em></h2>
           </div>
-          <div class="rp-bar">
-            <span class="cnt" id="rpCnt">01</span>
-            <span class="track"><span class="fill" id="rpFill" style="width:8.3%"></span></span>
-            <span class="cnt">12</span>
-          </div>
+          <div class="jcount"><b id="jcur">01</b> / 12</div>
         </div>
+        <div class="jtrack" id="jtrack">
+          <article class="card"><div class="cn">01</div><h3>Lucca</h3><div class="cm">Tuscany</div><p>Where the tour begins. Puccini's hometown, and an area known for hearty, simple fare and fresh ingredients.</p></article>
+          <article class="card"><div class="cn">02</div><h3>Le Marche</h3><div class="cm">Le Marche</div><p>The hills of Le Marche, and a kitchen table somewhere in them.</p></article>
+          <article class="card"><div class="cn">03</div><h3>Rome</h3><div class="cm">Lazio</div><p>A food walking tour through the city, fork in hand.</p></article>
+          <figure class="card ph"><img src="cookingacrossitaly-assets/group.jpg" alt="Lucrezia's travel group in an Italian town"><figcaption>With the group, on the road</figcaption></figure>
+          <article class="card"><div class="cn">04</div><h3>Ischia</h3><div class="cm">Bay of Naples</div><p>A class in town, with the locals, the chefs and their own recipes.</p></article>
+          <article class="card"><div class="cn">05</div><h3>Positano</h3><div class="cm">Amalfi Coast</div><p>A class in town, with the locals, the chefs and their own recipes.</p></article>
+          <article class="card"><div class="cn">06</div><h3>Praiano</h3><div class="cm">Amalfi Coast</div><p>A class in town, with the locals, the chefs and their own recipes.</p></article>
+          <article class="card"><div class="cn">07</div><h3>Sorrento</h3><div class="cm">Amalfi Coast</div><p>A class in town, with the locals, the chefs and their own recipes.</p></article>
+          <figure class="card ph"><img src="cookingacrossitaly-assets/pasta.jpg" alt="A bowl of pasta with tomatoes and cheese"><figcaption>From her kitchen</figcaption></figure>
+          <article class="card"><div class="cn">08</div><h3>Puglia</h3><div class="cm">The heel</div><p>A class in town, with the locals, the chefs and their own recipes.</p></article>
+          <article class="card"><div class="cn">09</div><h3>Tropea</h3><div class="cm">Calabria</div><p>A class in town, with the locals, the chefs and their own recipes.</p></article>
+          <article class="card"><div class="cn">10</div><h3>Palermo</h3><div class="cm">Sicily</div><p>The island's food markets, and the cooks who work them.</p></article>
+          <figure class="card ph"><img src="cookingacrossitaly-assets/fritters.jpg" alt="A plate of golden fritters"><figcaption>Fritters, out of the pan</figcaption></figure>
+          <article class="card"><div class="cn">11</div><h3>Taormina</h3><div class="cm">Sicily</div><p>A class in town, with the locals, the chefs and their own recipes.</p></article>
+          <article class="card"><div class="cn">12</div><h3>Catania</h3><div class="cm">Sicily</div><p>Where the tour ends. The last class, the last table, the last chapter.</p></article>
+        </div>
+        <div class="jbar"><span id="jfill"></span></div>
+        <div class="jhint mono"><span>Scroll to travel</span><span>Lucca → Catania</span></div>
       </div>
     </div>
   </section>
 
-  <!-- THE BOOK -->
-  <section class="sec book" id="book">
+  <!-- BOOK -->
+  <section class="book" id="book">
     <div class="wrap bgrid">
-      <div class="bcover-wrap rv">
-        <div class="bcover" id="bcover">
-          <img src="cookingacrossitaly-assets/cover.jpg" alt="Cooking Across Italy book cover, with a watercolour map of Italy and a portrait of the author" width="462" height="570">
-        </div>
-      </div>
+      <div class="bcover rv"><img src="cookingacrossitaly-assets/cover.jpg" alt="Cooking Across Italy book cover"></div>
       <div>
-        <div class="bk-eyebrow label rv"><span class="bar"></span>The cookbook</div>
-        <h2 class="rv">Cooking Across Italy:<br><em>Cooking Italian Simply</em><br>for Family and Friends</h2>
-        <div class="sub rv">Lucrezia Toste O'Brien · Tablo, 2020</div>
-        <p class="bp rv">Not just a cookbook, a travelogue or a memoir — it's about food, fun and friends. Each chapter takes a region, then the recipes: antipasti and breads, entrées and meat dishes, soups, stews and sauces, salads and desserts. Colour photographs of the classes, the dishes and the people met along the way.</p>
-        <div class="specs rv">
-          <div class="spec"><div class="sv" data-count="162">162</div><div class="sl">Pages</div></div>
-          <div class="spec"><div class="sv" data-count="12">12</div><div class="sl">Regions</div></div>
-          <div class="spec"><div class="sv" data-count="4.9" data-dec="1">4.9</div><div class="sl">Amazon, 28 ratings</div></div>
+        <div class="sidx mono"><b>03</b> The book <span class="rule"></span></div>
+        <h2>Cooking Italian<br>simply, <em>for family<br>and friends.</em></h2>
+        <p class="bl">Part cookbook, part travelogue, part memoir. Lucrezia takes you from Lucca to the island of Sicily through twelve regions, with the chefs, the markets and the recipes she found in each one.</p>
+        <div class="specs">
+          <div class="spec"><div class="v" data-count="162">162</div><div class="k">Pages</div></div>
+          <div class="spec"><div class="v" data-count="12">12</div><div class="k">Regions</div></div>
+          <div class="spec"><div class="v">2020</div><div class="k">Tablo</div></div>
+          <div class="spec"><div class="v" data-count="4.9" data-dec="1">4.9</div><div class="k">28 ratings</div></div>
         </div>
-        <blockquote class="quote rv">
-          <p>“Haven't had this much fun on an eating tour through Italy since Frances Mayes' Under the Tuscan Sun. Grab your fork and enjoy.”</p>
-          <cite>Kristine L. · full review on the book's page</cite>
-        </blockquote>
-        <div class="ctas rv">
-          <a class="btn btn-solid" href="https://www.amazon.com/Cooking-Across-Italy-Lucrezia-OBrien/dp/1649694385" target="_blank" rel="noopener">Buy the book on Amazon <svg class="arw" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a class="btn btn-line" href="mailto:lou@lucreziaobrien.com?subject=Cooking%20Across%20Italy">Write to Lucrezia</a>
+        <blockquote>“Haven't had this much fun on an eating tour through Italy since Frances Mayes' Under the Tuscan Sun. Grab your fork and enjoy.”</blockquote>
+        <cite>Kristine L. · full review on the book's page</cite>
+        <div class="ctas">
+          <a class="btn btn-fill" href="https://www.amazon.com/Cooking-Across-Italy-Lucrezia-OBrien/dp/1649694385" target="_blank" rel="noopener">Buy on Amazon</a>
+          <a class="btn" href="mailto:lou@lucreziaobrien.com?subject=Cooking%20Across%20Italy">Write to Lucrezia</a>
         </div>
-        <div class="bnote rv">Hardcover, ISBN 978-1649694386 · Also stocked through Barnes &amp; Noble and other booksellers.</div>
       </div>
     </div>
   </section>
 
-  <!-- FROM HER KITCHEN -->
-  <section class="sec recipes" id="kitchen">
+  <!-- HER -->
+  <section class="her" id="her">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sidx mono"><b>04</b> Her <span class="rule"></span></div>
+      <div class="hgrid">
         <div>
-          <div class="eyebrow label rv"><span class="bar"></span>From her kitchen</div>
-          <h2 class="rv">What comes<br>out of the <em>kitchen</em>.</h2>
+          <h2 class="sh" style="margin-bottom:clamp(22px,3vw,34px)">Four decades of kitchens, <em>then Italy.</em></h2>
+          <div class="hcopy">
+            <p>Before the book there were forty-some years of building things with her hands. Lucrezia established, developed and owned seven hair salons and day spas. When she retired she went back to the family kitchen and started making Grandma Toste cannoli desserts, a filling her family has used since 1940, and distributed them around Chicagoland until the pandemic closed that door.</p>
+            <p>So she opened another one. The food she grew up around came from her father's work in bakeries and restaurants and her mother's cooking and baking. The Italy she travelled through gave it somewhere to go: twelve regions, a class in each town, and the people who taught her. She lives between Naperville, Illinois and Bonita Springs, Florida with her husband David, and when she isn't cooking she's golfing, playing bridge or studying Italian.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><div class="n">01</div><div class="t"><b>Seven salons and day spas</b>, established, developed and owned over forty-some years.</div></div>
+            <div class="fact"><div class="n">02</div><div class="t"><b>Grandma Toste cannoli</b>, a family filling used since 1940, sold across Chicagoland.</div></div>
+            <div class="fact"><div class="n">03</div><div class="t"><b>Twelve regions of Italy</b>, cooked in their own kitchens with the locals who live there.</div></div>
+          </div>
         </div>
-        <p class="rv">Photographs from Lucrezia's own classes and travels — the plates, the tables and the gardens they were eaten in.</p>
-      </div>
-      <div class="mosaic">
-        <figure class="tile t1 rv"><img src="cookingacrossitaly-assets/pasta.jpg" alt="A bowl of pasta with fresh tomatoes and grated cheese" width="730" height="548"><figcaption>Pasta with tomatoes <i>01</i></figcaption></figure>
-        <figure class="tile t2 rv"><img src="cookingacrossitaly-assets/fritters.jpg" alt="A plate of golden fried fritters" width="760" height="1014"><figcaption>Fritters <i>02</i></figcaption></figure>
-        <figure class="tile t3 rv"><img src="cookingacrossitaly-assets/zucchini.jpg" alt="A plate of sliced grilled zucchini" width="680" height="504"><figcaption>Grilled zucchini <i>03</i></figcaption></figure>
-        <figure class="tile t4 rv"><img src="cookingacrossitaly-assets/peaches.jpg" alt="A dessert plate with peaches on pastry" width="540" height="405"><figcaption>Peaches <i>04</i></figcaption></figure>
-        <figure class="tile t5 rv"><img src="cookingacrossitaly-assets/pastry.jpg" alt="A round pastry dusted with powdered sugar" width="505" height="378"><figcaption>Pastry, dusted <i>05</i></figcaption></figure>
-        <figure class="tile t6 rv"><img src="cookingacrossitaly-assets/fruit.jpg" alt="A pineapple filled with fruit salad" width="560" height="747"><figcaption>Fruit, cut for the table <i>06</i></figcaption></figure>
+        <div class="hport rv">
+          <img src="cookingacrossitaly-assets/portrait.jpg" alt="Lucrezia Toste O'Brien">
+          <span class="cap">Lucrezia Toste O'Brien</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- HERITAGE -->
-  <section class="sec heritage" id="heritage">
+  <!-- TABLE -->
+  <section class="table" id="table">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow label rv"><span class="bar"></span>Where it comes from</div>
-          <h2 class="rv">Before the book,<br>there were <em>kitchens</em>.</h2>
-        </div>
-        <p class="rv">The food came first, then the business of it, then twelve regions. None of it was planned as a straight line.</p>
-      </div>
-      <div class="hlist">
-        <article class="hitem rv">
-          <div class="hn">01</div>
-          <div><div class="hy">The family</div><h3>A father in bakeries and restaurants, a mother who cooked and baked</h3><p>That is where the cooking came from. The appreciation of what a kitchen can do with flour, tomatoes and time.</p></div>
-        </article>
-        <article class="hitem rv">
-          <div class="hn">02</div>
-          <div><div class="hy">Since 1940</div><h3>Grandma Toste's cannoli filling</h3><p>A family recipe passed down through generations. Lucrezia made and distributed Grandma Toste Gourmet Cannoli Desserts around Chicagoland — filling for cakes, tortes, cannoli, tarts and chocolate cups — until COVID-19 made it impossible.</p></div>
-        </article>
-        <article class="hitem rv">
-          <div class="hn">03</div>
-          <div><div class="hy">Forty-some years</div><h3>Seven hair salons and day spas</h3><p>Established, developed and owned. A working life spent running businesses of her own before she ever wrote a recipe down for anyone else.</p></div>
-        </article>
-        <article class="hitem rv">
-          <div class="hn">04</div>
-          <div><div class="hy">December 2020</div><h3>Cooking Across Italy is published</h3><p>Tablo Pty Ltd, 162 pages. Twelve regions from Lucca to Sicily, with the classes, the instructors and the recipes that came home with her.</p></div>
-        </article>
-        <article class="hitem rv">
-          <div class="hn">05</div>
-          <div><div class="hy">Today</div><h3>Naperville, Illinois and Bonita Springs, Florida</h3><p>Home with David, cooking for family and friends, and still studying Italian.</p></div>
-        </article>
+      <div class="sidx mono"><b>05</b> The table <span class="rule"></span></div>
+      <h2 class="sh">What comes <em>out of it.</em></h2>
+      <div class="sheet">
+        <figure class="shot s1"><img src="cookingacrossitaly-assets/fritters.jpg" alt="A plate of golden fritters"><figcaption><span>Fritters</span><i>01</i></figcaption></figure>
+        <figure class="shot s2"><img src="cookingacrossitaly-assets/pasta.jpg" alt="Pasta with tomatoes and cheese"><figcaption><span>Pasta, tomatoes</span><i>02</i></figcaption></figure>
+        <figure class="shot s3"><img src="cookingacrossitaly-assets/zucchini.jpg" alt="Sliced grilled zucchini on a plate"><figcaption><span>Grilled zucchini</span><i>03</i></figcaption></figure>
+        <figure class="shot s4"><img src="cookingacrossitaly-assets/peaches.jpg" alt="A dessert plate with peaches"><figcaption><span>Peaches</span><i>04</i></figcaption></figure>
+        <figure class="shot s5"><img src="cookingacrossitaly-assets/pastry.jpg" alt="A round pastry dusted with sugar"><figcaption><span>Pastry, dusted</span><i>05</i></figcaption></figure>
+        <figure class="shot s6"><img src="cookingacrossitaly-assets/dish.jpg" alt="A plated dish in a small bowl"><figcaption><span>A plate from the table</span><i>06</i></figcaption></figure>
       </div>
     </div>
   </section>
 
   <!-- CLASSES -->
-  <section class="sec classes" id="classes">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow label rv"><span class="bar"></span>Come cook</div>
-          <h2 class="rv">A class,<br>or a seat at the <em>table</em>.</h2>
+  <section class="classes" id="classes">
+    <div class="wrap cgrid">
+      <div>
+        <div class="sidx mono"><b>06</b> Classes <span class="rule"></span></div>
+        <h2>Come <em>cook.</em></h2>
+        <p class="cl">Cooking classes, the journeys through Italy that the book came from, and the cookbook itself. Tell her which one you're after. For a group, a celebration or a trip of your own, call and she'll work out the rest with you.</p>
+        <div class="clines">
+          <div class="cline"><div class="k">Call</div><a href="tel:+16302630088">+1 630 263 0088</a></div>
+          <div class="cline"><div class="k">Email</div><a href="mailto:lou@lucreziaobrien.com">lou@lucreziaobrien.com</a></div>
+          <div class="cline"><div class="k">Find her</div><span class="v">7 Baker Ln, Naperville, IL 60565</span></div>
+          <div class="cline"><div class="k">Between</div><span class="v">Naperville, Illinois and Bonita Springs, Florida</span></div>
         </div>
-        <p class="rv">Cooking classes, the journeys through Italy that the book came from, and the cookbook itself. Tell her which one you are after.</p>
       </div>
-
-      <div class="cgrid">
-        <div class="cinfo">
-          <p class="rv">For a group, a celebration or a trip of your own, call and she will work out the details with you. The phone and email are hers, and she answers them.</p>
-          <div class="clist rv">
-            <div class="cline"><span class="ck">Call</span><span class="cv"><a href="tel:+16302630088">+1 630 263-0088</a></span></div>
-            <div class="cline"><span class="ck">Email</span><span class="cv"><a href="mailto:lou@lucreziaobrien.com">lou@lucreziaobrien.com</a></span></div>
-            <div class="cline"><span class="ck">Kitchen</span><span class="cv">7 Baker Ln, Naperville, IL 60565</span></div>
-            <div class="cline"><span class="ck">Also in</span><span class="cv">Bonita Springs, Florida</span></div>
-            <div class="cline"><span class="ck">Book</span><span class="cv">Hardcover, Tablo 2020 · Amazon, Barnes &amp; Noble</span></div>
-          </div>
+      <div class="form">
+        <div class="fh"><b>Say hello</b><span class="mono" style="color:var(--mut)">3 lines</span></div>
+        <div class="chips" role="group" aria-label="What are you interested in">
+          <button class="chip" aria-pressed="true" type="button">A class</button>
+          <button class="chip" aria-pressed="false" type="button">A journey</button>
+          <button class="chip" aria-pressed="false" type="button">The book</button>
+          <button class="chip" aria-pressed="false" type="button">A group</button>
         </div>
-
-        <form class="form rv" id="cform" novalidate>
-          <h3>Ask about a class</h3>
-          <p class="fsub">Three lines is all it takes. Classes, journeys, or the cookbook.</p>
-          <div class="chips" role="group" aria-label="What are you interested in?">
-            <button type="button" class="chip" aria-pressed="true">A cooking class</button>
-            <button type="button" class="chip" aria-pressed="false">A journey to Italy</button>
-            <button type="button" class="chip" aria-pressed="false">The cookbook</button>
-            <button type="button" class="chip" aria-pressed="false">A group or celebration</button>
-          </div>
-          <div class="field"><label for="fn">Your name</label><input id="fn" name="name" type="text" autocomplete="name" placeholder="Name"></div>
-          <div class="field"><label for="fe">Email or phone</label><input id="fe" name="contact" type="text" autocomplete="email" placeholder="How to reach you"></div>
-          <div class="field"><label for="fm">Anything else</label><textarea id="fm" name="message" placeholder="How many of you, and when you'd like to cook"></textarea></div>
-          <button class="btn btn-solid" type="submit">Send the request <svg class="arw" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <div class="fmsg" id="fmsg" role="status"></div>
-          <p class="fnote">This is a concept preview, so the form isn't connected yet — nothing is sent from this page. To reach Lucrezia today, call <a href="tel:+16302630088" style="border-bottom:1px solid rgba(180,85,93,.4)">+1 630 263-0088</a> or email <a href="mailto:lou@lucreziaobrien.com" style="border-bottom:1px solid rgba(180,85,93,.4)">lou@lucreziaobrien.com</a>.</p>
+        <form id="cform" novalidate>
+          <div class="fld"><label for="fn">Your name</label><input id="fn" name="name" type="text" autocomplete="name" placeholder="Name"></div>
+          <div class="fld"><label for="fe">Email or phone</label><input id="fe" name="contact" type="text" autocomplete="email" placeholder="How to reach you"></div>
+          <div class="fld"><label for="fm">What you have in mind</label><textarea id="fm" name="message" placeholder="A few words is plenty"></textarea></div>
+          <button class="btn" type="submit">Send the request</button>
         </form>
+        <div class="fmsg" id="fmsg" role="status"></div>
+        <p class="fnote">This is a preview page. The form isn't wired to a mailbox yet, so nothing is sent. The phone and email above are live.</p>
       </div>
     </div>
   </section>
@@ -752,215 +467,154 @@ footer p.fp{font-size:14px;line-height:1.7;color:#B7AB9C;max-width:36ch}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <div class="fbrand">Cooking Across Italy<span>Lucrezia Toste O'Brien</span></div>
-        <p class="fp">Cooking Italian simply for family and friends. Classes, journeys through twelve regions of Italy, and a cookbook that came home with her.</p>
-        <div class="socials">
-          <a href="https://www.facebook.com/lucreziatosteobrienofficial" target="_blank" rel="noopener" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/lucre_ziatosteobrienofficial/" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a href="https://www.pinterest.com/grandmatoste" target="_blank" rel="noopener" aria-label="Pinterest">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3-3 0-4.7 2.2-4.7 4.5 0 .9.3 1.8.8 2.3.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4C6 7.2 8.2 4 12.4 4c3.4 0 6 2.4 6 5.6 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.8-.8 1.9-1.2 2.5A10 10 0 1 0 12 2Z"/></svg>
-          </a>
-          <a href="https://www.tiktok.com/@lucreziatosteobrien" target="_blank" rel="noopener" aria-label="TikTok">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3h-2.7v11.4a2.4 2.4 0 1 1-1.9-2.4V9.3a5.1 5.1 0 1 0 4.6 5.1V8.6a5.4 5.4 0 0 0 3.2 1V7a3.2 3.2 0 0 1-3.2-3.2V3Z"/></svg>
-          </a>
-          <a href="https://twitter.com/finesse06" target="_blank" rel="noopener" aria-label="X">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3h3l-6.6 7.6L21.5 21h-5.7l-4.4-5.7L6.3 21H3.2l7-8L2.8 3h5.8l4.1 5.4L17.5 3Zm-1 16h1.6L7.6 4.7H5.9L16.5 19Z"/></svg>
-          </a>
+        <div class="fbrand">Cooking Across<br>Italy.</div>
+        <p class="faddr">Lucrezia Toste O'Brien<br>7 Baker Ln, Naperville, IL 60565<br>Also in Bonita Springs, Florida</p>
+      </div>
+      <div class="fcol">
+        <h4>Reach her</h4>
+        <ul>
+          <li><a href="tel:+16302630088">+1 630 263 0088</a></li>
+          <li><a href="mailto:lou@lucreziaobrien.com">lou@lucreziaobrien.com</a></li>
+          <li><a href="https://www.amazon.com/Cooking-Across-Italy-Lucrezia-OBrien/dp/1649694385" target="_blank" rel="noopener">The book on Amazon</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/lucre_ziatosteobrienofficial/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/lucreziatosteobrienofficial" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.tiktok.com/@lucreziatosteobrien" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.pinterest.com/grandmatoste/" target="_blank" rel="noopener">Pinterest</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>On the map</h4>
+        <div class="mapwrap">
+          <iframe title="Map of 7 Baker Ln, Naperville, Illinois" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-88.1455%2C41.7085%2C-88.1155%2C41.7224&amp;layer=mapnik&amp;marker=41.7154364%2C-88.1305431"></iframe>
         </div>
       </div>
-      <div class="fcol">
-        <h4>Find her</h4>
-        <ul>
-          <li><a href="tel:+16302630088">+1 630 263-0088</a></li>
-          <li><a href="mailto:lou@lucreziaobrien.com">lou@lucreziaobrien.com</a></li>
-          <li><span>7 Baker Ln<br>Naperville, IL 60565</span></li>
-        </ul>
-      </div>
-      <div class="fcol">
-        <h4>Pages</h4>
-        <ul>
-          <li><a href="#about">About Lucrezia</a></li>
-          <li><a href="#regions">The twelve regions</a></li>
-          <li><a href="#book">The cookbook</a></li>
-          <li><a href="#kitchen">From her kitchen</a></li>
-          <li><a href="#classes">Classes &amp; enquiries</a></li>
-        </ul>
-      </div>
     </div>
-  </div>
-  <div class="mapwrap">
-    <iframe title="Map of 7 Baker Ln, Naperville, Illinois" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-88.1455%2C41.7085%2C-88.1155%2C41.7224&amp;layer=mapnik&amp;marker=41.7154364%2C-88.1305431"></iframe>
-  </div>
-  <div class="wrap">
-    <div class="fbottom">
+    <div class="fbot mono">
       <span>Website concept preview · not yet live</span>
-      <span><a href="https://www.google.com/maps/place/?q=place_id:ChIJOyweqIlZDogRi2ll0IZ8W70" target="_blank" rel="noopener">Open in Google Maps</a></span>
+      <span><a href="#top">Back to the top</a></span>
     </div>
   </div>
 </footer>
 
 <div class="mcta">
-  <a class="m1" href="tel:+16302630088">Call Lucrezia</a>
-  <a class="m2" href="#classes">Book a class</a>
+  <a href="tel:+16302630088">Call Lucrezia</a>
+  <a class="f" href="#classes">Book a class</a>
 </div>
 
 <script>
 (function(){
   var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* header + progress */
+  var hdr = document.getElementById('hdr'), prog = document.getElementById('prog');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    hdr.classList.toggle('solid', y > 60);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
   /* hero entrance */
-  window.addEventListener('load', function(){ document.body.classList.add('loaded'); });
-  requestAnimationFrame(function(){ document.body.classList.add('loaded'); });
+  var hero = document.getElementById('hero');
+  requestAnimationFrame(function(){ setTimeout(function(){ hero.classList.add('in'); }, 120); });
 
-  /* sticky header state */
-  var hdr = document.getElementById('hdr');
-  var onScroll = function(){ hdr.classList.toggle('stuck', window.scrollY > 12); };
-  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
-
-  /* scroll reveals */
-  var rvs = [].slice.call(document.querySelectorAll('.rv'));
+  /* reveals */
+  var rvs = [].slice.call(document.querySelectorAll('.rv, .wipe'));
   if('IntersectionObserver' in window && !rm){
     var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){
-          var el = e.target;
-          var sibs = [].slice.call(el.parentNode.children).filter(function(n){return n.classList && n.classList.contains('rv');});
-          var i = Math.max(0, sibs.indexOf(el));
-          el.style.transitionDelay = Math.min(i*70, 350) + 'ms';
-          el.classList.add('in');
-          io.unobserve(el);
-        }
-      });
-    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -10% 0px', threshold:.15});
     rvs.forEach(function(el){ io.observe(el); });
   } else {
     rvs.forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* hero parallax: watermark + cover */
-  var wm = document.getElementById('wm'), cover = document.getElementById('bcover');
-  if(!rm){
-    var ticking = false;
-    window.addEventListener('scroll', function(){
-      if(ticking) return; ticking = true;
-      requestAnimationFrame(function(){
-        var y = window.scrollY;
-        if(wm) wm.style.transform = 'translate3d(0,' + (y*0.09) + 'px,0)';
-        if(cover){
-          var r = cover.getBoundingClientRect();
-          var p = (r.top + r.height/2 - window.innerHeight/2) / window.innerHeight;
-          cover.style.transform = 'rotateY(' + (-6 + p*4) + 'deg) rotate(' + (-1.5 - p*1.4) + 'deg) translateY(' + (p*14) + 'px)';
-        }
-        ticking = false;
-      });
-    }, {passive:true});
+  /* counters */
+  var counted = false;
+  function runCounts(){
+    if(counted) return; counted = true;
+    [].slice.call(document.querySelectorAll('[data-count]')).forEach(function(el){
+      var target = parseFloat(el.getAttribute('data-count'));
+      var dec = el.hasAttribute('data-dec') ? 1 : 0;
+      if(rm){ el.textContent = target.toFixed(dec); return; }
+      var t0 = null, dur = 1200;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * e).toFixed(dec);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      el.textContent = (0).toFixed(dec);
+      requestAnimationFrame(step);
+    });
+  }
+  var specs = document.querySelector('.specs');
+  if(specs && 'IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ runCounts(); io2.disconnect(); } });
+    }, {threshold:.4});
+    io2.observe(specs);
+  } else { runCounts(); }
+
+  /* horizontal chapters */
+  var stage = document.getElementById('jstage'), track = document.getElementById('jtrack'),
+      fill = document.getElementById('jfill'), cur = document.getElementById('jcur'),
+      cards = [].slice.call(track.children);
+  var pin = document.querySelector('.jpin');
+  var narrow = window.matchMedia('(max-width:1000px)');
+
+  function setPinned(){
+    if(narrow.matches || rm){ stage.style.height = ''; track.style.transform = ''; return; }
+    var travel = track.scrollWidth - window.innerWidth + 40;
+    stage.style.height = Math.max(window.innerHeight, travel * 1.05 + window.innerHeight * 0.2) + 'px';
   }
 
-  /* region explorer */
-  var rows = [].slice.call(document.querySelectorAll('.rrow'));
-  var inner = document.getElementById('rpInner');
-  var elPlace = document.getElementById('rpPlace');
-  var elArea = document.getElementById('rpArea');
-  var elNote = document.getElementById('rpNote');
-  var elCnt = document.getElementById('rpCnt');
-  var elFill = document.getElementById('rpFill');
-  var kicker = document.querySelector('.rp-kicker');
-  var current = 0, busy = false;
-
-  function paint(row){
-    var d = row.dataset;
-    elPlace.textContent = d.place;
-    elArea.textContent = d.area;
-    elNote.textContent = d.note;
-    elCnt.textContent = d.n;
-    kicker.textContent = 'Chapter ' + d.n + ' · the book';
-    elFill.style.width = (Number(d.n)/12*100).toFixed(1) + '%';
+  function frame(){
+    if(!narrow.matches && !rm){
+      var r = stage.getBoundingClientRect();
+      var total = stage.offsetHeight - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      var travel = Math.max(0, track.scrollWidth - window.innerWidth + 40);
+      track.style.transform = 'translate3d(' + (-p * travel) + 'px,0,0)';
+      fill.style.width = (p * 100) + '%';
+      var idx = Math.min(11, Math.floor(p * 12));
+      var n = String(idx + 1);
+      cur.textContent = n.length < 2 ? '0' + n : n;
+    }
   }
-
-  var rgrid = document.querySelector('.rgrid');
-  var rpanel = document.querySelector('.rpanel');
-  var mqNarrow = window.matchMedia('(max-width:1000px)');
-
-  function placePanel(i){
-    if(!mqNarrow.matches){ if(rpanel.parentNode !== rgrid) rgrid.appendChild(rpanel); return; }
-    var row = rows[i];
-    if(row.nextElementSibling !== rpanel) row.parentNode.insertBefore(rpanel, row.nextElementSibling);
-  }
-  mqNarrow.addEventListener ? mqNarrow.addEventListener('change', function(){ placePanel(current); }) : null;
-
-  function select(i, instant){
-    if(i === current && !instant) return;
-    if(busy && !instant) return;
-    rows.forEach(function(r, k){ r.setAttribute('aria-selected', k===i ? 'true' : 'false'); });
-    current = i;
-    placePanel(i);
-    if(instant || rm){ paint(rows[i]); return; }
-    busy = true;
-    inner.classList.remove('in'); inner.classList.add('out');
-    setTimeout(function(){
-      paint(rows[i]);
-      inner.classList.remove('out'); inner.classList.add('in');
-      busy = false;
-    }, 190);
-  }
-
-  placePanel(current);
-
-  rows.forEach(function(row, i){
-    row.addEventListener('mouseenter', function(){ select(i); });
-    row.addEventListener('focus', function(){ select(i); });
-    row.addEventListener('click', function(){ select(i); });
-  });
+  function loop(){ frame(); requestAnimationFrame(loop); }
+  setPinned();
+  if(!rm) requestAnimationFrame(loop);
+  window.addEventListener('resize', function(){ setPinned(); frame(); });
 
   /* chips */
   [].slice.call(document.querySelectorAll('.chip')).forEach(function(c){
     c.addEventListener('click', function(){
-      c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      var on = c.getAttribute('aria-pressed') === 'true';
+      [].slice.call(document.querySelectorAll('.chip')).forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed', on ? 'false' : 'true');
     });
   });
 
-  /* form: honest preview */
-  var form = document.getElementById('cform');
-  var msg = document.getElementById('fmsg');
+  /* form */
+  var form = document.getElementById('cform'), msg = document.getElementById('fmsg');
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var name = document.getElementById('fn').value.trim();
+    var name = document.getElementById('fn').value.trim().replace(/[<>&]/g,'');
     msg.classList.add('on');
-    msg.innerHTML = (name ? 'Thank you, ' + name.replace(/[<>&]/g,'') + '. ' : '') +
+    msg.innerHTML = (name ? 'Thank you, ' + name + '. ' : '') +
       'This preview form isn\'t connected to a mailbox yet, so nothing was sent. Call ' +
-      '<a href="tel:+16302630088" style="text-decoration:underline">+1 630 263-0088</a> or email ' +
-      '<a href="mailto:lou@lucreziaobrien.com" style="text-decoration:underline">lou@lucreziaobrien.com</a> and Lucrezia will get back to you.';
+      '<a href="tel:+16302630088">+1 630 263 0088</a> or email ' +
+      '<a href="mailto:lou@lucreziaobrien.com">lou@lucreziaobrien.com</a>.';
   });
-
-  /* count-up on the book specs */
-  var counted = false;
-  var specs = document.querySelectorAll('[data-count]');
-  function runCounts(){
-    if(counted) return; counted = true;
-    [].slice.call(specs).forEach(function(el){
-      var target = parseFloat(el.dataset.count);
-      var dec = el.dataset.dec ? 1 : 0;
-      if(rm){ el.textContent = target.toFixed(dec); return; }
-      var start = performance.now(), dur = 1100;
-      function step(t){
-        var p = Math.min(1, (t-start)/dur);
-        var e = 1 - Math.pow(1-p, 3);
-        el.textContent = (target*e).toFixed(dec);
-        if(p<1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
-  }
-  if('IntersectionObserver' in window){
-    var io2 = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ runCounts(); io2.disconnect(); } });
-    }, {threshold:.4});
-    var sp = document.querySelector('.specs'); if(sp) io2.observe(sp);
-  } else { runCounts(); }
 })();
 </script>
 </body>
